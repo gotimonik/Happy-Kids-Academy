@@ -5,12 +5,8 @@ import { alphabetCategory } from "@/data/categories/alphabet";
 import type { GkFact } from "@/data/general-knowledge";
 import { createNoRepeatGenerator } from "./no-repeat";
 import { seededShuffle } from "./seeded-random";
+import { pictureSrc } from "@/lib/ui/pictures";
 import { buildOptions, pickDistractors } from "./utils";
-
-/** Items that can be asked about by picture. */
-function quizItems(category: LearningCategory): readonly LearningItem[] {
-  return category.items.filter((item) => !item.lookAlike);
-}
 
 /** The glyph actually shown on screen for an item's picture-identification prompt. */
 function displayGlyph(item: LearningItem): string {
@@ -28,8 +24,8 @@ function displayGlyph(item: LearningItem): string {
  *    be the prompt — it has to be rendered *in the item's actual color*
  *    (`promptColor`), otherwise every question shows an uncolored (black)
  *    dot regardless of which color is being tested.
- * 2. Categories with reused emoji (e.g. Wolf/Hyena/Jackal all render 🐺 in
- *    Animals; several Fruits/Vegetables pairs share a glyph too): if a
+ * 2. Categories with reused emoji (Gujarati and Hindi use a few pictures for
+ *    more than one word): if a
  *    distractor happens to render the exact same glyph as the correct
  *    answer, the question becomes unanswerable from the picture alone —
  *    the child is guessing between two options that look identical. We
@@ -37,7 +33,7 @@ function displayGlyph(item: LearningItem): string {
  *    options are always visually distinguishable from each other.
  */
 function buildQuestionForItem(category: LearningCategory, item: LearningItem): QuizQuestion {
-  const items = quizItems(category);
+  const items = category.items;
 
   if (item.visualColor) {
     const pool = items.map((candidate) => candidate.label);
@@ -60,7 +56,7 @@ function buildQuestionForItem(category: LearningCategory, item: LearningItem): Q
     prompt: glyph || "Find the answer",
     // Some items (a few fruits/vegetables with no real emoji) show a small
     // illustration instead of a text glyph — see `LearningItem.image`.
-    promptImage: item.image,
+    promptImage: item.image ?? pictureSrc(glyph) ?? undefined,
     isItem: Boolean(glyph),
     correctAnswer: item.label,
     options: buildOptions(item.label, distractors),
@@ -80,7 +76,7 @@ export function createCategoryQuestionGenerator(category: LearningCategory): () 
   if (category.items.length === 0) {
     throw new Error(`Category "${category.slug}" has no items`);
   }
-  return createNoRepeatGenerator(quizItems(category), (item) => buildQuestionForItem(category, item));
+  return createNoRepeatGenerator(category.items, (item) => buildQuestionForItem(category, item));
 }
 
 /**
@@ -91,7 +87,7 @@ export function createCategoryQuestionGenerator(category: LearningCategory): () 
  */
 export function createMixedQuestionGenerator(categories: readonly LearningCategory[]): () => QuizQuestion {
   const pool = categories.flatMap((category) =>
-    quizItems(category).map((item) => ({ category, item })),
+    category.items.map((item) => ({ category, item })),
   );
   if (pool.length === 0) {
     throw new Error("No categories available for the mixed quiz");
@@ -242,7 +238,7 @@ export function createDailyChallengeGenerator(
   count: number,
 ): () => QuizQuestion {
   const itemPool = categories.flatMap((category) =>
-    quizItems(category).map((item) => ({ category, item })),
+    category.items.map((item) => ({ category, item })),
   );
   if (itemPool.length === 0) {
     throw new Error("No categories available for the daily challenge");

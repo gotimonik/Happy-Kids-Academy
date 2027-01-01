@@ -13,7 +13,7 @@ const NAMES = [
 // reusing foot/leg/arm's exact icon.
 const ICONS = [
   "👁️", "👂", "👃", "👄", "✋", "💪", "🦵", "🙂", "☝️", "🦶",
-  "🔟", "💇", "🦷", "👅", "🧣", "🤷", "🧎", "🦾", "🫁", "🎒",
+  ":toe:", ":hair:", "🦷", "👅", ":neck:", ":shoulder:", ":knee:", ":elbow:", ":chest:", ":back:",
 ] as const;
 
 const FACTS = [
@@ -62,10 +62,6 @@ const BODY_PARTS_LONG_DESCRIPTIONS = [
   "Your back is the part behind you, stretching from your neck all the way down, and it helps you stand up straight, bend over, and twist around to look behind you. It supports you when you sit at a table to draw or carry a backpack full of books to school. Sitting and standing tall, with a straight back, helps you feel comfortable throughout the day. Your back also lets you arch gently when you stretch like a cat waking up from a nap. Someone can give you a gentle, friendly pat on the back to say great job. Turtles carry a hard shell on their back everywhere they go for protection! Your back quietly supports you through every movement, from morning stretches to evening story time.",
 ] as const;
 
-// No emoji shows these clearly (the neck is a scarf, the back is a backpack),
-// so they are taught in lessons but never asked about by picture.
-const LOOK_ALIKES: ReadonlySet<string> = new Set(["Toe", "Neck", "Shoulder", "Knee", "Elbow", "Chest", "Back"]);
-
 export const bodyPartsCategory: LearningCategory = {
   slug: "body-parts",
   icon: "🖐️",
@@ -73,7 +69,5 @@ export const bodyPartsCategory: LearningCategory = {
   subtitle: "Learn your body",
   color: "#E17055",
   trace: false,
-  items: namedItems("body-parts", NAMES, ICONS, "Body part", undefined, undefined, FACTS, BODY_PARTS_LONG_DESCRIPTIONS).map((item) =>
-    LOOK_ALIKES.has(item.label) ? { ...item, lookAlike: true } : item,
-  ),
+  items: namedItems("body-parts", NAMES, ICONS, "Body part", undefined, undefined, FACTS, BODY_PARTS_LONG_DESCRIPTIONS),
 };

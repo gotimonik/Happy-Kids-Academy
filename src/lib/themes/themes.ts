@@ -63,8 +63,8 @@ const FESTIVALS: readonly Festival[] = [
     id: "diwali",
     name: { en: "Happy Diwali!", gu: "દિવાળીની શુભેચ્છા!", hi: "दिवाली मुबारक!" },
     color: "#D97706",
-    sky: ["🪔", "🌼", "🪔"],
-    stickers: [{ art: "🪔", name: "Diya" }, { art: "🌼", name: "Marigold" }],
+    sky: ["🪔", "🍬", "🪔"],
+    stickers: [{ art: "🪔", name: "Diya" }, { art: "🍬", name: "Diwali sweet" }],
     dates: [["2027-10-27", "2027-10-31"], ["2028-10-15", "2028-10-19"], ["2029-11-03", "2029-11-07"], ["2030-10-24", "2030-10-28"]],
   },
   {
@@ -91,7 +91,7 @@ const WEEKLY: readonly AppTheme[] = [
     name: { en: "Space Week", gu: "અવકાશ સપ્તાહ", hi: "अंतरिक्ष सप्ताह" },
     color: "#5B4FD0",
     sky: ["🚀", "🪐", "🛸"],
-    stickers: [{ art: "👩‍🚀", name: "Space pilot" }, { art: "🤖", name: "Robot" }],
+    stickers: [{ art: "👩‍🚀", name: "Space explorer" }, { art: "🤖", name: "Robot" }],
     lesson: "numbers",
   },
   {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { picturableAnimals } from "@/data/categories/animals";
+import { animalsCategory } from "@/data/categories/animals";
 import { playFlip } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
@@ -27,13 +27,13 @@ function pairsToCards(items: readonly { icon?: string; label: string }[]): Memor
 
 /** Deterministic deck (first N animals, unshuffled) used only for the very first render. */
 function deterministicDeck(): MemoryCard[] {
-  return pairsToCards(picturableAnimals.slice(0, PAIR_COUNT));
+  return pairsToCards(animalsCategory.items.slice(0, PAIR_COUNT));
 }
 
 /** Picks `count` animals, all with different pictures. */
 function pickUniqueIconAnimals(count: number): LearningItem[] {
   const seenIcons = new Set<string>();
-  const uniqueAnimals = shuffle(picturableAnimals).filter((item) => {
+  const uniqueAnimals = shuffle(animalsCategory.items).filter((item) => {
     const icon = item.icon ?? "";
     if (seenIcons.has(icon)) return false;
     seenIcons.add(icon);

@@ -10,21 +10,15 @@ const NAMES = [
   "Porcupine", "Raccoon", "Reindeer", "Seal",
 ] as const;
 
-// Unicode has no emoji for some of these animals. Those show the closest
-// look-alike (a cheetah shows the spotted cat, an alpaca shows the llama) and
-// are listed in LOOK_ALIKES, which keeps them out of picture quizzes and games:
-// there, a picture must belong to exactly one animal.
+// Animals with no emoji of their own use our own pictures (`:yak:`, see
+// `lib/ui/pictures.ts`), never a look-alike: every picture belongs to one animal.
 const ICONS = [
   "🦁", "🐯", "🐘", "🐶", "🐱", "🐄", "🐴", "🐒", "🐻", "🦒",
   "🦓", "🦌", "🐇", "🦊", "🐺", "🐼", "🦘", "🐫", "🐐", "🐑",
-  "🐖", "🫏", "🐃", "🦏", "🦛", "🐆", "🐆", "🦍", "🐵", "🐿️",
-  "🐁", "🐀", "🦦", "🦫", "🐹", "🦔", "🦇", "🦥", "🐨", "🐂",
-  "🦙", "🦙", "🦌", "🐺", "🦊", "🦦", "🦔", "🦝", "🦌", "🦭",
+  "🐖", "🫏", "🐃", "🦏", "🦛", "🐆", ":cheetah:", "🦍", ":chimpanzee:", "🐿️",
+  "🐁", "🐀", "🦦", "🦫", ":mole:", "🦔", "🦇", "🦥", "🐨", ":yak:",
+  "🦙", ":alpaca:", ":antelope:", ":hyena:", ":jackal:", ":mongoose:", ":porcupine:", "🦝", ":reindeer:", "🦭",
 ] as const;
-
-const LOOK_ALIKES: ReadonlySet<string> = new Set([
-  "Cheetah", "Chimpanzee", "Mole", "Yak", "Alpaca", "Antelope", "Hyena", "Jackal", "Mongoose", "Porcupine", "Reindeer",
-]);
 
 const FACTS = [
   "Lions live together in a family group called a pride.",
@@ -192,10 +186,5 @@ export const animalsCategory: LearningCategory = {
   subtitle: "50 animals • voice • sounds",
   color: "#00A07F",
   trace: false,
-  items: namedItems("animals", NAMES, ICONS, "Animal", SOUNDS, undefined, FACTS, ANIMALS_LONG_DESCRIPTIONS).map((item) =>
-    LOOK_ALIKES.has(item.label) ? { ...item, lookAlike: true } : item,
-  ),
+  items: namedItems("animals", NAMES, ICONS, "Animal", SOUNDS, undefined, FACTS, ANIMALS_LONG_DESCRIPTIONS),
 };
-
-/** The animals whose picture is really them: the ones to use in any game played by picture. */
-export const picturableAnimals = animalsCategory.items.filter((item) => !item.lookAlike);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { picturableAnimals } from "@/data/categories/animals";
+import { animalsCategory } from "@/data/categories/animals";
 import { playOops } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
@@ -10,16 +10,13 @@ import { shuffle } from "@/lib/quiz/utils";
 import type { LearningItem } from "@/types/item";
 
 const TOTAL_ROUNDS = 8;
-const SOUND_ITEMS = picturableAnimals.filter((item) => Boolean(item.sound));
+const SOUND_ITEMS = animalsCategory.items.filter((item) => Boolean(item.sound));
 
 function pickRound(): { target: LearningItem; options: LearningItem[] } {
   const target = SOUND_ITEMS[Math.floor(Math.random() * SOUND_ITEMS.length)] ?? SOUND_ITEMS[0]!;
-  // Several animals share the exact same emoji (Wolf/Hyena/Jackal all render
-  // 🐺, Leopard/Cheetah both 🐆, etc.). A distractor that looks identical to
-  // the target makes the round unwinnable by reasoning — the child hears the
-  // right sound but sees two indistinguishable icons — so those are excluded.
-  const distractorPool = picturableAnimals.filter(
-    (item) => item.id !== target.id && item.icon !== target.icon,
+  // Several animals make the same sound (camels and yaks both grunt), and only one answer may be right.
+  const distractorPool = animalsCategory.items.filter(
+    (item) => item.sound !== target.sound,
   );
   const distractors = shuffle(distractorPool).slice(0, 2);
   return { target, options: shuffle([target, ...distractors]) };

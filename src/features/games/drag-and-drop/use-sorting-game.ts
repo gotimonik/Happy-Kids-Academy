@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { picturableAnimals } from "@/data/categories/animals";
+import { animalsCategory } from "@/data/categories/animals";
 import { vehiclesCategory } from "@/data/categories/vehicles";
 import { playOops, playPop } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
@@ -19,7 +19,7 @@ export interface SortItem {
 const ITEM_COUNT = 8;
 
 function deterministicItems(): SortItem[] {
-  const animals = picturableAnimals
+  const animals = animalsCategory.items
     .slice(0, ITEM_COUNT / 2)
     .map((item) => ({ id: `a-${item.id}`, icon: item.icon ?? "🐾", label: item.label, bucket: "animals" as const }));
   const vehicles = vehiclesCategory.items
@@ -29,7 +29,7 @@ function deterministicItems(): SortItem[] {
 }
 
 function shuffledItems(): SortItem[] {
-  const animals = shuffle(picturableAnimals)
+  const animals = shuffle(animalsCategory.items)
     .slice(0, ITEM_COUNT / 2)
     .map((item) => ({ id: `a-${item.id}`, icon: item.icon ?? "🐾", label: item.label, bucket: "animals" as const }));
   const vehicles = shuffle(vehiclesCategory.items)

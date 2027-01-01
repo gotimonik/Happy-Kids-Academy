@@ -14,9 +14,9 @@ const NAMES = [
 // below) rather than a color swatch or unrelated glyph that doesn't
 // actually look like the vegetable.
 const ICONS = [
-  "🥕", "🥔", "🍅", "🧅", "🍏", "☁️", "🥦", "🍃", "🫛", "🌽",
-  "🍆", "🥒", "🎃", "🔴", "🟣", "🫑", "🌶️", "🧄", "🫚", "🟢",
-  "🍐", "🥝", "🍠", "⚪", "🍄", "🎋", "🥬", "🎍", "🫘", "🟤",
+  "🥕", "🥔", "🍅", "🧅", "🍏", "☁️", "🥦", ":spinach:", "🫛", "🌽",
+  "🍆", "🥒", ":pumpkin:", "🔴", "🟣", "🫑", "🌶️", "🧄", "🫚", "🟢",
+  "🍐", "🥝", "🍠", "⚪", ":mushroom:", "🎋", "🥬", "🎍", ":green-beans:", "🟤",
 ] as const;
 
 // For the vegetables that don't have a real, recognizable Unicode emoji at

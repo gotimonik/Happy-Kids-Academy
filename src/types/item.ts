@@ -7,7 +7,7 @@ export interface LearningItem {
   readonly id: string;
   /** Glyph/number/shape shown large, e.g. "A", "5", "●". Omit for photo-style items. */
   readonly symbol?: string;
-  /** Decorative emoji icon, e.g. "🦁". Always paired with a text alternative. */
+  /** Emoji, or one of our own pictures by name, e.g. "🦁" or ":yak:". It must really show the thing, never a look-alike. Always paired with a text alternative. */
   readonly icon?: string;
   /**
    * Path to a small illustration under /public (e.g. "/images/produce/cauliflower.svg"),
@@ -18,8 +18,6 @@ export interface LearningItem {
    * simple text fallback for contexts that only handle plain text.
    */
   readonly image?: string;
-  /** True when `icon` is a similar-looking stand-in because no exact emoji exists. Left out of picture quizzes and games. */
-  readonly lookAlike?: boolean;
   /** Primary label, e.g. "Apple". */
   readonly label: string;
   /** Secondary detail line, e.g. "Pronunciation: A" or "Odd • ●●●". */
