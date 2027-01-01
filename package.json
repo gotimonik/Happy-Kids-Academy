@@ -9,6 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && npx --yes wrangler@4.177.0 pages deploy --branch=main",
+    "deploy:preview": "npm run build && npx --yes wrangler@4.177.0 pages deploy --branch=preview",
     "cap:sync": "npm run build && npx cap sync android && npx cap sync ios",
     "cap:open:android": "npx cap open android",
     "cap:open:ios": "npx cap open ios"

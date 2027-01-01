@@ -94,15 +94,31 @@ migration plan for the full inventory and any intentional improvements over the 
 
 ## Deployment
 
-This project has no server-side data dependencies (all content is static, all progress is
-client-local), so it deploys to Vercel with zero configuration:
+The website is a static export (`out/`) hosted on Cloudflare Pages, in the project
+`happy-kids-academy` ([`wrangler.jsonc`](./wrangler.jsonc)). Response headers are in
+[`public/_headers`](./public/_headers).
 
 ```bash
-vercel deploy
+npm run deploy           # build and publish to the live site
+npm run deploy:preview   # build and publish to a separate preview link
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` in your environment to your production domain so metadata,
-`sitemap.xml`, and `robots.txt` emit the correct absolute URLs.
+Both publish whatever is in your working folder, whichever Git branch you are on.
+
+**First time only:**
+
+```bash
+npx wrangler@4.177.0 login
+npx wrangler@4.177.0 pages project create happy-kids-academy --production-branch=main
+```
+
+**Domain:** `playfantacy.com` uses GoDaddy's DNS. In Cloudflare, open the Pages project → Custom
+domains and add `happykidsacademy.playfantacy.com` first. Then, in GoDaddy, point the
+`happykidsacademy` CNAME at the project's `pages.dev` address. Doing it in the other order gives a
+522 error.
+
+`NEXT_PUBLIC_*` values are read from your local `.env` at build time. Set `NEXT_PUBLIC_SITE_URL` to
+the production domain so metadata, `sitemap.xml`, and `robots.txt` emit the correct absolute URLs.
 
 ## Android app (Capacitor)
 
