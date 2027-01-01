@@ -2,10 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
+import { useLeaveDialogStore } from "@/store/leave-dialog-store";
 import { markBackNavigation } from "./scroll-memory";
-import { backTarget } from "./trail";
+import { backTarget, shouldAskBeforeLeaving } from "./trail";
 
-/** Goes back one step. Returns `false` when there's nowhere to go (already on Home). */
+/** Leaves the page straight away (see `backTarget`). Returns `false` when there's nowhere to go (already on Home). */
 export function useGoBack(): () => boolean {
   const router = useRouter();
   return useCallback(() => {
@@ -16,4 +17,15 @@ export function useGoBack(): () => boolean {
     router.replace(target, { scroll: false });
     return true;
   }, [router]);
+}
+
+/** What a Back button does: asks first in the middle of an activity, otherwise goes back. */
+export function useBackButton(): () => boolean {
+  const goBack = useGoBack();
+  const setOpen = useLeaveDialogStore((state) => state.setOpen);
+  return useCallback(() => {
+    if (!shouldAskBeforeLeaving()) return goBack();
+    setOpen(true);
+    return true;
+  }, [goBack, setOpen]);
 }

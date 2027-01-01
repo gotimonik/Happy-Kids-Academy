@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { Capacitor } from "@capacitor/core";
 import { App } from "@capacitor/app";
-import { useGoBack } from "@/lib/navigation/use-go-back";
+import { useBackButton } from "@/lib/navigation/use-go-back";
 
 /** Closes the top open popup, if there is one. Radix closes the top layer on Escape. */
 function closeOpenDialog(): boolean {
@@ -17,26 +17,25 @@ function closeOpenDialog(): boolean {
  * real app, in this order:
  *
  *  1. a popup is open → close it;
- *  2. otherwise → go back one screen (the same as the on-screen Back button,
- *     see `lib/navigation/trail.ts`), however many cards or questions were
- *     stepped through on this one;
+ *  2. otherwise → the same as the on-screen Back button: ask first inside an
+ *     activity, then go back (see `lib/navigation/trail.ts`);
  *  3. on Home → send the app to the background.
  */
 export function BackButtonHandler() {
-  const goBack = useGoBack();
+  const pressBack = useBackButton();
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
 
     const listenerPromise = App.addListener("backButton", () => {
       if (closeOpenDialog()) return;
-      if (!goBack()) void App.minimizeApp();
+      if (!pressBack()) void App.minimizeApp();
     });
 
     return () => {
       void listenerPromise.then((listener) => listener.remove());
     };
-  }, [goBack]);
+  }, [pressBack]);
 
   return null;
 }

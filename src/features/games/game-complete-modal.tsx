@@ -92,7 +92,7 @@ export function GameCompleteModal({
   return (
     <>
       {/* Closing the popup must never be a dead end: the button stays on the page. */}
-      {trigger && !open && playAgain}
+      {trigger && !open && <div data-activity-done>{playAgain}</div>}
       <Dialog open={open} onOpenChange={setOpen}>
         {open && celebrate && <ConfettiOverlay />}
         <DialogContent className="rounded-[2rem] text-center">

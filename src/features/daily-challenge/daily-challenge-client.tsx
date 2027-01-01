@@ -67,7 +67,9 @@ export function DailyChallengeClient() {
 
   if (completedBeforeVisit) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center shadow-lg">
+      <div
+        data-activity-done
+        className="flex flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center shadow-lg">
         <p aria-hidden="true" className="text-6xl drop-shadow-sm">
           <Emoji className="drop-3d">🎉</Emoji>
         </p>

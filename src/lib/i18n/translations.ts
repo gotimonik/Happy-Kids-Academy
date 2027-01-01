@@ -49,6 +49,11 @@ const en = {
   "brain.yourTurn": "Your turn!",
   "brain.tryAgain": "Good try! Have another go.",
 
+  "leave.title": "Do you want to stop?",
+  "leave.stay": "Keep going",
+  "leave.go": "Go back to {place}",
+  "leave.spoken": "Do you want to stop? Tap green to keep going.",
+
   "nav.home": "Home",
   "nav.games": "Games",
   "nav.rewards": "Rewards",
@@ -191,6 +196,11 @@ const gu: Record<TranslationKey, string> = {
   "brain.yourTurn": "તમારો વારો!",
   "brain.tryAgain": "સરસ પ્રયાસ! ફરી કરો.",
 
+  "leave.title": "શું તમારે બંધ કરવું છે?",
+  "leave.stay": "ચાલુ રાખો",
+  "leave.go": "{place} પર પાછા જાઓ",
+  "leave.spoken": "શું તમારે બંધ કરવું છે? ચાલુ રાખવા લીલું બટન દબાવો.",
+
   "nav.home": "ઘર",
   "nav.games": "રમતો",
   "nav.rewards": "ઈનામો",
@@ -330,6 +340,11 @@ const hi: Record<TranslationKey, string> = {
   "brain.look": "देखो!",
   "brain.yourTurn": "तुम्हारी बारी!",
   "brain.tryAgain": "अच्छी कोशिश! फिर से करो।",
+
+  "leave.title": "क्या आप रुकना चाहते हैं?",
+  "leave.stay": "जारी रखें",
+  "leave.go": "{place} पर वापस जाएं",
+  "leave.spoken": "क्या आप रुकना चाहते हैं? जारी रखने के लिए हरा बटन दबाएं।",
 
   "nav.home": "होम",
   "nav.games": "खेल",

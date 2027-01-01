@@ -1,5 +1,6 @@
 /** Emoji that have a 3D picture in `public/images/emoji` (see the LICENSE file there). Anything else falls back to the text emoji. */
 export const EMOJI_ART: ReadonlySet<string> = new Set([
+  "1f44b",
   "1f308", "1f30a", "1f319", "1f31d", "1f31e", "1f31f", "1f326", "1f330", "1f332", "1f333",
   "1f335", "1f336", "1f33a", "1f33b", "1f33c", "1f33d", "1f33e", "1f33f", "1f343", "1f344",
   "1f345", "1f346", "1f347", "1f348", "1f349", "1f34a", "1f34b", "1f34c", "1f34d", "1f34e",

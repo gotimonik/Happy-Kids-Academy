@@ -28,7 +28,9 @@ export function CelebrateScreen({
   }, []);
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col items-center gap-3 rounded-3xl panel-3d p-6 text-center">
+    <div
+      data-activity-done
+      className="mx-auto flex w-full max-w-md flex-col items-center gap-3 rounded-3xl panel-3d p-6 text-center">
       <ConfettiOverlay />
       <span aria-hidden="true" className="animate-float text-7xl leading-none">
         <Emoji className="drop-3d">{result.starsEarned === 3 ? "🏆" : "🌟"}</Emoji>

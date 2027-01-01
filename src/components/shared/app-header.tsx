@@ -3,9 +3,9 @@
 import { ArrowLeft } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "@/lib/i18n/use-translation";
-import { pageTitle } from "@/lib/navigation/page-title";
+import { isActivityRoute, pageTitle } from "@/lib/navigation/page-title";
 import { TAB_ROOTS } from "@/lib/navigation/trail";
-import { useGoBack } from "@/lib/navigation/use-go-back";
+import { useBackButton } from "@/lib/navigation/use-go-back";
 import { SoundToggle } from "./sound-toggle";
 import { StarsPill } from "./stars-pill";
 import { normalizePathname, StaticLink as Link } from "./static-link";
@@ -17,7 +17,7 @@ import { normalizePathname, StaticLink as Link } from "./static-link";
 export function AppHeader() {
   const pathname = normalizePathname(usePathname());
   const t = useTranslation();
-  const goBack = useGoBack();
+  const pressBack = useBackButton();
   const title = pageTitle(pathname, t);
   const isRoot = (TAB_ROOTS as readonly string[]).includes(pathname);
 
@@ -42,7 +42,7 @@ export function AppHeader() {
           <>
             <button
               type="button"
-              onClick={goBack}
+              onClick={pressBack}
               aria-label={t("learn.back")}
               className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[#6C5CE7] shadow-[0_3px_0_0_rgba(0,0,0,0.2)] transition-transform active:translate-y-[3px] active:shadow-none"
             >
@@ -51,7 +51,7 @@ export function AppHeader() {
             <span className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</span>
           </>
         )}
-        <StarsPill />
+        <StarsPill asLink={!isActivityRoute(pathname)} />
         <SoundToggle />
       </div>
     </header>

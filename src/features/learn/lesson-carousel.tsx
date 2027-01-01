@@ -120,7 +120,9 @@ export function LessonCarousel({ category }: { category: LearningCategory }) {
 
   if (finished) {
     return (
-      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-3xl panel-3d p-6 text-center">
+      <div
+        data-activity-done
+        className="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-3xl panel-3d p-6 text-center">
         <ConfettiOverlay />
         <span aria-hidden="true" className="animate-float text-7xl leading-none">
           <Emoji className="drop-3d">🏅</Emoji>
