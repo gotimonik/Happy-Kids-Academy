@@ -8,7 +8,11 @@ import { Button } from "@/components/ui/button";
 import { StaticLink } from "@/components/shared/static-link";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.happykids.academy";
+/** Store names stay as they are in every language. */
+const STORES = [
+  { name: "App Store", url: "https://apps.apple.com/app/id6820455448" },
+  { name: "Google Play", url: "https://play.google.com/store/apps/details?id=com.happykids.academy" },
+] as const;
 
 /** `localStorage` key remembering a dismissal — a one-off cosmetic flag with
  * nothing else in the app that needs to read or react to it, so a plain
@@ -20,8 +24,8 @@ const DISMISSED_KEY = "hka:installBannerDismissed";
 const BANNER_GREEN = "#1B8A50";
 
 /**
- * A big "get the app" banner on the Home page — shown only to visitors on
- * the web build. Someone already inside the packaged Android app has
+ * A big "get the app" banner on the Home page, with a button for each store —
+ * shown only to visitors on the web build. Someone already inside the iPhone or Android app has
  * nothing to install, so `Capacitor.isNativePlatform()` hides this there
  * entirely. Dismissing it is remembered in `localStorage` so a visitor who's
  * already seen it (or already has the app) isn't asked again on every visit.
@@ -54,7 +58,7 @@ export function InstallAppBanner() {
 
   return (
     <section
-      className="block-3d relative flex flex-col items-center gap-3 rounded-3xl p-5 text-center text-white sm:flex-row sm:gap-4 sm:py-4 sm:pl-4 sm:pr-14 sm:text-left"
+      className="block-3d relative flex flex-col items-center gap-3 rounded-3xl p-5 text-center text-white md:flex-row md:gap-4 md:py-4 md:pl-4 md:pr-14 md:text-left"
       style={{ "--block": BANNER_GREEN } as CSSProperties}
     >
       <button
@@ -75,16 +79,21 @@ export function InstallAppBanner() {
         <p className="mt-0.5 text-sm font-semibold text-white">{t("home.installBanner.description")}</p>
       </div>
 
-      <Button
-        asChild
-        accentColor="#FFFFFF"
-        className="relative w-full shrink-0 text-[#1B7A43] hover:brightness-105 sm:w-auto"
-      >
-        <StaticLink href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-          <Download className="size-5" aria-hidden="true" />
-          {t("home.installBanner.cta")}
-        </StaticLink>
-      </Button>
+      <div className="relative grid w-full shrink-0 gap-3 min-[360px]:grid-cols-2 md:w-auto">
+        {STORES.map((store) => (
+          <Button
+            key={store.name}
+            asChild
+            accentColor="#FFFFFF"
+            className="px-3 text-[#1B7A43] hover:brightness-105 md:px-5"
+          >
+            <StaticLink href={store.url} target="_blank" rel="noopener noreferrer">
+              <Download className="size-5" aria-hidden="true" />
+              {store.name}
+            </StaticLink>
+          </Button>
+        ))}
+      </div>
     </section>
   );
 }
