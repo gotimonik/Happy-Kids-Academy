@@ -7,6 +7,7 @@ import { usePetStore } from "./pet-store";
 import { useProgressStore } from "./progress-store";
 import { useStickerStore } from "./sticker-store";
 import { useStreakStore } from "./streak-store";
+import { useWorldStore } from "./world-store";
 import { useWritingPracticeStore } from "./writing-practice-store";
 
 /** Settings' "Reset Progress". Saved drawings and colorings are kept: they're the child's own work. */
@@ -21,4 +22,5 @@ export function resetChildProgress() {
   useActivityStore.getState().resetAll();
   usePetStore.getState().resetAll();
   useStickerStore.getState().resetAll();
+  useWorldStore.getState().resetAll();
 }

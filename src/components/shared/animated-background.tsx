@@ -1,4 +1,6 @@
+import { WorldInBackground } from "@/features/world/world-in-background";
 import { Emoji } from "./emoji";
+import { Hills } from "./hills";
 import { ThemeSky } from "./theme-sky";
 
 const CLOUDS = [
@@ -62,19 +64,7 @@ export function AnimatedBackground() {
       <ThemeSky />
 
       <div className="absolute inset-x-0 bottom-0 h-[34vh] min-h-52">
-        <svg viewBox="0 0 1440 360" preserveAspectRatio="none" className="absolute inset-0 size-full">
-          <defs>
-            {[1, 2, 3].map((layer) => (
-              <linearGradient key={layer} id={`hill-${layer}`} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor={`var(--scene-hill-${layer}-top)`} />
-                <stop offset="1" stopColor={`var(--scene-hill-${layer})`} />
-              </linearGradient>
-            ))}
-          </defs>
-          <path fill="url(#hill-1)" d="M0 150C200 40 420 30 640 130S1100 190 1440 70V360H0Z" />
-          <path fill="url(#hill-2)" d="M0 190C260 120 480 250 760 200S1220 100 1440 190V360H0Z" />
-          <path fill="url(#hill-3)" d="M0 280C300 200 560 320 860 270S1260 230 1440 290V360H0Z" />
-        </svg>
+        <Hills id="hill" />
         {SCENERY.map((item, index) => (
           <span
             key={index}
@@ -84,6 +74,7 @@ export function AnimatedBackground() {
             <Emoji>{item.art}</Emoji>
           </span>
         ))}
+        <WorldInBackground />
       </div>
     </div>
   );

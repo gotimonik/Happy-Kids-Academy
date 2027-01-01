@@ -17,7 +17,7 @@ export function MyCorner() {
       <div className="col-span-2">
         <PetCard />
       </div>
-      <div className="col-span-2">
+      <div>
         <FeatureCard
           href="/stickers"
           art="📖"
@@ -26,8 +26,19 @@ export function MyCorner() {
           subtitle={t("stickers.count", { count: hydrated ? stickers : 0 })}
         />
       </div>
-      <DailyChallengeCard />
-      <BrainGymCard />
+      <FeatureCard
+        href="/world"
+        art="🏰"
+        color="#3E9B3A"
+        title={t("world.title")}
+        subtitle={t("world.subtitle")}
+      />
+      <div className="lg:col-span-2">
+        <DailyChallengeCard />
+      </div>
+      <div className="lg:col-span-2">
+        <BrainGymCard />
+      </div>
     </section>
   );
 }

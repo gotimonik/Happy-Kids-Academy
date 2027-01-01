@@ -84,6 +84,14 @@ const en = {
 
   "stickers.count": "{count} stickers",
 
+  "world.title": "My World",
+  "world.subtitle": "Build it your way!",
+  "world.start": "Pick something to put on your hills!",
+  "world.drag": "Drag things to move them!",
+  "world.putAway": "Put away",
+  "world.noCoins": "Play a game to get more coins!",
+  "world.full": "Your world is full! Put something away first.",
+
   "nav.home": "Home",
   "nav.games": "Games",
   "nav.rewards": "Rewards",
@@ -98,7 +106,7 @@ const en = {
   "settings.tapToReset": "Tap to reset",
   "settings.resetConfirmTitle": "Reset all progress?",
   "settings.resetConfirmDescription":
-    "This clears stars, coins, badges, lesson history, your daily streak, Daily Challenge and Brain Gym progress, the pet, stickers, and writing practice progress. Language and sound settings are kept. This cannot be undone.",
+    "This clears stars, coins, badges, lesson history, your daily streak, Daily Challenge and Brain Gym progress, the pet, stickers, your world, and writing practice progress. Language and sound settings are kept. This cannot be undone.",
   "settings.resetConfirmButton": "Reset progress",
   "settings.offlineNote": "This app works fully offline once loaded.",
 
@@ -261,6 +269,14 @@ const gu: Record<TranslationKey, string> = {
 
   "stickers.count": "{count} સ્ટિકર",
 
+  "world.title": "મારી દુનિયા",
+  "world.subtitle": "તમારી રીતે બનાવો!",
+  "world.start": "તમારી ટેકરી પર મૂકવા કંઈક પસંદ કરો!",
+  "world.drag": "ખસેડવા માટે ખેંચો!",
+  "world.putAway": "પાછું મૂકો",
+  "world.noCoins": "વધુ સિક્કા માટે રમત રમો!",
+  "world.full": "તમારી દુનિયા ભરાઈ ગઈ! પહેલા કંઈક પાછું મૂકો.",
+
   "nav.home": "ઘર",
   "nav.games": "રમતો",
   "nav.rewards": "ઈનામો",
@@ -275,7 +291,7 @@ const gu: Record<TranslationKey, string> = {
   "settings.tapToReset": "રીસેટ કરવા માટે ટેપ કરો",
   "settings.resetConfirmTitle": "શું બધી પ્રગતિ રીસેટ કરવી છે?",
   "settings.resetConfirmDescription":
-    "આ સ્ટાર્સ, કોઈન્સ, બેજ, પાઠનો ઇતિહાસ, તમારી દૈનિક સ્ટ્રીક, ડેઇલી ચેલેન્જ અને મગજની કસરતની પ્રગતિ, પાલતુ, સ્ટિકર અને લેખન અભ્યાસની પ્રગતિ સાફ કરે છે. ભાષા અને સાઉન્ડ સેટિંગ્સ રહેશે. આ પરત કરી શકાશે નહીં.",
+    "આ સ્ટાર્સ, કોઈન્સ, બેજ, પાઠનો ઇતિહાસ, તમારી દૈનિક સ્ટ્રીક, ડેઇલી ચેલેન્જ અને મગજની કસરતની પ્રગતિ, પાલતુ, સ્ટિકર, દુનિયા અને લેખન અભ્યાસની પ્રગતિ સાફ કરે છે. ભાષા અને સાઉન્ડ સેટિંગ્સ રહેશે. આ પરત કરી શકાશે નહીં.",
   "settings.resetConfirmButton": "પ્રગતિ રીસેટ કરો",
   "settings.offlineNote": "આ એપ લોડ થયા પછી સંપૂર્ણપણે ઓફલાઇન કામ કરે છે.",
 
@@ -436,6 +452,14 @@ const hi: Record<TranslationKey, string> = {
 
   "stickers.count": "{count} स्टिकर",
 
+  "world.title": "मेरी दुनिया",
+  "world.subtitle": "अपने ढंग से बनाओ!",
+  "world.start": "अपनी पहाड़ी पर रखने के लिए कुछ चुनो!",
+  "world.drag": "हिलाने के लिए खींचो!",
+  "world.putAway": "वापस रखो",
+  "world.noCoins": "और सिक्कों के लिए खेल खेलो!",
+  "world.full": "तुम्हारी दुनिया भर गई! पहले कुछ वापस रखो.",
+
   "nav.home": "होम",
   "nav.games": "खेल",
   "nav.rewards": "पुरस्कार",
@@ -450,7 +474,7 @@ const hi: Record<TranslationKey, string> = {
   "settings.tapToReset": "रीसेट करने के लिए टैप करें",
   "settings.resetConfirmTitle": "क्या सारी प्रगति रीसेट करें?",
   "settings.resetConfirmDescription":
-    "यह स्टार्स, कॉइन्स, बैज, पाठ इतिहास, आपकी डेली स्ट्रीक, डेली चैलेंज और दिमाग़ी कसरत की प्रगति, पालतू, स्टिकर और लेखन अभ्यास की प्रगति को मिटा देता है। भाषा और साउंड सेटिंग्स बनी रहेंगी। इसे पूर्ववत नहीं किया जा सकता।",
+    "यह स्टार्स, कॉइन्स, बैज, पाठ इतिहास, आपकी डेली स्ट्रीक, डेली चैलेंज और दिमाग़ी कसरत की प्रगति, पालतू, स्टिकर, दुनिया और लेखन अभ्यास की प्रगति को मिटा देता है। भाषा और साउंड सेटिंग्स बनी रहेंगी। इसे पूर्ववत नहीं किया जा सकता।",
   "settings.resetConfirmButton": "प्रगति रीसेट करें",
   "settings.offlineNote": "यह ऐप लोड होने के बाद पूरी तरह ऑफ़लाइन काम करता है।",
 

@@ -26,6 +26,7 @@ const TRANSLATED_TITLES: Record<string, TranslationKey> = {
   "/brain": "brain.title",
   "/pet": "pet.title",
   "/stickers": "stickers.title",
+  "/world": "world.title",
   "/rewards": "nav.rewards",
   "/parents": "nav.parents",
   "/study-coach": "home.tile.coachTitle",
