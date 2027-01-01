@@ -14,8 +14,8 @@ public class MainActivity extends BridgeActivity {
 
         View webView = getBridge().getWebView();
 
-        // The sky color at the top of every screen (see globals.css), so
+        // The launch screen color (see capacitor.config.ts), so
         // there's no white flash before the page's first paint.
-        webView.setBackgroundColor(Color.parseColor("#B5DFFF"));
+        webView.setBackgroundColor(Color.parseColor("#A9DBFF"));
     }
 }
