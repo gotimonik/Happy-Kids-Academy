@@ -152,6 +152,9 @@ const en = {
 
   "home.corner": "My Corner",
 
+  "stickers.nextPage": "Next page",
+  "stickers.prevPage": "Page before",
+
   "nav.home": "Home",
   "nav.games": "Games",
   "nav.rewards": "Rewards",
@@ -396,6 +399,9 @@ const gu: Record<TranslationKey, string> = {
 
   "home.corner": "મારો ખૂણો",
 
+  "stickers.nextPage": "આગળનું પાનું",
+  "stickers.prevPage": "પાછળનું પાનું",
+
   "nav.home": "ઘર",
   "nav.games": "રમતો",
   "nav.rewards": "ઈનામો",
@@ -637,6 +643,9 @@ const hi: Record<TranslationKey, string> = {
   "reminder.failed": "यह नहीं हो पाया। फिर कोशिश करें।",
 
   "home.corner": "मेरा कोना",
+
+  "stickers.nextPage": "अगला पन्ना",
+  "stickers.prevPage": "पिछला पन्ना",
 
   "nav.home": "होम",
   "nav.games": "खेल",

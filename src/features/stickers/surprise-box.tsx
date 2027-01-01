@@ -26,10 +26,13 @@ const COLOR = "#00959B";
 export function SurpriseBox({
   showBookLink = true,
   compact = false,
+  onWon,
 }: {
   showBookLink?: boolean;
   /** Just the box, for the end of the adventure path. */
   compact?: boolean;
+  /** Told which sticker came out, so the book can turn to its page. */
+  onWon?: (art: string) => void;
 }) {
   const stickersHydrated = useStoreHydrated(useStickerStore);
   const activityHydrated = useStoreHydrated(useActivityStore);
@@ -55,7 +58,10 @@ export function SurpriseBox({
     setPrize(won);
     playPop();
     playFanfare();
-    if (won.sticker) void speak(`${won.sticker.name}!`);
+    if (won.sticker) {
+      onWon?.(won.sticker.art);
+      void speak(`${won.sticker.name}!`);
+    }
   }
 
   function press() {
