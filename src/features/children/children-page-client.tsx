@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Emoji } from "@/components/shared/emoji";
 import { Skeleton } from "@/components/shared/skeleton-card";
-import { toNativeStaticHref } from "@/components/shared/static-link";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { switchToChild } from "@/lib/children/child-storage";
@@ -88,7 +87,7 @@ export function ChildrenPageClient() {
               <button
                 type="button"
                 aria-current={isActive || undefined}
-                onClick={() => (isActive ? router.push(toNativeStaticHref("/")) : switchToChild(child.id))}
+                onClick={() => (isActive ? router.push("/") : switchToChild(child.id))}
                 className={cn(
                   "tilt-3d panel-3d flex w-full flex-col items-center gap-2 rounded-3xl border-4 border-transparent px-2 pb-4 pt-6",
                   isActive && "border-success",
