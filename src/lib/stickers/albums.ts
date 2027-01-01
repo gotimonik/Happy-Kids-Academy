@@ -46,9 +46,12 @@ const ALL_STICKERS: readonly Sticker[] = STICKER_ALBUMS.flatMap((entry) => entry
 
 /**
  * The sticker for the next box: always one the child doesn't have, so there
- * are no duplicates and nothing to gamble on. `null` once the book is full.
+ * are no duplicates and nothing to gamble on. This week's theme stickers come
+ * first, while they're around. `null` once the book is full.
  */
-export function nextSticker(owned: readonly string[]): Sticker | null {
+export function nextSticker(owned: readonly string[], themeStickers: readonly Sticker[] = []): Sticker | null {
+  const themed = themeStickers.find((sticker) => !owned.includes(sticker.art));
+  if (themed) return themed;
   const missing = ALL_STICKERS.filter((sticker) => !owned.includes(sticker.art));
   return missing[Math.floor(Math.random() * missing.length)] ?? null;
 }

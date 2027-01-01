@@ -1,6 +1,7 @@
 import { GAME_REGISTRY } from "@/features/games/game-registry";
 import { BRAIN_GAMES } from "@/lib/brain/brain-games";
 import { seededShuffle } from "@/lib/quiz/seeded-random";
+import { themeFor } from "@/lib/themes/themes";
 import type { ActivityKind } from "@/store/activity-store";
 import type { GameId } from "@/types/game";
 
@@ -32,7 +33,10 @@ function first<T>(items: readonly T[], seed: string): T {
 
 /** Today's three stops: the same all day, different tomorrow. */
 export function adventureFor(dateKey: string): readonly AdventureStop[] {
-  const lesson = first(LESSONS, `learn:${dateKey}`);
+  // The lesson follows the week's theme every other day, so a theme is noticeable without repeating daily.
+  const themed = LESSONS.find(({ slug }) => slug === themeFor(dateKey).lesson);
+  const onTheme = Number(dateKey.slice(-2)) % 2 === 0;
+  const lesson = onTheme && themed ? themed : first(LESSONS, `learn:${dateKey}`);
   const game = first(
     GAME_REGISTRY.filter(({ id }) => STOP_GAMES.includes(id)),
     `play:${dateKey}`,

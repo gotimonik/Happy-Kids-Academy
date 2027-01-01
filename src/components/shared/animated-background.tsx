@@ -1,4 +1,5 @@
 import { Emoji } from "./emoji";
+import { ThemeSky } from "./theme-sky";
 
 const CLOUDS = [
   { top: "5.5rem", size: "8rem", duration: "95s", delay: "-25s" },
@@ -57,6 +58,8 @@ export function AnimatedBackground() {
       <span className="animate-balloon absolute left-[8%] top-[38%] text-5xl dark:opacity-60">
         <Emoji>🎈</Emoji>
       </span>
+
+      <ThemeSky />
 
       <div className="absolute inset-x-0 bottom-0 h-[34vh] min-h-52">
         <svg viewBox="0 0 1440 360" preserveAspectRatio="none" className="absolute inset-0 size-full">

@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { localDateKey } from "@/lib/date/local-date-key";
+import { themeFor } from "@/lib/themes/themes";
 import { nextSticker, type Sticker } from "@/lib/stickers/albums";
 import { ACTIVITY_KINDS, useTodaysActivity } from "./activity-store";
 import { useProgressStore } from "./progress-store";
@@ -33,7 +34,7 @@ export const useStickerStore = create<StickerStore>()(
       openBox: () => {
         const today = localDateKey();
         const { stickers, openedDay, openedCount } = get();
-        const sticker = nextSticker(stickers);
+        const sticker = nextSticker(stickers, themeFor(today).stickers);
         const coins = sticker ? BOX_COINS : FULL_BOOK_COINS;
         set({
           stickers: sticker ? [...stickers, sticker.art] : stickers,

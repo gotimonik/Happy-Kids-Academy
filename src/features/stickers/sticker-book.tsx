@@ -6,22 +6,32 @@ import { Skeleton } from "@/components/shared/skeleton-card";
 import { playPop } from "@/lib/audio/sounds";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
-import { STICKER_ALBUMS } from "@/lib/stickers/albums";
+import { STICKER_ALBUMS, type StickerAlbum } from "@/lib/stickers/albums";
+import { ALL_THEMES } from "@/lib/themes/themes";
 import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { cn } from "@/lib/utils";
 import { useStickerStore } from "@/store/sticker-store";
 import { SurpriseBox } from "./surprise-box";
 
+/** Festival and theme-week stickers, kept in their own album. */
+const SPECIALS: StickerAlbum = {
+  id: "specials",
+  title: "Special Days",
+  color: "#D97706",
+  stickers: ALL_THEMES.flatMap((theme) => theme.stickers),
+};
+const BOOK: readonly StickerAlbum[] = [SPECIALS, ...STICKER_ALBUMS];
+
 export function StickerBook() {
   const hydrated = useStoreHydrated(useStickerStore);
   const owned = useStickerStore((state) => state.stickers);
-  const [albumId, setAlbumId] = useState(STICKER_ALBUMS[0]?.id);
+  const [albumId, setAlbumId] = useState(BOOK[0]?.id);
   const { speak } = useSpeechSynthesis();
   const t = useTranslation();
 
   if (!hydrated) return <Skeleton className="mx-auto h-96 w-full max-w-lg rounded-3xl" />;
 
-  const album = STICKER_ALBUMS.find((entry) => entry.id === albumId) ?? STICKER_ALBUMS[0];
+  const album = BOOK.find((entry) => entry.id === albumId) ?? BOOK[0];
   if (!album) return null;
   const count = (stickers: readonly { art: string }[]) => stickers.filter(({ art }) => owned.includes(art)).length;
 
@@ -29,8 +39,8 @@ export function StickerBook() {
     <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
       <SurpriseBox showBookLink={false} />
 
-      <div role="tablist" aria-label={t("stickers.title")} className="grid grid-cols-6 gap-2">
-        {STICKER_ALBUMS.map((entry) => (
+      <div role="tablist" aria-label={t("stickers.title")} className="grid grid-cols-7 gap-1.5">
+        {BOOK.map((entry) => (
           <button
             key={entry.id}
             type="button"
@@ -39,7 +49,7 @@ export function StickerBook() {
             aria-label={entry.title}
             onClick={() => setAlbumId(entry.id)}
             className={cn(
-              "flex aspect-square items-center justify-center rounded-2xl text-[2rem] leading-none transition-transform active:scale-90",
+              "flex aspect-square items-center justify-center rounded-2xl text-[1.75rem] leading-none transition-transform active:scale-90",
               entry.id === album.id ? "block-3d scale-105" : "panel-3d",
             )}
             style={{ "--block": entry.color } as CSSProperties}

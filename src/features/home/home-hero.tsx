@@ -1,5 +1,6 @@
 import { LevelBadge } from "@/components/shared/level-badge";
 import { StreakFlameBadge } from "@/components/shared/streak-flame-badge";
+import { ThemeBadge } from "./theme-badge";
 import { AdventurePath } from "@/features/adventure/adventure-path";
 
 /** Intrinsic size of the banner artwork (`public/images/banner-*.webp`,
@@ -50,6 +51,7 @@ export function HomeHero() {
         <div className="flex flex-wrap gap-2">
           <LevelBadge />
           <StreakFlameBadge />
+          <ThemeBadge />
         </div>
         <AdventurePath />
       </div>
