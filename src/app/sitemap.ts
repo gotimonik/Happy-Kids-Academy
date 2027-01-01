@@ -20,6 +20,7 @@ const STATIC_ROUTES = [
   "/bedtime",
   "/children",
   "/rewards",
+  "/rewards/certificate",
   "/progress",
   "/parents",
   "/study-coach",

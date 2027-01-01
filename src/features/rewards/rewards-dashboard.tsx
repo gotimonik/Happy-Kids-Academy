@@ -1,9 +1,12 @@
 "use client";
 
 import { Emoji } from "@/components/shared/emoji";
-import { Award, CheckCircle2, Coins, GraduationCap, Star } from "lucide-react";
+import { Award, CheckCircle2, ChevronRight, Coins, Star } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/shared/skeleton-card";
+import { StaticLink as Link } from "@/components/shared/static-link";
+import { useTranslation } from "@/lib/i18n/use-translation";
+import { CERTIFICATE_STARS } from "@/lib/rewards/certificate";
 import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { tileGradient } from "@/lib/ui/tile-gradient";
 import { cn } from "@/lib/utils";
@@ -12,7 +15,6 @@ import { RewardStatCard } from "./reward-stat-card";
 import { ShareProgressButton } from "./share-progress-button";
 import { StreakCard } from "./streak-card";
 
-const CERTIFICATE_THRESHOLD = 15;
 const LEVEL_STARS = 8;
 const TROPHY_COLOR = "#D97706";
 const CERTIFICATE_COLOR = "#00877B";
@@ -45,9 +47,11 @@ export function RewardsDashboard() {
   const lessonsCompleted = useProgressStore((state) => state.lessonsCompleted);
   const hydrated = useStoreHydrated(useProgressStore);
 
+  const t = useTranslation();
+
   const starsIntoLevel = stars % LEVEL_STARS;
   const starsToNextLevel = LEVEL_STARS - starsIntoLevel;
-  const certificateUnlocked = stars >= CERTIFICATE_THRESHOLD;
+  const certificateUnlocked = stars >= CERTIFICATE_STARS;
 
   if (!hydrated) return <RewardsDashboardSkeleton />;
 
@@ -84,28 +88,22 @@ export function RewardsDashboard() {
         <RewardStatCard icon={<CheckCircle2 />} label="Lessons" value={lessonsCompleted} accentColor="#1FA866" />
       </div>
 
-      <div
+      <Link
+        href="/rewards/certificate"
         className={cn(
-          "flex w-full items-center gap-3 rounded-2xl p-4 font-bold shadow-sm",
-          !certificateUnlocked && "bg-muted text-muted-foreground",
+          "flex w-full items-center gap-3 rounded-2xl p-4 font-bold shadow-sm active:scale-[0.98]",
+          certificateUnlocked ? "text-white" : "bg-muted text-muted-foreground",
         )}
         style={certificateUnlocked ? tileGradient(CERTIFICATE_COLOR) : undefined}
       >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "flex size-10 shrink-0 items-center justify-center rounded-full",
-            certificateUnlocked ? "bg-white/20 text-white" : "bg-secondary",
-          )}
-        >
-          <GraduationCap className="size-5" />
+        <span aria-hidden="true" className={cn("text-4xl leading-none", !certificateUnlocked && "opacity-50")}>
+          <Emoji className="drop-3d">🎓</Emoji>
         </span>
-        <span className={cn("flex-1 text-left", certificateUnlocked && "text-white")}>
-          {certificateUnlocked
-            ? "Certificate unlocked! 🎓"
-            : `Earn ${CERTIFICATE_THRESHOLD - stars} more stars to unlock a certificate`}
+        <span className="flex-1 text-left">
+          {certificateUnlocked ? t("certificate.ready") : t("certificate.locked", { count: CERTIFICATE_STARS - stars })}
         </span>
-      </div>
+        <ChevronRight className="size-6 shrink-0" aria-hidden="true" />
+      </Link>
 
       <ShareProgressButton level={level} stars={stars} coins={coins} badges={badges} lessonsCompleted={lessonsCompleted} />
     </div>

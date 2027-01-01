@@ -34,7 +34,7 @@ export interface ProgressCard {
 
 export const PROGRESS_CARD_FILENAME = "happy-kids-academy-progress.png";
 
-function displayFont(): string {
+export function displayFont(): string {
   const fromBody =
     typeof document !== "undefined"
       ? getComputedStyle(document.body).getPropertyValue("--font-baloo").trim()
@@ -42,7 +42,7 @@ function displayFont(): string {
   return `${fromBody ? `${fromBody}, ` : ""}ui-rounded, system-ui, sans-serif`;
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
+export function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
@@ -52,7 +52,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 }
 
 /** `ctx.roundRect` only exists from iOS 16; the app supports iOS 15. */
-function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+export function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.arcTo(x + w, y, x + w, y + h, r);

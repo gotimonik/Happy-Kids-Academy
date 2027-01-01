@@ -31,6 +31,7 @@ const TRANSLATED_TITLES: Record<string, TranslationKey> = {
   "/bedtime": "bedtime.title",
   "/children": "children.title",
   "/rewards": "nav.rewards",
+  "/rewards/certificate": "certificate.title",
   "/parents": "nav.parents",
   "/study-coach": "home.tile.coachTitle",
   "/settings": "settings.title",
