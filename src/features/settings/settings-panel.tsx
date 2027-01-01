@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { DailyLimitRow } from "@/features/parent-controls/daily-limit-row";
 import { Skeleton } from "@/components/shared/skeleton-card";
 import { Switch } from "@/components/ui/switch";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -19,43 +20,17 @@ import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { cn } from "@/lib/utils";
 import { requestParentalGate } from "@/lib/parental-gate/request-parental-gate";
 import { trackEvent } from "@/lib/analytics/track-event";
+import { useParentControlsStore } from "@/store/parent-controls-store";
 import { resetChildProgress } from "@/store/reset-child-progress";
 import { useSettingsStore } from "@/store/settings-store";
 import { LANGUAGE_LABELS, type AppLanguage } from "@/types/settings";
+import { SettingRow } from "./setting-row";
 
 const LANGUAGES: readonly { value: AppLanguage; label: string }[] = [
   { value: "en", label: "ABC" },
   { value: "gu", label: "ગુ" },
   { value: "hi", label: "हि" },
 ];
-
-function SettingRow({
-  icon,
-  label,
-  control,
-  accentColor,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  control: React.ReactNode;
-  accentColor: string;
-}) {
-  return (
-    <div className="flex min-h-[4.5rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-3xl bg-card p-3 pr-4">
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="flex size-12 shrink-0 items-center justify-center rounded-2xl"
-          style={{ backgroundColor: `color-mix(in srgb, ${accentColor} 16%, transparent)`, color: accentColor }}
-        >
-          {icon}
-        </span>
-        <span className="font-display text-xl font-bold">{label}</span>
-      </div>
-      {control}
-    </div>
-  );
-}
 
 function SettingsPanelSkeleton() {
   return (
@@ -75,11 +50,12 @@ export function SettingsPanel() {
   const toggleVoice = useSettingsStore((state) => state.toggleVoice);
   const toggleMusic = useSettingsStore((state) => state.toggleMusic);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const hydrated = useStoreHydrated(useSettingsStore);
+  const settingsHydrated = useStoreHydrated(useSettingsStore);
+  const controlsHydrated = useStoreHydrated(useParentControlsStore);
   const { resolvedTheme, setTheme } = useTheme();
   const t = useTranslation();
 
-  if (!hydrated) return <SettingsPanelSkeleton />;
+  if (!settingsHydrated || !controlsHydrated) return <SettingsPanelSkeleton />;
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-3">
@@ -140,6 +116,9 @@ export function SettingsPanel() {
           />
         }
       />
+
+      <h2 className="mt-3 font-display text-lg font-bold">{t("parents.forGrownUps")}</h2>
+      <DailyLimitRow />
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <button

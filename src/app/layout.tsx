@@ -19,6 +19,7 @@ import { StreakMilestoneCelebration } from "@/components/shared/streak-milestone
 import { StreakTracker } from "@/components/shared/streak-tracker";
 import { TapFeedback } from "@/components/shared/tap-feedback";
 import { TiltEffect } from "@/components/shared/tilt-effect";
+import { TimeUpScreen } from "@/features/parent-controls/time-up-screen";
 import "./globals.css";
 
 const baloo = Baloo_2({
@@ -184,7 +185,8 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <GoogleAnalytics />
           </Suspense>
-          {/* "Ask a grown-up" check before leaving the iOS app or erasing progress. */}
+          {/* "Ask a grown-up" check before leaving the iOS app, erasing progress, or changing limits. */}
+          <TimeUpScreen />
           <ParentalGateHost />
           <AppShell>{children}</AppShell>
         </ThemeProvider>

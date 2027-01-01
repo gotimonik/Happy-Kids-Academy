@@ -24,6 +24,7 @@ const CHILD_STORE_NAMES = [
   "hka-writing-practice",
   "hka-brain",
   "hka-activity",
+  "hka-play-time",
   "hka-pet",
   "hka-stickers",
   "hka-world",
