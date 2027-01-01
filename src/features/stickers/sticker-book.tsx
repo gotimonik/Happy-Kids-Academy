@@ -36,27 +36,42 @@ export function StickerBook() {
   const count = (stickers: readonly { art: string }[]) => stickers.filter(({ art }) => owned.includes(art)).length;
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
-      <SurpriseBox showBookLink={false} />
+    // One column on phones. On wide screens the albums sit beside the page, so a whole album fits without scrolling.
+    <div className="mx-auto grid w-full max-w-lg items-start gap-4 lg:max-w-none lg:grid-cols-[17.5rem_1fr] lg:gap-6">
+      <div className="flex flex-col gap-4">
+        <SurpriseBox showBookLink={false} />
 
-      <div role="tablist" aria-label={t("stickers.title")} className="grid grid-cols-7 gap-1.5">
-        {BOOK.map((entry) => (
-          <button
-            key={entry.id}
-            type="button"
-            role="tab"
-            aria-selected={entry.id === album.id}
-            aria-label={entry.title}
-            onClick={() => setAlbumId(entry.id)}
-            className={cn(
-              "flex aspect-square items-center justify-center rounded-2xl text-[1.75rem] leading-none transition-transform active:scale-90",
-              entry.id === album.id ? "block-3d scale-105" : "panel-3d",
-            )}
-            style={{ "--block": entry.color } as CSSProperties}
-          >
-            <Emoji>{entry.stickers[0]?.art ?? "⭐"}</Emoji>
-          </button>
-        ))}
+        <div
+          role="tablist"
+          aria-label={t("stickers.title")}
+          className="grid grid-cols-7 gap-1.5 lg:grid-cols-1 lg:gap-2.5"
+        >
+          {BOOK.map((entry) => (
+            <button
+              key={entry.id}
+              type="button"
+              role="tab"
+              aria-selected={entry.id === album.id}
+              aria-label={entry.title}
+              onClick={() => setAlbumId(entry.id)}
+              className={cn(
+                "flex items-center justify-center gap-3 rounded-2xl transition-transform active:scale-90 max-lg:aspect-square lg:h-13 lg:justify-start lg:px-3.5",
+                entry.id === album.id ? "block-3d text-white max-lg:scale-105" : "panel-3d",
+              )}
+              style={{ "--block": entry.color } as CSSProperties}
+            >
+              <span aria-hidden="true" className="text-[1.75rem] leading-none">
+                <Emoji>{entry.stickers[0]?.art ?? "⭐"}</Emoji>
+              </span>
+              <span className="hidden min-w-0 flex-1 truncate text-left font-display text-base font-bold lg:block">
+                {entry.title}
+              </span>
+              <span className="hidden text-sm font-extrabold opacity-80 lg:block">
+                {count(entry.stickers)}/{entry.stickers.length}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <section
@@ -70,7 +85,13 @@ export function StickerBook() {
             {count(album.stickers)} / {album.stickers.length}
           </span>
         </div>
-        <div key={album.id} className="stagger-in mt-3 grid grid-cols-4 gap-2.5">
+        <div
+          key={album.id}
+          className={cn(
+            "stagger-in mt-3 grid grid-cols-4 gap-2.5",
+            album.stickers.length > 12 ? "sm:max-lg:grid-cols-5 lg:grid-cols-7" : "lg:grid-cols-4 lg:gap-4",
+          )}
+        >
           {album.stickers.map((sticker) => {
             const has = owned.includes(sticker.art);
             return (
@@ -79,18 +100,21 @@ export function StickerBook() {
                 type="button"
                 data-own-sound
                 disabled={!has}
-                aria-label={has ? sticker.name : t("stickers.missing")}
+                aria-label={has ? sticker.name : `${sticker.name}. ${t("stickers.missing")}`}
                 onClick={() => {
                   playPop();
                   void speak(sticker.name);
                 }}
                 className={cn(
-                  "flex aspect-square items-center justify-center rounded-2xl text-5xl leading-none focus-visible:outline-2 focus-visible:outline-ring",
-                  has ? "tilt-3d bg-linear-to-b from-[#FFF6D6] to-[#FFE08A] shadow-md" : "border-2 border-dashed border-border",
+                  "flex items-center justify-center rounded-2xl text-5xl leading-none focus-visible:outline-2 focus-visible:outline-ring",
+                  album.stickers.length > 12 ? "aspect-square" : "aspect-square lg:aspect-[1.35] lg:text-6xl",
+                  has
+                    ? "tilt-3d bg-linear-to-b from-[#FFF6D6] to-[#FFE08A] shadow-md"
+                    : "border-2 border-dashed border-border bg-secondary/40",
                 )}
               >
-                {/* Missing stickers show as a faint shape, so there's something to look forward to. */}
-                <span className={has ? undefined : "opacity-15 brightness-0 dark:invert"}>
+                {/* Missing stickers are faded but still clear, so there's something to look forward to. */}
+                <span className={has ? undefined : "opacity-65 saturate-[0.7]"}>
                   <Emoji className={has ? "drop-3d" : undefined}>{sticker.art}</Emoji>
                 </span>
               </button>

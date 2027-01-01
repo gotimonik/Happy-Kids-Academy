@@ -57,29 +57,30 @@ export function RewardsDashboard() {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div
-        className="relative w-full overflow-hidden rounded-3xl p-6 text-center text-white shadow-lg sm:p-8"
-        style={tileGradient(TROPHY_COLOR)}
-      >
-
-        <p aria-hidden="true" className="animate-float relative text-7xl">
-          <Emoji className="drop-3d">🏆</Emoji>
-        </p>
-        <h1 className="relative mt-2 font-display text-2xl font-bold">Level {level}</h1>
-        <p className="relative mt-1 text-base font-bold">
-          {starsToNextLevel} more {starsToNextLevel === 1 ? "star" : "stars"} to Level {level + 1}
-        </p>
-        <div className="relative mx-auto mt-4 max-w-xs">
-          <Progress
-            value={(starsIntoLevel / LEVEL_STARS) * 100}
-            className="h-4 bg-black/20"
-            indicatorStyle={{ backgroundColor: "white" }}
-            aria-label={`${starsIntoLevel} of ${LEVEL_STARS} stars toward Level ${level + 1}`}
-          />
+      <div className="grid w-full gap-4 lg:grid-cols-2">
+        <div
+          className="relative flex w-full flex-col justify-center overflow-hidden rounded-3xl p-6 text-center text-white shadow-lg sm:p-8"
+          style={tileGradient(TROPHY_COLOR)}
+        >
+          <p aria-hidden="true" className="animate-float relative text-7xl">
+            <Emoji className="drop-3d">🏆</Emoji>
+          </p>
+          <h1 className="relative mt-2 font-display text-2xl font-bold">Level {level}</h1>
+          <p className="relative mt-1 text-base font-bold">
+            {starsToNextLevel} more {starsToNextLevel === 1 ? "star" : "stars"} to Level {level + 1}
+          </p>
+          <div className="relative mx-auto mt-4 w-full max-w-xs">
+            <Progress
+              value={(starsIntoLevel / LEVEL_STARS) * 100}
+              className="h-4 bg-black/20"
+              indicatorStyle={{ backgroundColor: "white" }}
+              aria-label={`${starsIntoLevel} of ${LEVEL_STARS} stars toward Level ${level + 1}`}
+            />
+          </div>
         </div>
-      </div>
 
-      <StreakCard />
+        <StreakCard />
+      </div>
 
       <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
         <RewardStatCard icon={<Star className="fill-current" />} label="Stars" value={stars} accentColor="#D97706" />
@@ -105,7 +106,13 @@ export function RewardsDashboard() {
         <ChevronRight className="size-6 shrink-0" aria-hidden="true" />
       </Link>
 
-      <ShareProgressButton level={level} stars={stars} coins={coins} badges={badges} lessonsCompleted={lessonsCompleted} />
+      <ShareProgressButton
+        level={level}
+        stars={stars}
+        coins={coins}
+        badges={badges}
+        lessonsCompleted={lessonsCompleted}
+      />
     </div>
   );
 }

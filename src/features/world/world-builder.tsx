@@ -136,49 +136,52 @@ export function WorldBuilder() {
   const hint = message ? t(`world.${message}`) : placed.length > 0 ? t("world.drag") : t("world.start");
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <div
-        className="panel-3d relative h-64 scroll-mt-20 overflow-hidden sm:h-80 rounded-3xl bg-gradient-to-b from-[#bfe3ff] to-[#eaf6ff] dark:from-[#17204a] dark:to-[#2b3a75]"
-        onPointerDown={(event) => {
-          if (!(event.target as HTMLElement).closest("button")) setSelected(null);
-        }}
-      >
-        <div ref={hillsRef} className="absolute inset-x-0 bottom-0" style={{ height: `${HILLS_HEIGHT * 100}%` }}>
-          <Hills id="world-hill" />
-          {placed.map((item) => (
-            <WorldPiece
-              key={item.id}
-              item={item}
-              selected={selected === item.id}
-              toWorld={toWorld}
-              onSelect={() => {
-                setSelected(item.id);
-                setMessage(null);
+    // On wide screens the shelf sits beside the hills, so both are always in view.
+    <div className="mx-auto grid w-full max-w-2xl items-start gap-4 lg:max-w-none lg:grid-cols-[1fr_22rem] lg:gap-6">
+      <div className="flex flex-col gap-4">
+        <div
+          className="panel-3d relative h-64 scroll-mt-20 overflow-hidden sm:h-80 lg:h-[28rem] rounded-3xl bg-gradient-to-b from-[#bfe3ff] to-[#eaf6ff] dark:from-[#17204a] dark:to-[#2b3a75]"
+          onPointerDown={(event) => {
+            if (!(event.target as HTMLElement).closest("button")) setSelected(null);
+          }}
+        >
+          <div ref={hillsRef} className="absolute inset-x-0 bottom-0" style={{ height: `${HILLS_HEIGHT * 100}%` }}>
+            <Hills id="world-hill" />
+            {placed.map((item) => (
+              <WorldPiece
+                key={item.id}
+                item={item}
+                selected={selected === item.id}
+                toWorld={toWorld}
+                onSelect={() => {
+                  setSelected(item.id);
+                  setMessage(null);
+                }}
+              />
+            ))}
+          </div>
+          <span className="absolute right-3 top-3">
+            <CoinPill />
+          </span>
+          {selected !== null && (
+            <button
+              type="button"
+              onClick={() => {
+                putAway(selected);
+                setSelected(null);
               }}
-            />
-          ))}
+              className="panel-3d absolute left-3 top-3 inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-extrabold active:scale-95"
+            >
+              <Archive className="size-5" aria-hidden="true" />
+              {t("world.putAway")}
+            </button>
+          )}
         </div>
-        <span className="absolute right-3 top-3">
-          <CoinPill />
-        </span>
-        {selected !== null && (
-          <button
-            type="button"
-            onClick={() => {
-              putAway(selected);
-              setSelected(null);
-            }}
-            className="panel-3d absolute left-3 top-3 inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-extrabold active:scale-95"
-          >
-            <Archive className="size-5" aria-hidden="true" />
-            {t("world.putAway")}
-          </button>
-        )}
-      </div>
 
-      <p role="status" className="text-center text-base font-extrabold">
-        {hint}
-      </p>
+        <p role="status" className="text-center text-base font-extrabold">
+          {hint}
+        </p>
+      </div>
 
       <ShopGrid items={WORLD_ITEMS} coins={coins} owned={box} onPick={pick} />
     </div>
