@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -61,4 +62,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- navigator.vibrate() does nothing in the WebView without this. Granted automatically, never prompts. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- The reminder plugin asks for this, but a daily reminder doesn't need the exact minute. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>

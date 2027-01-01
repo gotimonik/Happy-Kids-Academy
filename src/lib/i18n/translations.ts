@@ -141,6 +141,15 @@ const en = {
   "limit.more": "{count} more minutes",
   "limit.noneToday": "No limit today",
 
+  "reminder.setting": "Daily reminder",
+  "reminder.hint": "One a day, for you, not your child",
+  "reminder.appOnly": "Works in the Android and iPhone apps",
+  "reminder.time": "Reminder time",
+  "reminder.title": "Happy Kids Academy",
+  "reminder.body": "Is it a good time for a little learning with your child?",
+  "reminder.notAllowed": "Please allow notifications for this app in your phone's settings, then try again.",
+  "reminder.failed": "That didn't work. Please try again.",
+
   "nav.home": "Home",
   "nav.games": "Games",
   "nav.rewards": "Rewards",
@@ -375,6 +384,15 @@ const gu: Record<TranslationKey, string> = {
   "limit.more": "વધુ {count} મિનિટ",
   "limit.noneToday": "આજે મર્યાદા નહીં",
 
+  "reminder.setting": "રોજનું રિમાઇન્ડર",
+  "reminder.hint": "દિવસમાં એક, તમારા માટે, બાળક માટે નહીં",
+  "reminder.appOnly": "Android અને iPhone ઍપમાં કામ કરે છે",
+  "reminder.time": "રિમાઇન્ડરનો સમય",
+  "reminder.title": "Happy Kids Academy",
+  "reminder.body": "તમારા બાળક સાથે થોડું શીખવાનો આ સારો સમય છે?",
+  "reminder.notAllowed": "ફોનના સેટિંગ્સમાં આ ઍપ માટે નોટિફિકેશન ચાલુ કરો, પછી ફરી પ્રયાસ કરો.",
+  "reminder.failed": "તે ન થયું. ફરી પ્રયાસ કરો.",
+
   "nav.home": "ઘર",
   "nav.games": "રમતો",
   "nav.rewards": "ઈનામો",
@@ -606,6 +624,15 @@ const hi: Record<TranslationKey, string> = {
   "limit.grownUps": "सिर्फ़ अभिभावकों के लिए",
   "limit.more": "{count} मिनट और",
   "limit.noneToday": "आज कोई सीमा नहीं",
+
+  "reminder.setting": "रोज़ का रिमाइंडर",
+  "reminder.hint": "दिन में एक, आपके लिए, बच्चे के लिए नहीं",
+  "reminder.appOnly": "Android और iPhone ऐप में काम करता है",
+  "reminder.time": "रिमाइंडर का समय",
+  "reminder.title": "Happy Kids Academy",
+  "reminder.body": "क्या बच्चे के साथ थोड़ा सीखने का यह अच्छा समय है?",
+  "reminder.notAllowed": "फ़ोन की सेटिंग में इस ऐप के नोटिफ़िकेशन चालू करें, फिर कोशिश करें।",
+  "reminder.failed": "यह नहीं हो पाया। फिर कोशिश करें।",
 
   "nav.home": "होम",
   "nav.games": "खेल",

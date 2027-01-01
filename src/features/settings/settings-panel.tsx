@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { DailyLimitRow } from "@/features/parent-controls/daily-limit-row";
+import { ReminderRow } from "@/features/parent-controls/reminder-row";
 import { Skeleton } from "@/components/shared/skeleton-card";
 import { Switch } from "@/components/ui/switch";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -119,6 +120,7 @@ export function SettingsPanel() {
 
       <h2 className="mt-3 font-display text-lg font-bold">{t("parents.forGrownUps")}</h2>
       <DailyLimitRow />
+      <ReminderRow />
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <button
