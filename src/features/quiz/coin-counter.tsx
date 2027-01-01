@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { playCoin } from "@/lib/audio/sounds";
 import { Emoji } from "@/components/shared/emoji";
 
 const COINS = [
@@ -23,6 +24,7 @@ export function CoinCounter({ value, label }: { value: number; label: string }) 
 
   useEffect(() => {
     if (shown === value) return;
+    playCoin();
     const from = shown;
     const startedAt = performance.now();
     let frame = requestAnimationFrame(function tick(now) {

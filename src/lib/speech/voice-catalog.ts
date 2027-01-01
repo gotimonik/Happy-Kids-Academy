@@ -54,6 +54,25 @@ export function primeVoiceCatalog(): void {
   void loadVoices();
 }
 
+/** Mac and iPhone ship joke voices under English. They can come first in the list, so they're ruled out by name. */
+const NOVELTY =
+  /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+/** The clearest, friendliest of the voices that come with each system. */
+const CLEAR = /^(samantha|ava|allison|susan|zoe|nicky|karen|moira|tessa|serena|kate|veena|isha|lekha|kiyara)\b/i;
+
+/** Higher is nicer to listen to. */
+function voiceScore(voice: SpeechSynthesisVoice): number {
+  if (NOVELTY.test(voice.name)) return -1;
+  let score = voice.default ? 1 : 0;
+  if (/natural|neural|premium/i.test(voice.name)) score += 8;
+  else if (/enhanced|siri/i.test(voice.name)) score += 6;
+  else if (/google/i.test(voice.name)) score += 5;
+  if (CLEAR.test(voice.name)) score += 3;
+  // Plain robotic voices on Linux and old Android.
+  if (/espeak|compact/i.test(voice.name)) score -= 3;
+  return score;
+}
+
 export async function pickBestVoice(
   locale: string
 ): Promise<SpeechSynthesisVoice | undefined> {
@@ -85,44 +104,5 @@ export async function pickBestVoice(
     return undefined;
   }
 
-  const qualityPattern =
-    /google|natural|neural|enhanced|premium/i;
-
-  return (
-    candidates.find((v) => qualityPattern.test(v.name)) ??
-    candidates.find((v) => v.default) ??
-    candidates[0]
-  );
-}
-
-export async function speak(
-  text: string,
-  locale = "en-US"
-): Promise<void> {
-  if (
-    typeof window === "undefined" ||
-    !("speechSynthesis" in window)
-  ) {
-    return;
-  }
-
-  const synth = window.speechSynthesis;
-
-  synth.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-
-  utterance.lang = locale;
-
-  const voice = await pickBestVoice(locale);
-
-  if (voice) {
-    utterance.voice = voice;
-  }
-
-  utterance.rate = 0.95;
-  utterance.pitch = 1;
-  utterance.volume = 1;
-
-  synth.speak(utterance);
+  return candidates.reduce((best, voice) => (voiceScore(voice) > voiceScore(best) ? voice : best));
 }

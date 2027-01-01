@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
+import { quietenEffects } from "@/lib/audio/sounds";
 import { useSettingsStore } from "@/store/settings-store";
 import { LANGUAGE_LOCALES } from "@/types/settings";
 import {
@@ -9,6 +10,9 @@ import {
   primeVoiceCatalog,
 } from "./voice-catalog";
 import { isNativeTTSSupported, NativeTTS } from "./native-tts";
+
+/** A little slower than normal speech: these are often words a child is hearing for the first time. */
+const DEFAULT_RATE = 0.9;
 
 export interface SpeakOptions {
   readonly locale?: string;
@@ -69,16 +73,19 @@ export function useSpeechSynthesis() {
   const speakNow = useCallback(
     async (text: string, options: SpeakOptions) => {
       if (useNativeTTS) {
+        quietenEffects(true);
         try {
+          // Settles once it has finished talking.
           await NativeTTS.speak({
             text,
             locale: options.locale ?? localeForText(text),
             pitch: options.pitch ?? 1,
-            rate: options.rate ?? 0.95,
+            rate: options.rate ?? DEFAULT_RATE,
           });
         } catch (error) {
           console.warn("Native text-to-speech failed.", error);
         }
+        quietenEffects(false);
 
         return;
       }
@@ -93,7 +100,7 @@ export function useSpeechSynthesis() {
       const utterance = new SpeechSynthesisUtterance(text);
 
       utterance.pitch = options.pitch ?? 1;
-      utterance.rate = options.rate ?? 0.95;
+      utterance.rate = options.rate ?? DEFAULT_RATE;
       utterance.volume = 1;
 
       const voice = await pickBestVoice(locale);
@@ -119,6 +126,9 @@ export function useSpeechSynthesis() {
       }, 10000);
 
       const cleanup = () => {
+        // A newer sentence may already be talking.
+        if (utteranceRef.current !== utterance) return;
+        quietenEffects(false);
         utteranceRef.current = null;
 
         if (heartbeatRef.current) {
@@ -127,6 +137,7 @@ export function useSpeechSynthesis() {
         }
       };
 
+      utterance.onstart = () => quietenEffects(true);
       utterance.onend = cleanup;
       utterance.onerror = cleanup;
 
@@ -182,6 +193,7 @@ export function useSpeechSynthesis() {
     }
 
     utteranceRef.current = null;
+    quietenEffects(false);
 
     if (useNativeTTS) {
       void NativeTTS.stop().catch((error) => {
