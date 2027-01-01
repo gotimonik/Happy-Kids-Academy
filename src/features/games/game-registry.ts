@@ -28,4 +28,5 @@ export const GAME_REGISTRY: readonly GameDefinition[] = [
   { id: "simon-pattern", title: "Color Memory", icon: "🎹", color: color(17), description: "Watch and repeat the pattern", href: "/games/simon-pattern" },
   { id: "sound-safari", title: "Sound Safari", icon: "🦁", color: color(18), description: "Listen and find the animal", href: "/games/sound-safari" },
   { id: "living-world", title: "Living World", icon: "🌦️", color: color(19), description: "Change day, night & weather — watch animals react", href: "/games/living-world" },
+  { id: "body-3d", title: "My 3D Body", icon: "🦴", color: color(20), description: "Touch a 3D body and hear every part", href: "/games/body-3d" },
 ];

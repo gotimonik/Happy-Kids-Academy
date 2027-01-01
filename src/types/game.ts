@@ -18,7 +18,8 @@ export type GameId =
   | "speed-round"
   | "simon-pattern"
   | "sound-safari"
-  | "living-world";
+  | "living-world"
+  | "body-3d";
 
 export interface GameDefinition {
   readonly id: GameId;

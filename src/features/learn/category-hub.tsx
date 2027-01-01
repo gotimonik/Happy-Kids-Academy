@@ -75,6 +75,16 @@ export function CategoryHub({ category }: { category: LearningCategory }) {
     },
   ];
 
+  if (category.slug === "body-parts") {
+    tiles.unshift({
+      href: "/games/body-3d",
+      title: t("body.title"),
+      subtitle: t("body.subtitle"),
+      art: "🧒",
+      color: "#0984E3",
+    });
+  }
+
   if (category.trace) {
     tiles.push({
       href: `/learn/${category.slug}/practice`,

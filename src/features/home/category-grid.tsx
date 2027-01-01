@@ -7,6 +7,7 @@ import { categories } from "@/data/categories";
 import { GAME_REGISTRY } from "@/features/games/game-registry";
 import { GameTile } from "@/features/games/game-tile";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { BodyCard } from "./body-card";
 import { CategoryTile } from "./category-tile";
 
 /** A taste of the Games tab: the ones the youngest children can play straight away. */
@@ -24,6 +25,7 @@ export function LearnGrid() {
         {categories.map((category) => (
           <CategoryTile key={category.slug} category={category} />
         ))}
+        <BodyCard />
       </div>
     </section>
   );
