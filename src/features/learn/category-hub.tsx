@@ -100,7 +100,7 @@ export function CategoryHub({ category }: { category: LearningCategory }) {
         >
           <Emoji className="drop-3d">{category.icon}</Emoji>
         </span>
-        <h1 className="font-display text-3xl font-bold max-md:sr-only">{category.title}</h1>
+        <h1 className="sr-only">{category.title}</h1>
         <span className="flex gap-1" role="img" aria-label={`${stars} of 3 stars earned in this category`}>
           {[0, 1, 2].map((i) => (
             <Star

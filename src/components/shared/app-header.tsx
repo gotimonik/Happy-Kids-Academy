@@ -12,9 +12,22 @@ import { StarsPill } from "./stars-pill";
 import { TopNav } from "./top-nav";
 import { normalizePathname, StaticLink as Link } from "./static-link";
 
+function Logo({ className }: { className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer
+    <img
+      src="/images/logo-wide.webp"
+      alt="Happy Kids Academy"
+      width={722}
+      height={168}
+      className={cn("h-11 w-auto min-w-0 max-w-full object-contain object-left", className)}
+    />
+  );
+}
+
 /**
  * The bar at the top of every screen. Tab screens show the app's logo;
- * every other screen shows a big Back button and where you are. From `md` up
+ * every other screen shows a big Back button and, on phones, where you are. From `md` up
  * the main menu sits in the middle.
  */
 export function AppHeader() {
@@ -45,14 +58,7 @@ export function AppHeader() {
                 <span className="truncate">{title}</span>
               </span>
             )}
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
-            <img
-              src="/images/logo-wide.webp"
-              alt="Happy Kids Academy"
-              width={722}
-              height={168}
-              className={cn("h-11 w-auto min-w-0 max-w-full object-contain object-left md:max-lg:hidden", title && "max-md:hidden")}
-            />
+            <Logo className={cn("md:max-lg:hidden", title && "max-md:hidden")} />
             {/* No room for the whole logo beside the menu on tablets. */}
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
             <img src="/icons/icon-192.png" alt="Happy Kids Academy" width={40} height={40} className="hidden size-10 rounded-xl md:max-lg:block" />
@@ -67,8 +73,11 @@ export function AppHeader() {
             >
               <ArrowLeft className="size-6" strokeWidth={3} aria-hidden="true" />
             </button>
-            {/* No room beside the menu on tablets, where the page shows its own title. */}
-            <span className="min-w-0 flex-1 truncate font-display text-lg font-bold md:max-lg:invisible">{title}</span>
+            <span className="min-w-0 flex-1 truncate font-display text-lg font-bold md:hidden">{title}</span>
+            {/* From `md` up the page shows its own title, so there's room for the logo. */}
+            <Link href="/" className="hidden min-w-0 flex-1 md:flex">
+              <Logo className="max-lg:hidden" />
+            </Link>
           </>
         )}
         <TopNav />

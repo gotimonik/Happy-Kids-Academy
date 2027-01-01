@@ -60,8 +60,6 @@ export function SettingsPanel() {
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-3">
-      <h1 className="font-display text-2xl font-bold max-md:sr-only">{t("settings.title")}</h1>
-
       <SettingRow
         accentColor="#45AAF2"
         icon={<Globe className="size-6" />}
