@@ -52,7 +52,7 @@ function DrawingDialog({ drawing, onClose }: { drawing: SavedDrawing; onClose: (
             squeeze (and the square corners it was pushing past the card's
             rounded edge) regardless of screen size. */}
         <div className="mt-4 flex flex-col gap-2">
-          <Button asChild size="md" className="w-full">
+          <Button asChild className="w-full">
             <StaticLink href={`/games/drawing?edit=${drawing.id}`}>
               <Pencil className="size-5" aria-hidden="true" />
               Edit drawing
@@ -61,7 +61,6 @@ function DrawingDialog({ drawing, onClose }: { drawing: SavedDrawing; onClose: (
           <Button
             type="button"
             variant={confirmingDelete ? "destructive" : "outline"}
-            size="md"
             className="w-full"
             onClick={() => {
               if (confirmingDelete) {
@@ -78,7 +77,6 @@ function DrawingDialog({ drawing, onClose }: { drawing: SavedDrawing; onClose: (
           <Button
             type="button"
             variant="outline"
-            size="md"
             className="w-full"
             disabled={saveState === "saving"}
             onClick={handleSaveToDevice}
@@ -95,7 +93,7 @@ function DrawingDialog({ drawing, onClose }: { drawing: SavedDrawing; onClose: (
                   : "Save to device"}
           </Button>
           <DialogClose asChild>
-            <Button type="button" size="md" className="w-full">
+            <Button type="button" className="w-full">
               Close
             </Button>
           </DialogClose>
@@ -135,7 +133,7 @@ export function DrawingGallery() {
         <p className="text-muted-foreground">
           No drawings saved yet. Make something in the Drawing game, then tap Save!
         </p>
-        <Button asChild size="md">
+        <Button asChild>
           <StaticLink href="/games/drawing">Go to Drawing</StaticLink>
         </Button>
       </div>

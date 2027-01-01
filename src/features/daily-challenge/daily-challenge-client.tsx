@@ -75,7 +75,7 @@ export function DailyChallengeClient() {
         </p>
         <h1 className="font-display text-2xl font-bold">{t("dailyChallenge.completedTitle")}</h1>
         <p className="text-muted-foreground">{t("dailyChallenge.completedDescription")}</p>
-        <Button asChild size="kid" className="mt-2 w-full max-w-xs">
+        <Button asChild className="mt-2 w-full max-w-xs">
           <StaticLink href="/">{t("common.backToHome")}</StaticLink>
         </Button>
       </div>

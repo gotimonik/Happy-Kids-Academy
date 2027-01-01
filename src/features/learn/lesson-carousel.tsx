@@ -141,12 +141,11 @@ export function LessonCarousel({ category }: { category: LearningCategory }) {
         <h2 className="font-display text-3xl font-bold">{t("learn.finishedTitle")}</h2>
         <p className="text-lg font-bold text-muted-foreground">{t("learn.finishedDescription", { count: total })}</p>
         <div className="mt-2 flex w-full flex-col gap-4">
-          <Button asChild size="kid" accentColor={category.color}>
+          <Button asChild accentColor={category.color}>
             <StaticLink href={`/learn/${category.slug}/quiz`}>{t("learn.tile.quizTitle")}</StaticLink>
           </Button>
           <Button
             type="button"
-            size="kid"
             variant="outline"
             onClick={() => {
               goTo(0);
@@ -203,17 +202,16 @@ export function LessonCarousel({ category }: { category: LearningCategory }) {
         <Button
           type="button"
           variant="outline"
-          size="kid"
           className="w-16 px-0"
           aria-label={t("learn.back")}
           onClick={goBack}
           disabled={index === 0}
         >
-          <ChevronLeft className="size-6" strokeWidth={3} aria-hidden="true" />
+          <ChevronLeft className="size-5" strokeWidth={3} aria-hidden="true" />
         </Button>
-        <Button type="button" size="kid" className="flex-1" accentColor={category.color} onClick={goNext}>
+        <Button type="button" className="flex-1" accentColor={category.color} onClick={goNext}>
           {index < total - 1 ? t("learn.next") : t("learn.finish")}
-          <ChevronRight className="size-6" strokeWidth={3} aria-hidden="true" />
+          <ChevronRight className="size-5" strokeWidth={3} aria-hidden="true" />
         </Button>
       </div>
 

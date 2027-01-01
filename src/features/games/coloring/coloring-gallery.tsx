@@ -57,7 +57,7 @@ function ColoringDialog({ coloring, onClose }: { coloring: SavedColoring; onClos
               coloring into and the button is left off rather than offering
               something that can't work. */}
           {coloring.sceneId && coloring.fills && (
-            <Button asChild size="md" className="w-full">
+            <Button asChild className="w-full">
               <StaticLink href={`/games/coloring?edit=${coloring.id}`}>
                 <Pencil className="size-5" aria-hidden="true" />
                 Edit coloring
@@ -67,7 +67,6 @@ function ColoringDialog({ coloring, onClose }: { coloring: SavedColoring; onClos
           <Button
             type="button"
             variant={confirmingDelete ? "destructive" : "outline"}
-            size="md"
             className="w-full"
             onClick={() => {
               if (confirmingDelete) {
@@ -84,7 +83,6 @@ function ColoringDialog({ coloring, onClose }: { coloring: SavedColoring; onClos
           <Button
             type="button"
             variant="outline"
-            size="md"
             className="w-full"
             disabled={saveState === "saving"}
             onClick={handleSaveToDevice}
@@ -101,7 +99,7 @@ function ColoringDialog({ coloring, onClose }: { coloring: SavedColoring; onClos
                   : "Save to device"}
           </Button>
           <DialogClose asChild>
-            <Button type="button" size="md" className="w-full">
+            <Button type="button" className="w-full">
               Close
             </Button>
           </DialogClose>
@@ -141,7 +139,7 @@ export function ColoringGallery() {
         <p className="text-muted-foreground">
           No colorings saved yet. Color a picture in the Coloring game, then tap Save!
         </p>
-        <Button asChild size="md">
+        <Button asChild>
           <StaticLink href="/games/coloring">Go to Coloring</StaticLink>
         </Button>
       </div>

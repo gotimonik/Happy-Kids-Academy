@@ -58,13 +58,12 @@ export function LeaveActivityDialog() {
           <DialogTitle className="text-2xl">{t("leave.title")}</DialogTitle>
         </DialogHeader>
         <div className="mt-3 flex flex-col gap-3.5">
-          <Button type="button" size="kid" accentColor="#1FA866" onClick={() => setOpen(false)}>
-            <Play className="size-6 fill-current" aria-hidden="true" />
+          <Button type="button" accentColor="#1FA866" onClick={() => setOpen(false)}>
+            <Play className="size-5 fill-current" aria-hidden="true" />
             {t("leave.stay")}
           </Button>
           <Button
             type="button"
-            size="kid"
             variant="outline"
             className="px-3 text-base"
             onClick={() => {

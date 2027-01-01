@@ -232,7 +232,7 @@ export function DrawingGame() {
         ))}
       </div>
 
-      <Button asChild variant="outline" size="lg" className="w-full max-w-md">
+      <Button asChild variant="outline" className="w-full max-w-md">
         <StaticLink href="/games/drawing/gallery">
           <Images className="size-5" aria-hidden="true" />
           My Drawings

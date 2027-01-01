@@ -192,7 +192,7 @@ function PetHome({ onChangePet }: { onChangePet: () => void }) {
             aria-checked={shelf === tab.id}
             onClick={() => setShelf(tab.id)}
             className={cn(
-              "flex h-12 items-center justify-center gap-2 rounded-2xl font-display text-lg font-bold transition-transform active:scale-95",
+              "flex h-11 items-center justify-center gap-2 rounded-2xl font-display text-base font-bold transition-transform active:scale-95",
               shelf === tab.id ? "block-3d text-white" : "panel-3d",
             )}
             style={shelf === tab.id ? ({ "--block": pet.color } as React.CSSProperties) : undefined}

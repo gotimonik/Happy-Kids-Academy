@@ -257,19 +257,17 @@ export function PracticePageClient({ category }: { category: LearningCategory })
         <Button
           type="button"
           variant="outline"
-          size="kid"
           aria-label={t("learn.back")}
           onClick={handleBack}
           disabled={index === 0}
           className="flex-1 px-2"
         >
-          <ChevronLeft className="size-6" aria-hidden="true" />
+          <ChevronLeft className="size-5" aria-hidden="true" />
           <span className="hidden sm:inline">{t("learn.back")}</span>
         </Button>
         <Button
           type="button"
           variant="outline"
-          size="kid"
           aria-label="Clear"
           className="flex-1 px-2"
           onClick={() => {
@@ -281,18 +279,17 @@ export function PracticePageClient({ category }: { category: LearningCategory })
             if (currentItemId) sessionDrawingsRef.current.delete(currentItemId);
           }}
         >
-          <Eraser className="size-6" aria-hidden="true" />
+          <Eraser className="size-5" aria-hidden="true" />
           <span className="hidden sm:inline">Clear</span>
         </Button>
         <Button
           type="button"
-          size="kid"
           accentColor={category.color}
           className="flex-[1.5] px-2 text-white"
           onClick={handleNext}
         >
           {t("learn.next")}
-          <ChevronRight className="size-6" aria-hidden="true" />
+          <ChevronRight className="size-5" aria-hidden="true" />
         </Button>
       </div>
     </div>

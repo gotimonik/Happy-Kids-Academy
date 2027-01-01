@@ -97,7 +97,7 @@ function MissingRound({ puzzle, rounds, color }: { puzzle: MissingPuzzle; rounds
             style={{ backgroundColor: color, animation: `drain ${puzzle.lookMs}ms linear forwards` }}
           />
         </div>
-        <Button type="button" size="kid" accentColor={color} onClick={() => setLooking(false)}>
+        <Button type="button" accentColor={color} onClick={() => setLooking(false)}>
           {t("brain.ready")}
         </Button>
       </>
@@ -122,7 +122,6 @@ function MissingRound({ puzzle, rounds, color }: { puzzle: MissingPuzzle; rounds
       </div>
       <Button
         type="button"
-        size="lg"
         variant="outline"
         disabled={rounds.status !== "playing"}
         onClick={() => setLooking(true)}

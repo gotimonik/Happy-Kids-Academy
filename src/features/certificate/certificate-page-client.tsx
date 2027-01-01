@@ -45,7 +45,7 @@ function NameForm({ child }: { child: Child }) {
         />
       </label>
       <p className="text-sm font-semibold text-muted-foreground">{t("children.private")}</p>
-      <Button type="submit" variant="success" size="kid" disabled={!name.trim()}>
+      <Button type="submit" variant="success" disabled={!name.trim()}>
         {t("certificate.make")}
       </Button>
     </form>
@@ -94,18 +94,17 @@ function Certificate({ name }: { name: string }) {
         <Button
           type="button"
           variant="success"
-          size="kid"
           disabled={!image}
           onClick={async () => {
             if (image) setFailed((await saveImageToDevice(image, CERTIFICATE_FILENAME)) === false);
           }}
         >
-          <Download className="size-6" aria-hidden="true" />
+          <Download className="size-5" aria-hidden="true" />
           {t("certificate.save")}
         </Button>
         {canPrint && (
-          <Button type="button" variant="outline" size="kid" disabled={!image} onClick={() => window.print()}>
-            <Printer className="size-6" aria-hidden="true" />
+          <Button type="button" variant="outline" disabled={!image} onClick={() => window.print()}>
+            <Printer className="size-5" aria-hidden="true" />
             {t("certificate.print")}
           </Button>
         )}
@@ -143,7 +142,7 @@ export function CertificatePageClient() {
           className="h-4"
           aria-label={`${stars} / ${CERTIFICATE_STARS}`}
         />
-        <Button asChild variant="success" size="kid" className="w-full">
+        <Button asChild variant="success" className="w-full">
           <Link href="/">{t("adventure.go")}</Link>
         </Button>
       </div>

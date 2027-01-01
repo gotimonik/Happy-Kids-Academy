@@ -86,7 +86,6 @@ export function GameCompleteModal({
   const playAgain = (
     <Button
       type="button"
-      size="kid"
       accentColor={accentColor}
       className="w-full text-white hover:brightness-110"
       onClick={() => {
@@ -114,7 +113,7 @@ export function GameCompleteModal({
           </DialogHeader>
           <div className="mt-4 flex flex-col gap-4">
             {playAgain}
-            <Button asChild size="kid" variant="outline">
+            <Button asChild variant="outline">
               <StaticLink href={more?.href ?? "/games"}>{more?.label ?? t("common.moreGames")}</StaticLink>
             </Button>
           </div>

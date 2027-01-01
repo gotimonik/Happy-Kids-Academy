@@ -54,11 +54,11 @@ export function MathLabGame() {
       </div>
 
       <div className="flex gap-3">
-        <Button type="button" variant="outline" size="lg" className="flex-1" onClick={replay}>
+        <Button type="button" variant="outline" className="flex-1" onClick={replay}>
           <RotateCcw className="size-5" aria-hidden="true" />
           Replay
         </Button>
-        <Button type="button" size="lg" variant="success" className="flex-1" onClick={newExample}>
+        <Button type="button" variant="success" className="flex-1" onClick={newExample}>
           <Shuffle className="size-5" aria-hidden="true" />
           Another one
         </Button>

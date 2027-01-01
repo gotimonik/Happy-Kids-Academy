@@ -65,7 +65,7 @@ export function LivingWorldGame() {
   return (
     <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button type="button" variant="outline" size="lg" onClick={toggleTimeOfDay}>
+        <Button type="button" variant="outline" onClick={toggleTimeOfDay}>
           {timeOfDay === "day" ? (
             <>
               <Sun className="size-5" aria-hidden="true" />
@@ -78,7 +78,7 @@ export function LivingWorldGame() {
             </>
           )}
         </Button>
-        <Button type="button" variant="outline" size="lg" onClick={toggleWeather}>
+        <Button type="button" variant="outline" onClick={toggleWeather}>
           {weather === "clear" ? (
             <>
               <Cloud className="size-5" aria-hidden="true" />

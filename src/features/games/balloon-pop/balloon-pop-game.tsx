@@ -16,7 +16,7 @@ export function BalloonPopGame() {
           type="button"
           data-own-sound
           onClick={sayTarget}
-          className="block-3d flex h-12 flex-1 items-center justify-center gap-3 rounded-2xl font-display text-lg font-bold text-white transition-transform active:scale-95"
+          className="block-3d flex h-11 flex-1 items-center justify-center gap-3 rounded-2xl font-display text-base font-bold text-white transition-transform active:scale-95"
           style={{ "--block": "#E5533D" } as CSSProperties}
         >
           <Volume2 className="size-5" aria-hidden="true" />
@@ -25,7 +25,7 @@ export function BalloonPopGame() {
             {target}
           </span>
         </button>
-        <p className="panel-3d flex h-12 items-center gap-1.5 rounded-2xl px-4 text-lg font-extrabold" aria-label={`Popped: ${pops}`}>
+        <p className="panel-3d flex h-11 items-center gap-1.5 rounded-2xl px-4 text-base font-extrabold" aria-label={`Popped: ${pops}`}>
           <Emoji>🎈</Emoji> {pops}
         </p>
       </div>

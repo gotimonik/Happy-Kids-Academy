@@ -92,7 +92,7 @@ export function AdventurePath() {
       </div>
 
       {next && (
-        <Button asChild size="lg" accentColor={next.color} className="text-lg">
+        <Button asChild accentColor={next.color}>
           <StaticLink href={next.href}>
             <Play className="size-5 fill-current" aria-hidden="true" />
             {t("adventure.go")}

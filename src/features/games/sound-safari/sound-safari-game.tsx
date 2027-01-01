@@ -55,8 +55,8 @@ export function SoundSafariGame() {
 
       <div className="flex flex-col items-center gap-4 rounded-3xl panel-3d p-4 text-center">
         <p className="font-display text-xl font-bold">Who says this?</p>
-        <Button type="button" size="kid" data-own-sound accentColor={ACCENT} className="text-white hover:brightness-110" onClick={replay}>
-          <Volume2 className="size-6" aria-hidden="true" />
+        <Button type="button" data-own-sound accentColor={ACCENT} className="text-white hover:brightness-110" onClick={replay}>
+          <Volume2 className="size-5" aria-hidden="true" />
           “{current.target.sound}”
         </Button>
       </div>

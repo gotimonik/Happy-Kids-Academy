@@ -44,7 +44,7 @@ export function ClearWritingProgressButton({
             if (await requestParentalGate("erase")) setConfirmOpen(true);
           }}
           variant="ghost" size="sm" className="mx-auto text-muted-foreground">
-          <RotateCcw className="size-4" aria-hidden="true" />
+          <RotateCcw className="size-5" aria-hidden="true" />
           {t("practice.clearProgress")}
         </Button>
       <DialogContent>

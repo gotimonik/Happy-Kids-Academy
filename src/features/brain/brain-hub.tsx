@@ -73,7 +73,7 @@ export function BrainHub() {
         </ol>
 
         {next && (
-          <Button asChild size="kid" accentColor={next.color} className="w-full max-w-64">
+          <Button asChild accentColor={next.color} className="w-full max-w-64">
             <StaticLink href={`/brain/${next.id}`}>{t("streak.welcomeButton")}</StaticLink>
           </Button>
         )}

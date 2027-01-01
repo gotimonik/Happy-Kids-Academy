@@ -86,12 +86,11 @@ export function InstallAppBanner() {
 
       <Button
         asChild
-        size="md"
         accentColor="#FFFFFF"
         className="relative w-full shrink-0 text-[#1B7A43] hover:brightness-105 sm:w-auto"
       >
         <StaticLink href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-          <Download className="size-4" aria-hidden="true" />
+          <Download className="size-5" aria-hidden="true" />
           {t("home.installBanner.cta")}
         </StaticLink>
       </Button>

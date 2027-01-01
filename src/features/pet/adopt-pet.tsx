@@ -75,7 +75,6 @@ export function AdoptPet({ onDone }: { onDone: () => void }) {
           />
           <Button
             type="button"
-            size="kid"
             variant="success"
             className="w-full max-w-60"
             disabled={name.trim() === ""}

@@ -77,7 +77,7 @@ export function StoryReader({ id }: { id: string }) {
             setIndex(0);
             setPlaying(true);
           }}
-          className="panel-3d mt-2 inline-flex h-12 items-center gap-2 rounded-full px-5 font-extrabold active:scale-95"
+          className="panel-3d mt-2 inline-flex h-11 items-center gap-2 rounded-full px-5 font-extrabold active:scale-95"
         >
           <RotateCcw className="size-5" aria-hidden="true" />
           {t("bedtime.again")}

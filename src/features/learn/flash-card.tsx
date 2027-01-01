@@ -102,7 +102,7 @@ export function FlashCard({ item, accentColor }: { item: LearningItem; accentCol
       </div>
 
       <div className="flex w-full gap-3">
-        <Button type="button" size="lg" accentColor={accentColor} className="flex-1" onClick={sayIt} data-own-sound>
+        <Button type="button" accentColor={accentColor} className="flex-1" onClick={sayIt} data-own-sound>
           <Volume2 className="size-5" aria-hidden="true" />
           {t("learn.pronounce")}
         </Button>
@@ -110,7 +110,6 @@ export function FlashCard({ item, accentColor }: { item: LearningItem; accentCol
           <Button
             type="button"
             variant="outline"
-            size="lg"
             className="min-w-0 flex-1 px-3"
             data-own-sound
             onClick={() => void speak(item.sound ?? "", { locale: LANGUAGE_LOCALES.en, rate: 0.75, pitch: 0.85 })}

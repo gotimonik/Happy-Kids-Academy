@@ -62,10 +62,10 @@ export function ChildForm({
         ))}
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <Button type="button" variant="outline" size="kid" onClick={onCancel}>
+        <Button type="button" variant="outline" onClick={onCancel}>
           {t("common.cancel")}
         </Button>
-        <Button type="submit" variant="success" size="kid" disabled={!name.trim()}>
+        <Button type="submit" variant="success" disabled={!name.trim()}>
           {t("children.save")}
         </Button>
       </div>

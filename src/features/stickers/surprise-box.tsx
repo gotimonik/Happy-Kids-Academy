@@ -134,11 +134,11 @@ export function SurpriseBox({
                 <Emoji>🪙</Emoji> +{prize.coins}
               </p>
               {showBookLink ? (
-                <Button asChild size="kid" accentColor={COLOR} className="w-full">
+                <Button asChild accentColor={COLOR} className="w-full">
                   <StaticLink href="/stickers">{t("stickers.open")}</StaticLink>
                 </Button>
               ) : (
-                <Button type="button" size="kid" accentColor={COLOR} className="w-full" onClick={() => setOpen(false)}>
+                <Button type="button" accentColor={COLOR} className="w-full" onClick={() => setOpen(false)}>
                   {t("common.done")}
                 </Button>
               )}

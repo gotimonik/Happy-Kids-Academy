@@ -56,10 +56,10 @@ export function CelebrateScreen({
       {bonusLine && <p className="text-base font-extrabold text-[#6F4EAA] dark:text-[#B79BE8]">{bonusLine}</p>}
 
       <div className="mt-3 flex w-full flex-col gap-4">
-        <Button type="button" size="kid" onClick={onPlayAgain}>
+        <Button type="button" onClick={onPlayAgain}>
           {t("common.playAgain")}
         </Button>
-        <Button type="button" variant="outline" size="kid" onClick={onDone}>
+        <Button type="button" variant="outline" onClick={onDone}>
           {t("common.done")}
         </Button>
       </div>

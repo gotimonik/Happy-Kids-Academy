@@ -83,7 +83,7 @@ export function MatchingGame() {
       </div>
 
       {allMatched && (
-        <Button type="button" size="kid" variant="success" onClick={nextRound}>
+        <Button type="button" variant="success" onClick={nextRound}>
           Next round
         </Button>
       )}

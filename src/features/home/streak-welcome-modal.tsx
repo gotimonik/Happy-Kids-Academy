@@ -228,13 +228,13 @@ export function StreakWelcomeModal() {
           {pick ? (
             <Button asChild accentColor={heroColor} className={welcomeCtaClassName}>
               <StaticLink href={`/learn/${pick.slug}`} onClick={dismiss}>
-                <Sparkles className="size-4" aria-hidden="true" />
+                <Sparkles className="size-5" aria-hidden="true" />
                 {t("streak.welcomeButton")}
               </StaticLink>
             </Button>
           ) : (
             <Button onClick={dismiss} accentColor={heroColor} className={welcomeCtaClassName}>
-              <Sparkles className="size-4" aria-hidden="true" />
+              <Sparkles className="size-5" aria-hidden="true" />
               {t("streak.welcomeButton")}
             </Button>
           )}

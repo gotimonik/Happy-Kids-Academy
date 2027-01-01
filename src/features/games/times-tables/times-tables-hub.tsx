@@ -84,10 +84,10 @@ export function TimesTablesHub() {
       </div>
 
       <div className="flex gap-3">
-        <Button asChild size="lg" className="flex-1">
+        <Button asChild className="flex-1">
           <StaticLink href={`/games/times-tables?table=${selected}`}>Practice × {selected}</StaticLink>
         </Button>
-        <Button asChild variant="outline" size="lg" className="flex-1">
+        <Button asChild variant="outline" className="flex-1">
           <StaticLink href="/games/times-tables?table=mixed">Mix them all</StaticLink>
         </Button>
       </div>
@@ -112,7 +112,7 @@ export function TimesTablesHub() {
               onChange={(event) => setJumpValue(event.target.value)}
               className="h-8 w-16 rounded-lg border border-border bg-background px-2 text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             />
-            <Button type="submit" size="sm" variant="outline" className="h-8 px-3 text-xs">
+            <Button type="submit" size="sm" variant="outline">
               Go
             </Button>
           </form>
