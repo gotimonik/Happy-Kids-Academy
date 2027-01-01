@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { nextLevel, todaysWorkout, type BrainGameId } from "@/lib/brain/brain-games";
 import { localDateKey } from "@/lib/date/local-date-key";
+import { useActivityStore } from "./activity-store";
 import { useProgressStore } from "./progress-store";
 
 /** Extra coins for finishing all of today's workout. */
@@ -55,6 +56,7 @@ export const useBrainStore = create<BrainStore>()(
           doneToday: after,
           workoutsCompleted: workoutsCompleted + (finishedWorkout ? 1 : 0),
         });
+        useActivityStore.getState().recordActivity("think", game);
         if (coins > 0) useProgressStore.getState().addCoins(coins);
         return { score, rounds, coins, levelBefore, levelAfter, finishedWorkout };
       },

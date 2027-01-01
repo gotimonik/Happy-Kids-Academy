@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FeedbackToast } from "@/components/shared/feedback-toast";
 import { useGoBack } from "@/lib/navigation/use-go-back";
+import { normalizePathname } from "@/components/shared/static-link";
+import { useActivityStore } from "@/store/activity-store";
 import { trackEvent } from "@/lib/analytics/track-event";
 import type { QuizQuestion, QuizResult } from "@/types/quiz";
 import { CelebrateScreen } from "./celebrate-screen";
@@ -32,6 +34,7 @@ export function QuizSession({
   onQuizFinish,
   bonusLine,
 }: QuizSessionProps) {
+  const recordActivity = useActivityStore((state) => state.recordActivity);
   const router = useRouter();
   const goBack = useGoBack();
   const [result, setResult] = useState<QuizResult | null>(null);
@@ -48,6 +51,9 @@ export function QuizSession({
         total_rounds: quizResult.totalRounds,
         stars_earned: quizResult.starsEarned,
       });
+      // Quizzes under /games (Odd or Even, Patterns…) count as games, the rest as learning.
+      const path = normalizePathname(window.location.pathname);
+      recordActivity(path.startsWith("/games/") ? "play" : "learn", path.split("/")[2] ?? "quiz");
       onQuizFinish?.(quizResult);
     },
   });

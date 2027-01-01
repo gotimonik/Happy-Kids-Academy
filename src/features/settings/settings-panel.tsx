@@ -19,14 +19,8 @@ import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { cn } from "@/lib/utils";
 import { requestParentalGate } from "@/lib/parental-gate/request-parental-gate";
 import { trackEvent } from "@/lib/analytics/track-event";
-import { useBrainStore } from "@/store/brain-store";
-import { useLessonPositionStore } from "@/store/lesson-position-store";
-import { useProgressStore } from "@/store/progress-store";
+import { resetChildProgress } from "@/store/reset-child-progress";
 import { useSettingsStore } from "@/store/settings-store";
-import { useDailyChallengeStore } from "@/store/daily-challenge-store";
-import { useDailyPickStore } from "@/store/daily-pick-store";
-import { useStreakStore } from "@/store/streak-store";
-import { useWritingPracticeStore } from "@/store/writing-practice-store";
 import { LANGUAGE_LABELS, type AppLanguage } from "@/types/settings";
 
 const LANGUAGES: readonly { value: AppLanguage; label: string }[] = [
@@ -80,13 +74,6 @@ export function SettingsPanel() {
   const setLanguage = useSettingsStore((state) => state.setLanguage);
   const toggleVoice = useSettingsStore((state) => state.toggleVoice);
   const toggleMusic = useSettingsStore((state) => state.toggleMusic);
-  const resetProgress = useProgressStore((state) => state.resetProgress);
-  const resetWritingPractice = useWritingPracticeStore((state) => state.resetAll);
-  const resetStreak = useStreakStore((state) => state.resetAll);
-  const resetDailyChallenge = useDailyChallengeStore((state) => state.resetAll);
-  const resetBrain = useBrainStore((state) => state.resetAll);
-  const resetLessonPositions = useLessonPositionStore((state) => state.resetAll);
-  const resetDailyPick = useDailyPickStore((state) => state.resetAll);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const hydrated = useStoreHydrated(useSettingsStore);
   const { resolvedTheme, setTheme } = useTheme();
@@ -181,13 +168,7 @@ export function SettingsPanel() {
             <Button
               variant="destructive"
               onClick={() => {
-                resetProgress();
-                resetWritingPractice();
-                resetStreak();
-                resetDailyChallenge();
-                resetDailyPick();
-                resetLessonPositions();
-                resetBrain();
+                resetChildProgress();
                 trackEvent("reset_progress");
                 setConfirmOpen(false);
               }}

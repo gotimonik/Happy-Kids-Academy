@@ -11,6 +11,7 @@ import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { trackEvent } from "@/lib/analytics/track-event";
 import { cn } from "@/lib/utils";
+import { useActivityStore } from "@/store/activity-store";
 import { useLessonPositionStore } from "@/store/lesson-position-store";
 import { useProgressStore } from "@/store/progress-store";
 import type { LearningCategory } from "@/types/category";
@@ -71,6 +72,9 @@ function ItemLongDescription({
 /** How far a finger has to travel sideways to count as a page turn. */
 const SWIPE_PX = 50;
 
+/** Turning this many cards in one visit counts as an activity. */
+export const CARDS_PER_ACTIVITY = 5;
+
 export function LessonCarousel({ category }: { category: LearningCategory }) {
   const total = category.items.length;
   const savePosition = useLessonPositionStore((state) => state.setPosition);
@@ -92,8 +96,15 @@ export function LessonCarousel({ category }: { category: LearningCategory }) {
     [category.slug, savePosition],
   );
 
+  // Whole lessons are long (up to 100 cards), so a good stretch counts as an activity.
+  const cardsSeen = useRef(0);
+
   const goNext = useCallback(() => {
     if (finished) return;
+    cardsSeen.current += 1;
+    if (cardsSeen.current === CARDS_PER_ACTIVITY || (index === total - 1 && cardsSeen.current < CARDS_PER_ACTIVITY)) {
+      useActivityStore.getState().recordActivity("learn", category.slug);
+    }
     if (index < total - 1) {
       goTo(index + 1);
       return;

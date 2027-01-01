@@ -54,6 +54,15 @@ const en = {
   "leave.go": "Go back to {place}",
   "leave.spoken": "Do you want to stop? Tap green to keep going.",
 
+  "pet.title": "My Pet",
+  "pet.choose": "Choose your pet!",
+  "pet.nameIt": "What's its name?",
+  "pet.change": "Change",
+  "pet.feed": "Feed",
+  "pet.dress": "Dress up",
+  "pet.hello": "Hi! Let's play!",
+  "pet.sleeping": "Zzz… sweet dreams",
+
   "nav.home": "Home",
   "nav.games": "Games",
   "nav.rewards": "Rewards",
@@ -68,7 +77,7 @@ const en = {
   "settings.tapToReset": "Tap to reset",
   "settings.resetConfirmTitle": "Reset all progress?",
   "settings.resetConfirmDescription":
-    "This clears stars, coins, badges, lesson history, your daily streak, Daily Challenge and Brain Gym progress, and writing practice progress. Language and sound settings are kept. This cannot be undone.",
+    "This clears stars, coins, badges, lesson history, your daily streak, Daily Challenge and Brain Gym progress, the pet, and writing practice progress. Language and sound settings are kept. This cannot be undone.",
   "settings.resetConfirmButton": "Reset progress",
   "settings.offlineNote": "This app works fully offline once loaded.",
 
@@ -201,6 +210,15 @@ const gu: Record<TranslationKey, string> = {
   "leave.go": "{place} પર પાછા જાઓ",
   "leave.spoken": "શું તમારે બંધ કરવું છે? ચાલુ રાખવા લીલું બટન દબાવો.",
 
+  "pet.title": "મારું પાલતુ",
+  "pet.choose": "તમારું પાલતુ પસંદ કરો!",
+  "pet.nameIt": "તેનું નામ શું છે?",
+  "pet.change": "બદલો",
+  "pet.feed": "ખવડાવો",
+  "pet.dress": "સજાવો",
+  "pet.hello": "ચાલો રમીએ!",
+  "pet.sleeping": "શુભ રાત્રિ…",
+
   "nav.home": "ઘર",
   "nav.games": "રમતો",
   "nav.rewards": "ઈનામો",
@@ -215,7 +233,7 @@ const gu: Record<TranslationKey, string> = {
   "settings.tapToReset": "રીસેટ કરવા માટે ટેપ કરો",
   "settings.resetConfirmTitle": "શું બધી પ્રગતિ રીસેટ કરવી છે?",
   "settings.resetConfirmDescription":
-    "આ સ્ટાર્સ, કોઈન્સ, બેજ, પાઠનો ઇતિહાસ, તમારી દૈનિક સ્ટ્રીક, ડેઇલી ચેલેન્જ અને મગજની કસરતની પ્રગતિ અને લેખન અભ્યાસની પ્રગતિ સાફ કરે છે. ભાષા અને સાઉન્ડ સેટિંગ્સ રહેશે. આ પરત કરી શકાશે નહીં.",
+    "આ સ્ટાર્સ, કોઈન્સ, બેજ, પાઠનો ઇતિહાસ, તમારી દૈનિક સ્ટ્રીક, ડેઇલી ચેલેન્જ અને મગજની કસરતની પ્રગતિ, પાલતુ અને લેખન અભ્યાસની પ્રગતિ સાફ કરે છે. ભાષા અને સાઉન્ડ સેટિંગ્સ રહેશે. આ પરત કરી શકાશે નહીં.",
   "settings.resetConfirmButton": "પ્રગતિ રીસેટ કરો",
   "settings.offlineNote": "આ એપ લોડ થયા પછી સંપૂર્ણપણે ઓફલાઇન કામ કરે છે.",
 
@@ -346,6 +364,15 @@ const hi: Record<TranslationKey, string> = {
   "leave.go": "{place} पर वापस जाएं",
   "leave.spoken": "क्या आप रुकना चाहते हैं? जारी रखने के लिए हरा बटन दबाएं।",
 
+  "pet.title": "मेरा पालतू",
+  "pet.choose": "अपना पालतू चुनो!",
+  "pet.nameIt": "इसका नाम क्या है?",
+  "pet.change": "बदलो",
+  "pet.feed": "खिलाओ",
+  "pet.dress": "सजाओ",
+  "pet.hello": "चलो खेलें!",
+  "pet.sleeping": "शुभ रात्रि…",
+
   "nav.home": "होम",
   "nav.games": "खेल",
   "nav.rewards": "पुरस्कार",
@@ -360,7 +387,7 @@ const hi: Record<TranslationKey, string> = {
   "settings.tapToReset": "रीसेट करने के लिए टैप करें",
   "settings.resetConfirmTitle": "क्या सारी प्रगति रीसेट करें?",
   "settings.resetConfirmDescription":
-    "यह स्टार्स, कॉइन्स, बैज, पाठ इतिहास, आपकी डेली स्ट्रीक, डेली चैलेंज और दिमाग़ी कसरत की प्रगति और लेखन अभ्यास की प्रगति को मिटा देता है। भाषा और साउंड सेटिंग्स बनी रहेंगी। इसे पूर्ववत नहीं किया जा सकता।",
+    "यह स्टार्स, कॉइन्स, बैज, पाठ इतिहास, आपकी डेली स्ट्रीक, डेली चैलेंज और दिमाग़ी कसरत की प्रगति, पालतू और लेखन अभ्यास की प्रगति को मिटा देता है। भाषा और साउंड सेटिंग्स बनी रहेंगी। इसे पूर्ववत नहीं किया जा सकता।",
   "settings.resetConfirmButton": "प्रगति रीसेट करें",
   "settings.offlineNote": "यह ऐप लोड होने के बाद पूरी तरह ऑफ़लाइन काम करता है।",
 

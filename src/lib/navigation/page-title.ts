@@ -24,6 +24,7 @@ const CATEGORY_TITLES: Record<CategorySlug, string> = {
 const TRANSLATED_TITLES: Record<string, TranslationKey> = {
   "/games": "nav.games",
   "/brain": "brain.title",
+  "/pet": "pet.title",
   "/rewards": "nav.rewards",
   "/parents": "nav.parents",
   "/study-coach": "home.tile.coachTitle",

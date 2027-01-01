@@ -7,6 +7,8 @@ import { playFanfare } from "@/lib/audio/sounds";
 import { Button } from "@/components/ui/button";
 import { ConfettiOverlay } from "@/components/shared/confetti-overlay";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { normalizePathname } from "@/components/shared/static-link";
+import { useActivityStore } from "@/store/activity-store";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 /**
@@ -69,6 +71,13 @@ export function GameCompleteModal({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (trigger) setOpen(true);
   }, [trigger]);
+
+  // Brain Gym uses this popup too, but records itself (see `brain-store`).
+  const countsAsGame = trigger && !more;
+  useEffect(() => {
+    if (!countsAsGame) return;
+    useActivityStore.getState().recordActivity("play", normalizePathname(window.location.pathname).split("/").pop() ?? "game");
+  }, [countsAsGame]);
 
   useEffect(() => {
     if (trigger && celebrate) playFanfare();

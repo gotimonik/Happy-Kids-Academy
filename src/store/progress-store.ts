@@ -14,6 +14,8 @@ interface ProgressActions {
     totalRounds: number,
   ) => void;
   addCoins: (amount: number) => void;
+  /** Takes coins away if there are enough, and says whether it did. */
+  spendCoins: (amount: number) => boolean;
   incrementLessonsCompleted: () => void;
   addTimeSeconds: (seconds: number) => void;
   resetProgress: () => void;
@@ -23,7 +25,7 @@ export type ProgressStore = ProgressState & ProgressActions;
 
 export const useProgressStore = create<ProgressStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       ...INITIAL_PROGRESS,
       recordQuizResult: (category, score, totalRounds) =>
         set((state) => {
@@ -44,6 +46,12 @@ export const useProgressStore = create<ProgressStore>()(
           };
         }),
       addCoins: (amount) => set((state) => ({ coins: state.coins + amount })),
+      spendCoins: (amount) => {
+        const { coins } = get();
+        if (coins < amount) return false;
+        set({ coins: coins - amount });
+        return true;
+      },
       incrementLessonsCompleted: () =>
         set((state) => ({ lessonsCompleted: state.lessonsCompleted + 1 })),
       addTimeSeconds: (seconds) =>

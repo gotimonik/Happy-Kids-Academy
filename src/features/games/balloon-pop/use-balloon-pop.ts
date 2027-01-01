@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { playOops, playPop } from "@/lib/audio/sounds";
+import { useActivityStore } from "@/store/activity-store";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
 import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
@@ -224,6 +225,8 @@ export function useBalloonPop() {
         const nextPops = popsRef.current + 1;
         popsRef.current = nextPops;
         setPops(nextPops);
+        // This game never ends, so every ten pops counts as finishing a round.
+        if (nextPops % 10 === 0) useActivityStore.getState().recordActivity("play", "balloon-pop");
         vibrate(28);
         playPop();
         playWinChime();

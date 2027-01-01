@@ -13,6 +13,7 @@ const STATIC_ROUTES = [
   "/daily-challenge",
   "/games",
   "/brain",
+  "/pet",
   "/rewards",
   "/progress",
   "/parents",

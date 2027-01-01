@@ -6,6 +6,7 @@ import { fruitsCategory } from "@/data/categories/fruits";
 import { numbersCategory } from "@/data/categories/numbers";
 import { shapesCategory } from "@/data/categories/shapes";
 import { playOops } from "@/lib/audio/sounds";
+import { useActivityStore } from "@/store/activity-store";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
 import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
@@ -139,6 +140,7 @@ export function useMatchingGame() {
         if (allDone) {
           setFeedback({ status: "correct", message: "All matched! Wonderful!" });
           speak("All matched! Wonderful!");
+          useActivityStore.getState().recordActivity("play", "matching");
         } else {
           setFeedback({ status: "correct", message: "Great match!" });
         }
