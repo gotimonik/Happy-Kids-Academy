@@ -23,7 +23,7 @@ export function StarsPill({ asLink = true }: { asLink?: boolean }) {
       </span>
       {hydrated ? (
         <span aria-live="polite">
-          {totalStars} <span className="sr-only sm:not-sr-only">stars</span>
+          {totalStars} <span className="sr-only lg:not-sr-only">stars</span>
         </span>
       ) : (
         <span className="inline-block h-3.5 w-5 animate-pulse rounded-full bg-black/10" aria-hidden="true" />

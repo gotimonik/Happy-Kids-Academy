@@ -3,7 +3,6 @@
 import { Check } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Emoji } from "@/components/shared/emoji";
-import { cn } from "@/lib/utils";
 import { KidTile, TILE_GRID } from "@/components/shared/kid-tile";
 import { Skeleton } from "@/components/shared/skeleton-card";
 import { StaticLink } from "@/components/shared/static-link";
@@ -83,7 +82,7 @@ export function BrainHub() {
         <h2 id="all-brain-heading" className="font-display text-xl font-bold">
           {t("home.allGames")}
         </h2>
-        <div className={cn(TILE_GRID, "lg:grid-cols-6")}>
+        <div className={TILE_GRID}>
           {BRAIN_GAMES.map((game) => (
             <KidTile
               key={game.id}

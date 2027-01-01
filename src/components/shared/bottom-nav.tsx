@@ -11,7 +11,7 @@ import { normalizePathname, StaticLink as Link } from "./static-link";
 
 /**
  * Phone navigation: four big tabs that are always in reach, so a child who
- * can't read a menu can still get around by picture. `SideNav` takes over
+ * can't read a menu can still get around by picture. `TopNav` takes over
  * from `md` up. Hidden inside activities (see `isActivityRoute`).
  *
  * The bar is its own in-flow spacer plus a fixed bar, so page content can

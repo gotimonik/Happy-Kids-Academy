@@ -8,11 +8,13 @@ import { TAB_ROOTS } from "@/lib/navigation/trail";
 import { useBackButton } from "@/lib/navigation/use-go-back";
 import { SoundToggle } from "./sound-toggle";
 import { StarsPill } from "./stars-pill";
+import { TopNav } from "./top-nav";
 import { normalizePathname, StaticLink as Link } from "./static-link";
 
 /**
  * The bar at the top of every screen. Tab screens show the app's logo;
- * every other screen shows a big Back button and where you are.
+ * every other screen shows a big Back button and where you are. From `md` up
+ * the main menu sits in the middle.
  */
 export function AppHeader() {
   const pathname = normalizePathname(usePathname());
@@ -36,7 +38,9 @@ export function AppHeader() {
           <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 font-display text-lg font-bold">
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
             <img src="/icons/icon-192.png" alt="" className="size-9 shrink-0 rounded-xl bg-white object-contain" />
-            <span className="truncate">{title ?? "Happy Kids"}</span>
+            <span className="truncate md:hidden">{title ?? "Happy Kids"}</span>
+            {/* The menu beside it already shows which page this is. */}
+            <span className="hidden truncate md:inline">Happy Kids</span>
           </Link>
         ) : (
           <>
@@ -48,11 +52,16 @@ export function AppHeader() {
             >
               <ArrowLeft className="size-6" strokeWidth={3} aria-hidden="true" />
             </button>
-            <span className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</span>
+            {/* No room beside the menu on tablets, where the page shows its own title. */}
+            <span className="min-w-0 flex-1 truncate font-display text-lg font-bold md:max-lg:invisible">{title}</span>
           </>
         )}
-        <StarsPill asLink={!isActivityRoute(pathname)} />
-        <SoundToggle />
+        <TopNav />
+        {/* As wide as the title side, which keeps the menu in the middle. */}
+        <div className="flex shrink-0 items-center justify-end gap-3 md:flex-1">
+          <StarsPill asLink={!isActivityRoute(pathname)} />
+          <SoundToggle />
+        </div>
       </div>
     </header>
   );

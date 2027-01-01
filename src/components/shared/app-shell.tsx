@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { AppHeader } from "./app-header";
 import { BottomNav } from "./bottom-nav";
-import { SideNav } from "./side-nav";
 import { SiteFooter } from "./site-footer";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -29,14 +28,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       <AppHeader />
       <div
-        className="mx-auto flex w-full max-w-6xl flex-1 gap-6 pt-5 pb-6 md:pt-7 [--shell-px:1rem] md:[--shell-px:2rem]"
+        className="mx-auto flex w-full max-w-6xl flex-1 pt-5 pb-6 md:pt-7 [--shell-px:1rem] md:[--shell-px:2rem]"
         // Keeps content clear of the notch in landscape (0 otherwise).
         style={{
           paddingLeft: "max(var(--shell-px), env(safe-area-inset-left))",
           paddingRight: "max(var(--shell-px), env(safe-area-inset-right))",
         }}
       >
-        <SideNav />
         <main id="main-content" className="min-w-0 flex-1">
           {children}
         </main>

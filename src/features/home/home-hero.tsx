@@ -26,20 +26,19 @@ const BANNER_HEIGHT = 877;
  */
 export function HomeHero() {
   return (
-    <section aria-labelledby="home-hero-title" className="grid gap-4 lg:grid-cols-[1.45fr_1fr] min-[72.5rem]:grid-cols-[1.25fr_1fr]">
+    <section aria-labelledby="home-hero-title" className="grid gap-4 lg:grid-cols-2">
       <h1 id="home-hero-title" className="sr-only">
         Happy Kids Academy
       </h1>
-      <div className="panel-3d overflow-hidden rounded-3xl border-4 border-white lg:h-56 min-[72.5rem]:h-60">
+      <div className="panel-3d overflow-hidden rounded-3xl border-4 border-white">
         {/* Plain <img>: `output: "export"` has no image optimizer, so
             next/image would add nothing here; srcSet does the sizing. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/banner-1794.webp"
           srcSet="/images/banner-900.webp 900w, /images/banner-1794.webp 1794w"
-          // Content column width: full width minus page padding on phones; minus
-          // padding + SideNav (14rem) + gap from `md`; capped by max-w-6xl. From `lg` it shares the row with the cards.
-          sizes="(min-width: 1024px) 480px, (min-width: 768px) calc(100vw - 19.5rem), calc(100vw - 2rem)"
+          // Full width minus the page padding; from `lg` it shares the row with the adventure, half each, capped by max-w-6xl.
+          sizes="(min-width: 1024px) 540px, (min-width: 768px) calc(100vw - 4rem), calc(100vw - 2rem)"
           width={BANNER_WIDTH}
           height={BANNER_HEIGHT}
           alt="Happy Kids Academy — Learn, play and grow every day! Alphabet and phonics, numbers and counting, colors and shapes, animals and words, puzzles and games. Fun and interactive learning for kids."

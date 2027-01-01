@@ -61,7 +61,7 @@ Wrap any emoji in `<Emoji>` (`components/shared/emoji.tsx`) to draw it as a 3D p
 
 ## Navigation
 
-- Phones get four bottom tabs (`components/shared/bottom-nav.tsx`), hidden inside activities; `SideNav` takes over from `md` up.
+- Phones get four bottom tabs (`components/shared/bottom-nav.tsx`), hidden inside activities; `TopNav` in the header takes over from `md` up.
 - The on-screen Back button and Android's hardware Back share one rule, `lib/navigation/trail.ts`: close an open popup; inside a lesson, quiz or game ask "keep going or go back?" and then return to the list it was started from; elsewhere go one screen back; on Home minimize the app. Result screens set `data-activity-done` to skip the question. Don't use raw `history.back()`; it can loop.
 - All platforms use client-side transitions. If the WebView reloads at an extensionless URL, `useRecoverExtensionlessUrl` swaps in the matching `.html` file.
 

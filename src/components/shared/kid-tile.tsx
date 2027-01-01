@@ -76,4 +76,4 @@ export function KidTile({
 
 /** The grid tiles sit in: three across on a phone, more on bigger screens. Tiles hop in one after another. */
 export const TILE_GRID =
-  "stagger-in grid grid-cols-3 gap-x-2.5 gap-y-6 pt-3 sm:grid-cols-4 sm:gap-x-4 lg:grid-cols-5";
+  "stagger-in grid grid-cols-3 gap-x-2.5 gap-y-6 pt-3 sm:grid-cols-4 sm:gap-x-4 lg:grid-cols-6";
