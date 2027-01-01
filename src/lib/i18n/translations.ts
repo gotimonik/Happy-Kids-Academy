@@ -153,7 +153,6 @@ const en = {
   "nav.home": "Home",
   "nav.games": "Games",
   "nav.rewards": "Rewards",
-  "nav.menu": "Menu",
 
   "settings.title": "Settings",
   "settings.subtitle": "Language, sound, and more",
@@ -396,7 +395,6 @@ const gu: Record<TranslationKey, string> = {
   "nav.home": "ઘર",
   "nav.games": "રમતો",
   "nav.rewards": "ઈનામો",
-  "nav.menu": "મેનુ",
 
   "settings.title": "સેટિંગ્સ",
   "settings.subtitle": "ભાષા, અવાજ અને વધુ",
@@ -637,7 +635,6 @@ const hi: Record<TranslationKey, string> = {
   "nav.home": "होम",
   "nav.games": "खेल",
   "nav.rewards": "पुरस्कार",
-  "nav.menu": "मेनू",
 
   "settings.title": "सेटिंग्स",
   "settings.subtitle": "भाषा, आवाज़ और अधिक",

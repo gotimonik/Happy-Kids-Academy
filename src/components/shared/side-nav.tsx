@@ -1,10 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Sparkle } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Skeleton } from "@/components/shared/skeleton-card";
+import type { CSSProperties } from "react";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 import { Emoji } from "./emoji";
@@ -12,103 +9,44 @@ import { isNavItemActive, NAV_ITEMS } from "./nav-items";
 import { StaticLink as Link } from "./static-link";
 
 /**
- * Same shape as the real nav below, so swapping the two never shifts layout.
- * Each row's `framer-motion` entrance (`initial={{ opacity: 0, x: -8 }}`)
- * renders that invisible starting state inline in the statically-exported
- * HTML — without this, the whole menu would sit blank until React hydrates
- * and starts the animation, which can be a very visible gap on a slow
- * connection/device.
+ * The same four places as the phone's bottom tabs, from `md` up. The page
+ * you're on is a raised button in its own color. Its height matches Home's
+ * badges and banner beside it, so their edges line up.
  */
-function SideNavSkeleton() {
-  return (
-    <nav
-      aria-busy="true"
-      aria-label="Loading menu"
-      className="sticky top-21 hidden h-fit w-48 shrink-0 flex-col gap-1 panel-3d rounded-3xl p-2.5 md:flex"
-    >
-      <div className="flex items-center gap-1.5 px-3 pb-2 pt-1">
-        <Skeleton className="size-3.5 rounded-full" />
-        <Skeleton className="h-3 w-12" />
-      </div>
-      {NAV_ITEMS.map((item) => (
-        <div key={item.href} className="flex items-center gap-3 rounded-2xl px-3 py-2.5">
-          <Skeleton className="size-9 shrink-0 rounded-xl" />
-          <Skeleton className="h-4 w-24" />
-        </div>
-      ))}
-    </nav>
-  );
-}
-
 export function SideNav() {
   const pathname = usePathname();
-  const [mounted, setMounted] = useState(false);
   const t = useTranslation();
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return <SideNavSkeleton />;
 
   return (
     <nav
       aria-label="Primary"
-      className="sticky top-21 hidden h-fit w-48 shrink-0 flex-col gap-1 panel-3d rounded-3xl p-2.5 md:flex"
+      className="panel-3d sticky top-21 hidden h-fit w-48 shrink-0 flex-col gap-2 rounded-3xl p-3 md:flex"
     >
-      <div className="flex items-center gap-1.5 px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-        <Sparkle className="size-3.5" aria-hidden="true" />
-        {t("nav.menu")}
-      </div>
-
-      {NAV_ITEMS.map((item, index) => {
-        const { href, labelKey, art, color } = item;
+      {NAV_ITEMS.map((item) => {
         const isActive = isNavItemActive(item, pathname);
         return (
-          <motion.div
-            key={href}
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.05 * index, duration: 0.25, ease: "easeOut" }}
-            whileHover={{ x: 2 }}
-            whileTap={{ scale: 0.97 }}
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={isActive ? "page" : undefined}
+            className={cn(
+              "group flex h-15 items-center gap-3 rounded-2xl px-3 font-display text-lg font-bold leading-tight",
+              "transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95",
+              isActive ? "block-3d text-white" : "hover:bg-secondary",
+            )}
+            style={isActive ? ({ "--block": item.color } as CSSProperties) : undefined}
           >
-            <Link
-              href={href}
-              aria-current={isActive ? "page" : undefined}
+            <span
+              aria-hidden="true"
               className={cn(
-                "relative flex items-center gap-3 overflow-hidden rounded-2xl px-2.5 py-1.5 text-sm font-bold transition-colors",
-                isActive ? "shadow-sm" : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                "flex w-10 shrink-0 justify-center text-[2.5rem] leading-none transition-transform duration-200",
+                isActive ? "animate-float" : "group-hover:-rotate-6 group-hover:scale-110",
               )}
-              style={
-                isActive
-                  ? {
-                      backgroundColor: `color-mix(in srgb, ${color} 14%, var(--card))`,
-                      color,
-                    }
-                  : undefined
-              }
             >
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-y-1.5 left-0 w-1 rounded-full"
-                  style={{ backgroundColor: color }}
-                />
-              )}
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "flex size-9 shrink-0 items-center justify-center rounded-xl text-[1.75rem] leading-none transition-transform",
-                  isActive && "scale-110",
-                )}
-              >
-                <Emoji>{art}</Emoji>
-              </span>
-              {t(labelKey)}
-            </Link>
-          </motion.div>
+              <Emoji className="drop-3d">{item.art}</Emoji>
+            </span>
+            {t(item.labelKey)}
+          </Link>
         );
       })}
     </nav>
