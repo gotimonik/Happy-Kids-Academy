@@ -18,6 +18,8 @@
     <!-- Android 12+ launch splash theme -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
+        <!-- Android 12+ shows the app icon on this color first; it matches the launch screen. -->
+        <item name="windowSplashScreenBackground">#A9DBFF</item>
     </style>
 
 </resources>
