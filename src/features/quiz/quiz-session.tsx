@@ -22,7 +22,7 @@ export interface QuizSessionProps {
   readonly backHref: string;
   readonly onQuizFinish?: (result: QuizResult) => void;
   /** Forwarded to `CelebrateScreen` — see its own doc comment. */
-  readonly bonusLine?: string;
+  readonly bonusCoins?: number;
 }
 
 export function QuizSession({
@@ -32,7 +32,7 @@ export function QuizSession({
   totalRounds = 10,
   backHref,
   onQuizFinish,
-  bonusLine,
+  bonusCoins,
 }: QuizSessionProps) {
   const recordActivity = useActivityStore((state) => state.recordActivity);
   const router = useRouter();
@@ -72,7 +72,7 @@ export function QuizSession({
     return (
       <CelebrateScreen
         result={result}
-        bonusLine={bonusLine}
+        bonusCoins={bonusCoins}
         onPlayAgain={() => {
           setResult(null);
           restart();

@@ -4,6 +4,8 @@ import { Emoji } from "@/components/shared/emoji";
 import { useEffect, useState, type ReactNode } from "react";
 import { StaticLink } from "@/components/shared/static-link";
 import { playFanfare } from "@/lib/audio/sounds";
+import { RewardRays } from "@/components/shared/reward-rays";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ConfettiOverlay } from "@/components/shared/confetti-overlay";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -87,7 +89,7 @@ export function GameCompleteModal({
     <Button
       type="button"
       accentColor={accentColor}
-      className="w-full text-white hover:brightness-110"
+      className="w-full px-2 text-white hover:brightness-110"
       onClick={() => {
         setOpen(false);
         onPlayAgain();
@@ -103,19 +105,26 @@ export function GameCompleteModal({
       {trigger && !open && <div data-activity-done>{playAgain}</div>}
       <Dialog open={open} onOpenChange={setOpen}>
         {open && celebrate && <ConfettiOverlay />}
-        <DialogContent className="rounded-[2rem] text-center">
-          <DialogHeader className="items-center text-center sm:items-center sm:px-0 sm:text-center">
-            <span aria-hidden="true" className="animate-float text-7xl leading-none">
+        <DialogContent className="rounded-[2rem] p-0 text-center">
+          <div
+            className={cn(
+              "flex justify-center overflow-hidden py-8 text-[5rem] leading-none",
+              celebrate ? "bg-gradient-to-br from-[#7C6CF0] via-[#A45EEA] to-[#EC5FA5]" : "bg-secondary",
+            )}
+          >
+            <RewardRays>
               <Emoji className="drop-3d">{celebrate ? "🏆" : "💪"}</Emoji>
-            </span>
+            </RewardRays>
+          </div>
+          <DialogHeader className="items-center px-5 pt-4 text-center sm:items-center sm:px-5 sm:text-center">
             <DialogTitle className="text-2xl">{title}</DialogTitle>
             {description && <DialogDescription className="text-sm font-bold">{description}</DialogDescription>}
           </DialogHeader>
-          <div className="mt-4 flex flex-col gap-4">
-            {playAgain}
-            <Button asChild variant="outline">
+          <div className="grid grid-cols-2 gap-3 px-5 pb-6 pt-2">
+            <Button asChild variant="outline" className="px-2">
               <StaticLink href={more?.href ?? "/games"}>{more?.label ?? t("common.moreGames")}</StaticLink>
             </Button>
+            {playAgain}
           </div>
         </DialogContent>
       </Dialog>

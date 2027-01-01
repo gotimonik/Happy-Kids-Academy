@@ -234,9 +234,9 @@ const en = {
   "streak.welcomeButton": "Let's go!",
 
   "dailyChallenge.title": "Daily Challenge",
-  "dailyChallenge.completedTitle": "Today's challenge is done! 🎉",
+  "dailyChallenge.completedTitle": "Today's challenge is done!",
   "dailyChallenge.completedDescription": "Come back tomorrow for a brand-new Daily Challenge.",
-  "dailyChallenge.bonusEarned": "+{count} Daily Challenge bonus! 🎁",
+  "dailyChallenge.bonus": "Daily Challenge bonus!",
 
   "footer.taglineBefore": "Made with",
   "footer.taglineAfter": "for curious minds",
@@ -477,9 +477,9 @@ const gu: Record<TranslationKey, string> = {
   "streak.welcomeButton": "ચાલો શરૂ કરીએ!",
 
   "dailyChallenge.title": "ડેઇલી ચેલેન્જ",
-  "dailyChallenge.completedTitle": "આજની ચેલેન્જ પૂરી થઈ! 🎉",
+  "dailyChallenge.completedTitle": "આજની ચેલેન્જ પૂરી થઈ!",
   "dailyChallenge.completedDescription": "નવી ડેઇલી ચેલેન્જ માટે આવતીકાલે પાછા આવો.",
-  "dailyChallenge.bonusEarned": "+{count} ડેઇલી ચેલેન્જ બોનસ! 🎁",
+  "dailyChallenge.bonus": "ડેઇલી ચેલેન્જ બોનસ!",
 
   "footer.taglineBefore": "બનાવ્યું",
   "footer.taglineAfter": "ઉત્સુક મનો માટે",
@@ -718,9 +718,9 @@ const hi: Record<TranslationKey, string> = {
   "streak.welcomeButton": "चलिए शुरू करें!",
 
   "dailyChallenge.title": "डेली चैलेंज",
-  "dailyChallenge.completedTitle": "आज की चैलेंज पूरी हुई! 🎉",
+  "dailyChallenge.completedTitle": "आज की चैलेंज पूरी हुई!",
   "dailyChallenge.completedDescription": "नई डेली चैलेंज के लिए कल फिर आएं।",
-  "dailyChallenge.bonusEarned": "+{count} डेली चैलेंज बोनस! 🎁",
+  "dailyChallenge.bonus": "डेली चैलेंज बोनस!",
 
   "footer.taglineBefore": "बनाया गया",
   "footer.taglineAfter": "जिज्ञासु मनों के लिए",

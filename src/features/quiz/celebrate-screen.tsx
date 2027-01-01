@@ -1,67 +1,135 @@
 "use client";
 
-import { Emoji } from "@/components/shared/emoji";
-import { useEffect } from "react";
-import { Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { RotateCcw } from "lucide-react";
+import { useEffect, useState } from "react";
 import { ConfettiOverlay } from "@/components/shared/confetti-overlay";
-import { playFanfare } from "@/lib/audio/sounds";
+import { Emoji } from "@/components/shared/emoji";
+import { RewardRays } from "@/components/shared/reward-rays";
+import { Button } from "@/components/ui/button";
+import { playFanfare, playNote, playPop, playWin } from "@/lib/audio/sounds";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { cn } from "@/lib/utils";
 import type { QuizResult } from "@/types/quiz";
+import { BonusGift } from "./bonus-gift";
+import { CoinCounter } from "./coin-counter";
 
+/** C5, E5, G5: one higher note for each star. */
+const STAR_NOTES = [523.25, 659.25, 783.99] as const;
+const FIRST_STAR_MS = 550;
+const STAR_GAP_MS = 380;
+const COINS_MS = FIRST_STAR_MS + STAR_GAP_MS * 3 + 100;
+const GIFT_MS = COINS_MS + 1700;
+
+/**
+ * The end of a quiz, told as a little show: the prize pops in, the stars land
+ * one by one, the coins fly into the purse, and a bonus present bursts open.
+ * The buttons are there from the start, so nobody has to sit through it.
+ */
 export function CelebrateScreen({
   result,
-  bonusLine,
+  bonusCoins = 0,
   onPlayAgain,
   onDone,
 }: {
   result: QuizResult;
-  /** Extra pre-formatted line shown below the coin count — e.g. a Daily Challenge's bonus-coin callout. Omitted entirely when not passed, so every other quiz screen is unaffected. */
-  bonusLine?: string;
+  /** The Daily Challenge's extra coins. They come in their own present. */
+  bonusCoins?: number;
   onPlayAgain: () => void;
   onDone: () => void;
 }) {
-    const t = useTranslation();
+  const t = useTranslation();
+  const { starsEarned, coinsEarned } = result;
+  const [stars, setStars] = useState(0);
+  const [step, setStep] = useState<"stars" | "coins" | "gift">("stars");
 
   useEffect(() => {
-    playFanfare();
-  }, []);
+    playWin();
+    const timers = STAR_NOTES.slice(0, starsEarned).map((note, index) =>
+      setTimeout(() => {
+        setStars(index + 1);
+        playNote(note);
+      }, FIRST_STAR_MS + STAR_GAP_MS * index),
+    );
+    timers.push(
+      setTimeout(() => {
+        setStep("coins");
+        if (bonusCoins === 0) playFanfare();
+      }, COINS_MS),
+    );
+    if (bonusCoins > 0) {
+      timers.push(
+        setTimeout(() => {
+          setStep("gift");
+          playPop();
+          playFanfare();
+        }, GIFT_MS),
+      );
+    }
+    return () => timers.forEach(clearTimeout);
+  }, [starsEarned, bonusCoins]);
+
+  const giftOpened = step === "gift";
+  const coins = step === "stars" ? 0 : coinsEarned + (giftOpened ? bonusCoins : 0);
 
   return (
     <div
       data-activity-done
-      className="mx-auto flex w-full max-w-md flex-col items-center gap-3 rounded-3xl panel-3d p-6 text-center">
-      <ConfettiOverlay />
-      <span aria-hidden="true" className="animate-float text-7xl leading-none">
-        <Emoji className="drop-3d">{result.starsEarned === 3 ? "🏆" : "🌟"}</Emoji>
-      </span>
-      <h2 className="font-display text-3xl font-bold">
-        {result.score >= result.totalRounds * 0.8 ? t("quiz.amazing") : t("quiz.wellDone")}
-      </h2>
-      <p className="text-lg font-bold text-primary">
-        {t("quiz.scoreLine", { score: result.score, total: result.totalRounds })}
-      </p>
-      <div className="flex gap-1 text-[#FFB300]" aria-label={`${result.starsEarned} out of 3 stars`}>
-        {Array.from({ length: 3 }, (_, i) => (
-          <Star
-            key={i}
-            className="animate-pop size-11"
-            style={{ animationDelay: `${i * 180}ms`, animationFillMode: "backwards" }}
-            fill={i < result.starsEarned ? "currentColor" : "none"}
-            aria-hidden="true"
-          />
-        ))}
-      </div>
-      <p className="text-lg font-extrabold text-[#C2410C] dark:text-[#FF9F68]">{t("quiz.coinsEarned", { count: result.coinsEarned })}</p>
-      {bonusLine && <p className="text-base font-extrabold text-[#6F4EAA] dark:text-[#B79BE8]">{bonusLine}</p>}
+      className="panel-3d mx-auto flex w-full max-w-md flex-col items-center overflow-hidden rounded-3xl text-center"
+    >
+      {/* Saved for the last surprise, when there is one. */}
+      {(bonusCoins === 0 || giftOpened) && <ConfettiOverlay count={48} />}
 
-      <div className="mt-3 flex w-full flex-col gap-4">
-        <Button type="button" onClick={onPlayAgain}>
-          {t("common.playAgain")}
-        </Button>
-        <Button type="button" variant="outline" onClick={onDone}>
-          {t("common.done")}
-        </Button>
+      <div className="relative flex w-full flex-col items-center overflow-hidden bg-gradient-to-br from-[#7C6CF0] via-[#A45EEA] to-[#EC5FA5] px-5 pb-5 pt-9 text-white">
+        <span className="text-[5.5rem] leading-none">
+          <RewardRays>
+            <Emoji className="drop-3d">{starsEarned === 3 ? "🏆" : "🏅"}</Emoji>
+          </RewardRays>
+        </span>
+        <h2 className="text-raised relative mt-3 font-display text-4xl font-extrabold">
+          {result.score >= result.totalRounds * 0.8 ? t("quiz.amazing") : t("quiz.wellDone")}
+        </h2>
+        <p className="relative text-lg font-bold">
+          {t("quiz.scoreLine", { score: result.score, total: result.totalRounds })}
+        </p>
+      </div>
+
+      <div className="flex w-full flex-col items-center gap-4 px-5 pb-6 pt-4">
+        <div role="img" aria-label={`${starsEarned} out of 3 stars`} className="flex items-end gap-1.5">
+          {[0, 1, 2].map((index) => {
+            const landed = index < stars;
+            return (
+              <span
+                key={index}
+                // The middle star stands a little taller, like a podium.
+                className={cn("relative leading-none", index === 1 ? "mb-2 text-[4.5rem]" : "text-[3.5rem]")}
+              >
+                <span className="block opacity-20 grayscale">
+                  <Emoji>⭐</Emoji>
+                </span>
+                {landed && (
+                  <span className="animate-star-land absolute inset-0 block">
+                    <Emoji className="drop-3d">⭐</Emoji>
+                  </span>
+                )}
+              </span>
+            );
+          })}
+        </div>
+
+        <CoinCounter value={coins} label={t("quiz.coinsEarned", { count: coinsEarned + bonusCoins })} />
+        {bonusCoins > 0 && (
+          <BonusGift coins={bonusCoins} label={t("dailyChallenge.bonus")} opened={giftOpened} />
+        )}
+
+        <div className="mt-1 grid w-full grid-cols-2 gap-3">
+          <Button type="button" variant="outline" className="px-2" onClick={onPlayAgain}>
+            <RotateCcw className="size-5" aria-hidden="true" />
+            {t("common.playAgain")}
+          </Button>
+          <Button type="button" variant="success" className="px-2" onClick={onDone}>
+            {t("common.done")}
+          </Button>
+        </div>
       </div>
     </div>
   );

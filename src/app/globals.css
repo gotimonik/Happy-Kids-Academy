@@ -157,6 +157,8 @@
   --animate-cloud: cloud 100s linear infinite;
   --animate-wiggle: wiggle 0.4s ease-in-out;
   --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-prize-in: prize-in 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  --animate-star-land: star-land 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
 @keyframes float {
@@ -244,6 +246,34 @@
     opacity: 0;
     transform: translateY(-7rem) scale(1.1);
   }
+}
+
+/* Rewards: a prize bouncing in, and stars spinning down into place. */
+@keyframes prize-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-25deg);
+  }
+}
+@keyframes star-land {
+  from {
+    opacity: 0;
+    transform: translateY(-3rem) scale(2.4) rotate(-160deg);
+  }
+}
+@keyframes rays-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.reward-rays {
+  border-radius: 9999px;
+  background: repeating-conic-gradient(rgb(255 255 255 / 0.38) 0 15deg, transparent 15deg 30deg);
+  mask-image: radial-gradient(circle, black 25%, transparent 70%);
+  animation: rays-turn 18s linear infinite;
+}
+.reward-glow {
+  background: radial-gradient(circle, rgb(255 240 170 / 0.85), transparent 68%);
 }
 
 @keyframes balloon {

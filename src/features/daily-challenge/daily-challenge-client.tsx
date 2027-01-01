@@ -3,6 +3,7 @@
 import { Emoji } from "@/components/shared/emoji";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { RewardRays } from "@/components/shared/reward-rays";
 import { StaticLink } from "@/components/shared/static-link";
 import { categories } from "@/data/categories";
 import { generalKnowledgeFacts } from "@/data/general-knowledge";
@@ -32,6 +33,7 @@ export function DailyChallengeClient() {
   const addCoins = useProgressStore((state) => state.addCoins);
   const hydrated = useStoreHydrated(useDailyChallengeStore);
   const t = useTranslation();
+  const [finishes, setFinishes] = useState(0);
 
   const today = useMemo(() => localDateKey(), []);
   const generateQuestion = useMemo(
@@ -69,12 +71,15 @@ export function DailyChallengeClient() {
     return (
       <div
         data-activity-done
-        className="flex flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center shadow-lg">
-        <p aria-hidden="true" className="text-6xl drop-shadow-sm">
-          <Emoji className="drop-3d">🎉</Emoji>
-        </p>
-        <h1 className="font-display text-2xl font-bold">{t("dailyChallenge.completedTitle")}</h1>
-        <p className="text-muted-foreground">{t("dailyChallenge.completedDescription")}</p>
+        className="panel-3d mx-auto flex w-full max-w-md flex-col items-center gap-3 overflow-hidden rounded-3xl pb-6 text-center"
+      >
+        <div className="flex w-full justify-center overflow-hidden bg-gradient-to-br from-[#7C6CF0] via-[#A45EEA] to-[#EC5FA5] py-9 text-[5.5rem] leading-none">
+          <RewardRays>
+            <Emoji className="drop-3d">🏆</Emoji>
+          </RewardRays>
+        </div>
+        <h1 className="px-5 font-display text-2xl font-bold">{t("dailyChallenge.completedTitle")}</h1>
+        <p className="px-5 font-semibold text-muted-foreground">{t("dailyChallenge.completedDescription")}</p>
         <Button asChild className="mt-2 w-full max-w-xs">
           <StaticLink href="/">{t("common.backToHome")}</StaticLink>
         </Button>
@@ -89,9 +94,11 @@ export function DailyChallengeClient() {
       backHref="/"
       totalRounds={DAILY_CHALLENGE_ROUNDS}
       generateQuestion={generateQuestion}
-      bonusLine={t("dailyChallenge.bonusEarned", { count: DAILY_CHALLENGE_BONUS_COINS })}
+      bonusCoins={finishes > 1 ? 0 : DAILY_CHALLENGE_BONUS_COINS}
       onQuizFinish={(result) => {
-        addCoins(result.coinsEarned + DAILY_CHALLENGE_BONUS_COINS);
+        // "Play Again" is welcome, but the bonus is once a day.
+        addCoins(result.coinsEarned + (finishes === 0 ? DAILY_CHALLENGE_BONUS_COINS : 0));
+        setFinishes(finishes + 1);
         recordCompletion();
       }}
     />
