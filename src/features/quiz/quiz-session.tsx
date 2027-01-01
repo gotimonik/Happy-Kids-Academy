@@ -3,6 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FeedbackToast } from "@/components/shared/feedback-toast";
+import { useGoBack } from "@/lib/navigation/use-go-back";
+import { normalizePathname } from "@/components/shared/static-link";
+import { useActivityStore } from "@/store/activity-store";
 import { trackEvent } from "@/lib/analytics/track-event";
 import type { QuizQuestion, QuizResult } from "@/types/quiz";
 import { CelebrateScreen } from "./celebrate-screen";
@@ -19,7 +22,7 @@ export interface QuizSessionProps {
   readonly backHref: string;
   readonly onQuizFinish?: (result: QuizResult) => void;
   /** Forwarded to `CelebrateScreen` — see its own doc comment. */
-  readonly bonusLine?: string;
+  readonly bonusCoins?: number;
 }
 
 export function QuizSession({
@@ -29,9 +32,11 @@ export function QuizSession({
   totalRounds = 10,
   backHref,
   onQuizFinish,
-  bonusLine,
+  bonusCoins,
 }: QuizSessionProps) {
+  const recordActivity = useActivityStore((state) => state.recordActivity);
   const router = useRouter();
+  const goBack = useGoBack();
   const [result, setResult] = useState<QuizResult | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
@@ -46,6 +51,9 @@ export function QuizSession({
         total_rounds: quizResult.totalRounds,
         stars_earned: quizResult.starsEarned,
       });
+      // Quizzes under /games (Odd or Even, Patterns…) count as games, the rest as learning.
+      const path = normalizePathname(window.location.pathname);
+      recordActivity(path.startsWith("/games/") ? "play" : "learn", path.split("/")[2] ?? "quiz");
       onQuizFinish?.(quizResult);
     },
   });
@@ -64,12 +72,14 @@ export function QuizSession({
     return (
       <CelebrateScreen
         result={result}
-        bonusLine={bonusLine}
+        bonusCoins={bonusCoins}
         onPlayAgain={() => {
           setResult(null);
           restart();
         }}
-        onBackHome={() => router.push(backHref)}
+        onDone={() => {
+          if (!goBack()) router.replace(backHref);
+        }}
       />
     );
   }
@@ -86,20 +96,17 @@ export function QuizSession({
 
   function optionState(option: string): OptionState {
     if (status === "answering") return "idle";
-    if (option === question?.correctAnswer) return "correct";
-    if (option === selectedOption) return "incorrect";
+    if (option === selectedOption) return status === "incorrect" ? "incorrect" : "correct";
     return "dim";
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       <h1 className="sr-only">{title}</h1>
       <QuizProgressHeader round={round} totalRounds={totalRounds} score={score} accentColor={accentColor} />
       <QuestionCard
         key={round}
-        prompt={question.prompt}
-        promptColor={question.promptColor}
-        promptImage={question.promptImage}
+        question={question}
         accentColor={accentColor}
       />
       <div className="flex flex-col gap-3">

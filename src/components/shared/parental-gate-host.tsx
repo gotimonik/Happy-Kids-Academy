@@ -29,10 +29,10 @@ function newQuestion() {
 
 /**
  * The parental gate's UI (see `requestParentalGate`). Mounted once in the
- * root layout. iOS only — renders nothing and installs nothing elsewhere.
+ * root layout.
  *
  * Besides answering explicit `requestParentalGate()` calls (share, save,
- * App Store), it guards every plain link that would leave the app (an
+ * App Store, reset progress), on iOS it also guards every plain link that would leave the app (an
  * `https://` link to another site, `mailto:`, `tel:`): the tap is held,
  * the question is asked, and only a correct answer opens the link, in
  * Safari (Capacitor opens `window.open` URLs in the system browser).
@@ -45,8 +45,6 @@ export function ParentalGateHost() {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (!parentalGateRequired()) return;
-
     function onRequest(event: Event) {
       const request = (event as CustomEvent<ParentalGateRequest>).detail;
       setPending((current) => {
@@ -86,10 +84,11 @@ export function ParentalGateHost() {
     }
 
     window.addEventListener(PARENTAL_GATE_EVENT, onRequest);
-    document.addEventListener("click", onClick, true);
+    const guardLinks = parentalGateRequired();
+    if (guardLinks) document.addEventListener("click", onClick, true);
     return () => {
       window.removeEventListener(PARENTAL_GATE_EVENT, onRequest);
-      document.removeEventListener("click", onClick, true);
+      if (guardLinks) document.removeEventListener("click", onClick, true);
     };
   }, []);
 
@@ -134,7 +133,11 @@ export function ParentalGateHost() {
             </span>
             <DialogTitle>Ask a grown-up</DialogTitle>
             <DialogDescription>
-              This leaves the app. To continue, a grown-up needs to answer:
+              {pending?.reason === "erase"
+                ? "This deletes stars and progress. To continue, a grown-up needs to answer:"
+                : pending?.reason === "settings"
+                  ? "This is a setting for grown-ups. To continue, please answer:"
+                  : "This leaves the app. To continue, a grown-up needs to answer:"}
             </DialogDescription>
           </DialogHeader>
 

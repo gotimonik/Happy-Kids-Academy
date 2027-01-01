@@ -10,8 +10,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
+import { requestParentalGate } from "@/lib/parental-gate/request-parental-gate";
 import { trackEvent } from "@/lib/analytics/track-event";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { useWritingPracticeStore } from "@/store/writing-practice-store";
@@ -37,12 +37,16 @@ export function ClearWritingProgressButton({
 
   return (
     <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-      <DialogTrigger asChild>
-        <Button type="button" variant="ghost" size="sm" className="mx-auto text-muted-foreground">
-          <RotateCcw className="size-4" aria-hidden="true" />
+      {/* Not a DialogTrigger: a grown-up has to answer first. */}
+        <Button
+          type="button"
+          onClick={async () => {
+            if (await requestParentalGate("erase")) setConfirmOpen(true);
+          }}
+          variant="ghost" size="sm" className="mx-auto text-muted-foreground">
+          <RotateCcw className="size-5" aria-hidden="true" />
           {t("practice.clearProgress")}
         </Button>
-      </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("practice.clearConfirmTitle")}</DialogTitle>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useEffect } from "react";
 import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { GameCompleteModal } from "../game-complete-modal";
 import { useSoundSafari } from "./use-sound-safari";
 
-const ACCENT = "#00B894";
+const ACCENT = "#00877B";
 
 export function SoundSafariGame() {
   const { round, totalRounds, score, current, status, answer, replay, restart } = useSoundSafari();
@@ -25,7 +26,7 @@ export function SoundSafariGame() {
     return (
       <GameCompleteModal
         trigger
-        title={score >= totalRounds * 0.8 ? "Amazing ears! 🎉" : "Well done! 🎉"}
+        title={score >= totalRounds * 0.8 ? "Amazing ears!" : "Well done!"}
         description={`You matched ${score} out of ${totalRounds} sounds.`}
         onPlayAgain={restart}
         accentColor={ACCENT}
@@ -44,19 +45,19 @@ export function SoundSafariGame() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between text-sm font-bold">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
+      <div className="flex items-center justify-between text-base font-extrabold">
         <span className="text-muted-foreground">
           Round {round + 1} / {totalRounds}
         </span>
-        <span style={{ color: ACCENT }}>Score {score}</span>
+        <span className="text-lg"><Emoji>⭐</Emoji> {score}</span>
       </div>
 
-      <div className="flex flex-col items-center gap-3 rounded-3xl border border-border bg-card p-8 text-center shadow-md">
-        <p className="text-sm text-muted-foreground">Which animal makes this sound?</p>
-        <Button type="button" size="md" accentColor={ACCENT} className="text-white hover:brightness-110" onClick={replay}>
+      <div className="flex flex-col items-center gap-4 rounded-3xl panel-3d p-4 text-center">
+        <p className="font-display text-xl font-bold">Who says this?</p>
+        <Button type="button" data-own-sound accentColor={ACCENT} className="text-white hover:brightness-110" onClick={replay}>
           <Volume2 className="size-5" aria-hidden="true" />
-          Play Sound
+          “{current.target.sound}”
         </Button>
       </div>
 
@@ -69,17 +70,19 @@ export function SoundSafariGame() {
             disabled={status !== "answering"}
             aria-label={item.label}
             className={cn(
-              "flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl border-2 border-border bg-card text-4xl shadow-sm transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-60",
+              "flex aspect-square flex-col items-center justify-center gap-1 rounded-3xl border-[3px] border-transparent tilt-3d panel-3d text-6xl transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-60",
             )}
           >
-            <span aria-hidden="true">{item.icon}</span>
+            <span aria-hidden="true" className="float-3d">
+              <Emoji className="drop-3d">{item.icon ?? "🐾"}</Emoji>
+            </span>
           </button>
         ))}
       </div>
 
       <FeedbackToast
         status={status === "correct" ? "correct" : status === "incorrect" ? "incorrect" : null}
-        message={status === "correct" ? "That's right!" : "Try again — listen closely"}
+        message={status === "correct" ? "That's right!" : "Good try! Listen again."}
       />
     </div>
   );

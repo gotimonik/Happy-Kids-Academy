@@ -5,6 +5,7 @@ import { alphabetCategory } from "@/data/categories/alphabet";
 import type { GkFact } from "@/data/general-knowledge";
 import { createNoRepeatGenerator } from "./no-repeat";
 import { seededShuffle } from "./seeded-random";
+import { pictureSrc } from "@/lib/ui/pictures";
 import { buildOptions, pickDistractors } from "./utils";
 
 /** The glyph actually shown on screen for an item's picture-identification prompt. */
@@ -23,8 +24,8 @@ function displayGlyph(item: LearningItem): string {
  *    be the prompt — it has to be rendered *in the item's actual color*
  *    (`promptColor`), otherwise every question shows an uncolored (black)
  *    dot regardless of which color is being tested.
- * 2. Categories with reused emoji (e.g. Wolf/Hyena/Jackal all render 🐺 in
- *    Animals; several Fruits/Vegetables pairs share a glyph too): if a
+ * 2. Categories with reused emoji (Gujarati and Hindi use a few pictures for
+ *    more than one word): if a
  *    distractor happens to render the exact same glyph as the correct
  *    answer, the question becomes unanswerable from the picture alone —
  *    the child is guessing between two options that look identical. We
@@ -55,7 +56,8 @@ function buildQuestionForItem(category: LearningCategory, item: LearningItem): Q
     prompt: glyph || "Find the answer",
     // Some items (a few fruits/vegetables with no real emoji) show a small
     // illustration instead of a text glyph — see `LearningItem.image`.
-    promptImage: item.image,
+    promptImage: item.image ?? pictureSrc(glyph) ?? undefined,
+    isItem: Boolean(glyph),
     correctAnswer: item.label,
     options: buildOptions(item.label, distractors),
   };

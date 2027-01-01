@@ -46,14 +46,44 @@ src/
 │  ├─ ui/          # Reusable primitives: Button, Card, Dialog, Switch, Tabs, Tooltip…
 │  └─ shared/      # App chrome: header, nav, breadcrumbs, feedback toast, confetti…
 ├─ features/       # Feature-based modules: home, learn, quiz, games/*, rewards,
-│                    parent-dashboard, study-coach, settings, writing-practice
+│                    brain (Brain Gym puzzles), parent-dashboard, study-coach, settings, writing-practice
 ├─ data/categories/  # The 13 learning categories, ported from the Android source
 ├─ store/          # Zustand stores (progress, settings, study coach)
-├─ lib/            # speech (Web Speech API), audio (Web Audio chime), haptics,
+├─ lib/            # navigation (Back trail, titles), speech, audio (Web Audio effects), haptics,
 │                    quiz generators, SEO helpers
 ├─ types/          # Shared TypeScript types
 └─ hooks/          # Cross-feature React hooks
 ```
+
+## 3D look
+
+Wrap any emoji in `<Emoji>` (`components/shared/emoji.tsx`) to draw it as a 3D picture from `public/images/emoji` (Microsoft Fluent Emoji, MIT licensed). Emoji without a picture fall back to plain text. **Never use a look-alike emoji in a lesson:** if no emoji really shows the thing, add an SVG to `public/images/pictures`, list it in `lib/ui/pictures.ts`, and write it as `:yak:` wherever an emoji can go. The blocks, panels, tilt and floating pictures are the `block-3d`, `panel-3d`, `tilt-3d` and `float-3d` classes in `globals.css`.
+
+## Navigation
+
+- Phones get four bottom tabs (`components/shared/bottom-nav.tsx`), hidden inside activities; `TopNav` in the header takes over from `md` up.
+- The on-screen Back button and Android's hardware Back share one rule, `lib/navigation/trail.ts`: close an open popup; inside a lesson, quiz or game ask "keep going or go back?" and then return to the list it was started from; elsewhere go one screen back; on Home minimize the app. Result screens set `data-activity-done` to skip the question. Don't use raw `history.back()`; it can loop.
+- All platforms use client-side transitions. If the WebView reloads at an extensionless URL, `useRecoverExtensionlessUrl` swaps in the matching `.html` file.
+
+## Daily play
+
+| What | Where | Good to know |
+| --- | --- | --- |
+| Pet buddy | `/pet`, `lib/pet` | Grows with finished activities. Never gets sad or hungry. |
+| Surprise box, sticker book | `/stickers`, `lib/stickers` | At most two stickers a day, never a repeat. |
+| Today's Adventure | `lib/adventure` | Learn, play, think. Picked from the date, so it's the same all day. |
+| Themes and festivals | `lib/themes/themes.ts` | **Diwali and Holi dates run to 2030, Eid to 2028.** Add new ones there. |
+| My World | `/world`, `lib/world` | Coins buy things for the hills behind every screen. |
+| Bedtime stories | `/bedtime`, `lib/bedtime/stories.ts` | Always dark; no coins or sound effects. |
+| Child profiles | `/children`, `lib/children/child-storage.ts` | See below. |
+| Certificate | `/rewards/certificate`, `lib/rewards/certificate.ts` | From 15 stars. Save or print. |
+| Time limit, parent reminder | Settings, `features/parent-controls` | Behind the grown-up question. |
+
+**Saving something per child:** pass `childStorage("hka-…")` to zustand's `persist`, add the name to
+`CHILD_STORE_NAMES`, and add its reset to `store/reset-child-progress.ts`. Settings shared by the whole
+phone use plain `persist`.
+
+**Buttons:** use `<Button>` with no `size`; it's the one size for the whole app. `size="sm"` is for minor controls.
 
 ## Content fidelity
 
@@ -64,15 +94,31 @@ migration plan for the full inventory and any intentional improvements over the 
 
 ## Deployment
 
-This project has no server-side data dependencies (all content is static, all progress is
-client-local), so it deploys to Vercel with zero configuration:
+The website is a static export (`out/`) hosted on Cloudflare Pages, in the project
+`happy-kids-academy` ([`wrangler.jsonc`](./wrangler.jsonc)). Response headers are in
+[`public/_headers`](./public/_headers).
 
 ```bash
-vercel deploy
+npm run deploy           # build and publish to the live site
+npm run deploy:preview   # build and publish to a separate preview link
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` in your environment to your production domain so metadata,
-`sitemap.xml`, and `robots.txt` emit the correct absolute URLs.
+Both publish whatever is in your working folder, whichever Git branch you are on.
+
+**First time only:**
+
+```bash
+npx wrangler@4.177.0 login
+npx wrangler@4.177.0 pages project create happy-kids-academy --production-branch=main
+```
+
+**Domain:** `playfantacy.com` uses GoDaddy's DNS. In Cloudflare, open the Pages project → Custom
+domains and add `happykidsacademy.playfantacy.com` first. Then, in GoDaddy, point the
+`happykidsacademy` CNAME at the project's `pages.dev` address. Doing it in the other order gives a
+522 error.
+
+`NEXT_PUBLIC_*` values are read from your local `.env` at build time. Set `NEXT_PUBLIC_SITE_URL` to
+the production domain so metadata, `sitemap.xml`, and `robots.txt` emit the correct absolute URLs.
 
 ## Android app (Capacitor)
 
@@ -98,18 +144,19 @@ From Android Studio, click **Run** to install on a connected device/emulator, or
 Whenever web code changes, re-run `pnpm run cap:sync` before rebuilding in Android Studio — the
 `android/app/src/main/assets/public` folder is generated output and shouldn't be edited directly.
 
-**App icon & splash screen:** the browser favicon, PWA/manifest icons, apple-touch-icon, Android
-launcher icons, and the native splash screen are all generated from
-[`public/logo.png`](./public/logo.png). If that logo changes, regenerate everything with:
+**Logo, icon & splash screen:** everything is one 3D design, the smiling star in a graduation cap.
 
-```bash
-npx capacitor-assets generate --android
-```
+| File | Used for |
+| --- | --- |
+| `public/logo.png` | The full logo on a transparent background, for anywhere new |
+| `public/images/logo-wide.webp` | The header |
+| `public/images/banner-3d-*.webp` | Home's banner. The star is its own file so it can bounce |
+| `assets/icon.png`, `assets/splash.png` | Sources for the native apps' icon and launch screen |
 
-This reads `assets/icon.png` and `assets/splash.png` (pre-composed, padded versions of the logo —
-regenerate those too if you want to change the padding/background) and writes every Android
-density automatically. The web icons (`public/favicon.ico`, `public/icons/*.png`) are a manual step —
-resize `assets/icon.png` to 192/512/180px and re-run `PIL`'s `.ico` export, or swap in your own.
+If the icon or splash changes, `npx capacitor-assets generate` writes every native size. It also puts a
+16.7% inset on Android's adaptive icon (`mipmap-anydpi-v26/ic_launcher*.xml`): take it off again, or the
+purple background shows a gap around the edge. Resize `assets/icon.png` by hand for `public/icons` and
+`public/favicon.ico`.
 
 Notes:
 - The app has no server/API routes, so `output: "export"` in `next.config.ts` is safe — everything

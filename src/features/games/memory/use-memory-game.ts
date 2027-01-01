@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { animalsCategory } from "@/data/categories/animals";
+import { playFlip } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
+import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
 import { shuffle } from "@/lib/quiz/utils";
 import type { LearningItem } from "@/types/item";
 
@@ -28,14 +30,7 @@ function deterministicDeck(): MemoryCard[] {
   return pairsToCards(animalsCategory.items.slice(0, PAIR_COUNT));
 }
 
-/**
- * Picks `count` animals with distinct icons. Several animals share the exact
- * same emoji (Wolf/Hyena/Jackal all render 🐺, Leopard/Cheetah both 🐆, Mole
- * and Mongoose both 🐾) — if a round drew two of those, their cards would be
- * visually identical, so flipping either one and getting a "not a match"
- * result would look wrong to a child even though the game is technically
- * correct (they're different animals under the hood).
- */
+/** Picks `count` animals, all with different pictures. */
 function pickUniqueIconAnimals(count: number): LearningItem[] {
   const seenIcons = new Set<string>();
   const uniqueAnimals = shuffle(animalsCategory.items).filter((item) => {
@@ -60,6 +55,7 @@ export function useMemoryGame() {
   const [moves, setMoves] = useState(0);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { playWinChime } = useChime();
+  const { speak } = useSpeechSynthesis();
 
   useEffect(() => {
     // The real, shuffled deck depends on `Math.random()`, so it replaces the
@@ -88,6 +84,7 @@ export function useMemoryGame() {
 
       const nextFlipped = [...flipped, cardId];
       setFlipped(nextFlipped);
+      playFlip();
 
       if (nextFlipped.length === 2) {
         setMoves((m) => m + 1);
@@ -98,6 +95,7 @@ export function useMemoryGame() {
         if (first && second && first.pairId === second.pairId) {
           vibrate(30);
           playWinChime();
+          void speak(first.label);
           timeoutRef.current = setTimeout(() => {
             setMatchedPairs((prev) => new Set(prev).add(first.pairId));
             setFlipped([]);
@@ -107,7 +105,7 @@ export function useMemoryGame() {
         }
       }
     },
-    [flipped, deck, matchedPairs, playWinChime],
+    [flipped, deck, matchedPairs, playWinChime, speak],
   );
 
   const isComplete = deck.length > 0 && matchedPairs.size === deck.length / 2;

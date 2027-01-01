@@ -10,7 +10,8 @@ import { useStreakStore } from "@/store/streak-store";
 import { LANGUAGE_LOCALES } from "@/types/settings";
 import { Skeleton } from "@/components/shared/skeleton-card";
 
-const STREAK_COLOR = "#FF7A45";
+/** Deep enough for white text to read clearly. */
+const STREAK_COLOR = "#CF3F1D";
 const WEEK_LENGTH = 7;
 
 function StreakCardSkeleton() {
@@ -60,12 +61,6 @@ export function StreakCard() {
       className="relative w-full overflow-hidden rounded-3xl p-6 text-white shadow-lg sm:p-8"
       style={tileGradient(STREAK_COLOR)}
     >
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-1/2 rounded-t-3xl bg-gradient-to-b from-white/25 to-transparent"
-      />
-      <span aria-hidden="true" className="absolute -right-10 -top-12 size-40 rounded-full bg-white/15" />
-      <span aria-hidden="true" className="absolute -left-12 -bottom-16 size-40 rounded-full bg-black/10 blur-md" />
 
       <div className="relative flex items-center gap-4">
         <span
@@ -78,7 +73,7 @@ export function StreakCard() {
           <p className="font-display text-3xl font-bold drop-shadow-sm">
             {t("streak.dayCount", { count: currentStreak })}
           </p>
-          <p className="mt-0.5 text-sm text-white/85">
+          <p className="mt-0.5 text-sm font-semibold text-white">
             {currentStreak > 0 ? t("streak.keepItUp") : t("streak.startToday")}
           </p>
         </div>
@@ -96,7 +91,7 @@ export function StreakCard() {
                 aria-hidden="true"
                 className={cn(
                   "flex size-8 items-center justify-center rounded-full text-xs font-bold sm:size-9",
-                  isActive ? "bg-white text-[#FF7A45]" : "bg-white/20 text-white/70",
+                  isActive ? "bg-white text-[#FF7A45]" : "bg-black/20 text-white",
                   isToday && !isActive && "ring-2 ring-white/70",
                 )}
               >
@@ -112,7 +107,7 @@ export function StreakCard() {
       </div>
 
       {longestStreak > currentStreak && (
-        <p className="relative mt-4 text-center text-xs font-semibold text-white/80">
+        <p className="relative mt-4 text-center text-xs font-semibold text-white">
           {t("streak.longestRecord", { count: longestStreak })}
         </p>
       )}

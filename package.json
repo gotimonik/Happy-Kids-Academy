@@ -9,6 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && npx --yes wrangler@4.177.0 pages deploy --branch=main",
+    "deploy:preview": "npm run build && npx --yes wrangler@4.177.0 pages deploy --branch=preview",
     "cap:sync": "npm run build && npx cap sync android && npx cap sync ios",
     "cap:open:android": "npx cap open android",
     "cap:open:ios": "npx cap open ios"
@@ -19,6 +21,7 @@
     "@capacitor/core": "^8.4.2",
     "@capacitor/ios": "^8.4.2",
     "@capacitor/filesystem": "^8.0.2",
+    "@capacitor/local-notifications": "^8.3.2",
     "@capacitor/share": "^8.0.1",
     "@capacitor/splash-screen": "^8.0.2",
     "@capawesome/capacitor-app-update": "^8.0.0",

@@ -14,7 +14,7 @@ const NAMES = [
 // (see IMAGE_OVERRIDES below) rather than an unrelated glyph that doesn't
 // actually look like a bird.
 const ICONS = [
-  "🦜", "🦚", "🐦", "🕊️", "⚫", "🦅", "🦉", "🦆", "🐔", "🐓",
+  "🦜", "🦚", ":sparrow:", ":pigeon:", "⚫", "🦅", "🦉", "🦆", "🐔", "🐓",
   "🦢", "🦩", "🐤", "🐥", "🐧", "🦤", "🥚", "🦃", "🪿", "🕐",
   "🎵", "🐣", "🍖", "🎯", "🦵", "👶", "🐟", "🌊", "🥝", "🌺",
 ] as const;

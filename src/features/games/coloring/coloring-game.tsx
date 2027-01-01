@@ -35,7 +35,6 @@ function ScenePicker({
 }) {
   return (
     <div className="flex w-full max-w-md flex-col gap-1">
-      <span className="pl-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{label}</span>
       {/* A single scrollable row rather than flex-wrap — with 6-10 scenes
           per picker, wrapping would eat several extra rows of vertical
           space that a horizontal swipe doesn't cost. Scrollbar hidden since
@@ -54,7 +53,7 @@ function ScenePicker({
             aria-checked={sceneId === scene.id}
             onClick={() => onSelect(scene.id)}
             className={cn(
-              "flex shrink-0 items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+              "flex shrink-0 items-center gap-1.5 rounded-full border-2 h-11 px-4 text-base font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-ring",
               sceneId === scene.id
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-card text-muted-foreground hover:bg-secondary",
@@ -103,11 +102,7 @@ export function ColoringGame() {
 
   // "Edit" from My Colorings links here as `?edit=<id>` — reopen that saved
   // picture's regions so more taps land on the same coloring, and keep
-  // saving into the same gallery entry rather than creating a new one. The
-  // id travels as a query param (not component state) because it has to
-  // survive a full page reload: the native Capacitor app turns this link
-  // into a hard `window.location` navigation (see `StaticLink`), which
-  // clears any in-memory React state from the previous page. Colorings
+  // saving into the same gallery entry rather than creating a new one. Colorings
   // saved before "Edit" existed have no `sceneId`/`fills` to resume from
   // (see `coloring-gallery.tsx`, which hides the button for those), so this
   // silently does nothing for them rather than opening a blank picture.
@@ -185,7 +180,7 @@ export function ColoringGame() {
       <ColoringScene ref={svgRef} sceneId={sceneId} fills={fills} onRegionClick={fillRegion} />
 
       <div
-        className="flex w-full max-w-md flex-wrap justify-center gap-1.5"
+        className="grid w-full max-w-md grid-cols-8 gap-1.5"
         role="radiogroup"
         aria-label="Color palette"
       >
@@ -198,7 +193,7 @@ export function ColoringGame() {
             aria-label={`Color ${color}`}
             onClick={() => setSelectedColor(color)}
             className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-full border-2 shadow-sm transition-transform focus-visible:outline-2 focus-visible:outline-ring",
+              "flex aspect-square w-full items-center justify-center rounded-full border-2 shadow-sm transition-transform focus-visible:outline-2 focus-visible:outline-ring",
               selectedColor === color ? "scale-110 border-foreground" : "border-border",
             )}
             style={{ backgroundColor: color }}
@@ -232,7 +227,7 @@ export function ColoringGame() {
         </div>
       </div>
 
-      <Button asChild variant="outline" size="kid" className="w-full max-w-md">
+      <Button asChild variant="outline" className="w-full max-w-md">
         <StaticLink href="/games/coloring/gallery">
           <Images className="size-5" aria-hidden="true" />
           My Colorings

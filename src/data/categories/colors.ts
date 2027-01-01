@@ -34,7 +34,7 @@ const COLORS_LONG_DESCRIPTIONS = [
 
 export const colorsCategory: LearningCategory = {
   slug: "colors",
-  icon: "●",
+  icon: "🌈",
   title: "Colors",
   subtitle: "10 colors with voice",
   color: "#A45EEA",

@@ -1,0 +1,6 @@
+// Cloudflare Pages: hosts the static export in `out/`. See "Deployment" in README.md.
+{
+  "name": "happy-kids-academy",
+  "pages_build_output_dir": "./out",
+  "compatibility_date": "2026-12-01"
+}

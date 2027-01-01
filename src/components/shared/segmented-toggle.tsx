@@ -8,9 +8,7 @@ export interface SegmentedToggleOption<T extends string> {
 }
 
 /**
- * A small 2+ option pill switcher, styled to sit on top of a colorful
- * gradient hero (translucent white track; the active option becomes a
- * solid white pill in the hero's own accent color).
+ * A 2+ option pill switcher; the active option fills with the accent color.
  */
 export function SegmentedToggle<T extends string>({
   options,
@@ -29,7 +27,7 @@ export function SegmentedToggle<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="inline-flex gap-1 rounded-full bg-white/20 p-1 backdrop-blur-sm"
+      className="inline-flex gap-1 rounded-full bg-card p-1.5 shadow-sm"
     >
       {options.map((option) => {
         const isActive = option.value === value;
@@ -40,10 +38,10 @@ export function SegmentedToggle<T extends string>({
             onClick={() => onChange(option.value)}
             aria-pressed={isActive}
             className={cn(
-              "rounded-full px-4 py-1.5 text-sm font-bold transition-colors",
-              isActive ? "bg-white shadow-sm" : "text-white/85 hover:text-white",
+              "h-9 min-w-14 rounded-full px-4 text-base font-extrabold transition-colors",
+              isActive ? "text-white" : "text-muted-foreground",
             )}
-            style={isActive ? { color } : undefined}
+            style={isActive ? { backgroundColor: color } : undefined}
           >
             {option.label}
           </button>

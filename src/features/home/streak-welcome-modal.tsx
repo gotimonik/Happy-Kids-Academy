@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
@@ -159,7 +160,7 @@ export function StreakWelcomeModal() {
                 className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/40 to-transparent [mask-image:linear-gradient(to_bottom,black,transparent_55%)]"
               />
               <span className="relative text-2xl font-black leading-none text-white drop-shadow-sm">
-                {pick ? pick.icon : welcomeIcon(currentStreak)}
+                <Emoji>{pick ? pick.icon : welcomeIcon(currentStreak)}</Emoji>
               </span>
             </span>
           </span>
@@ -192,7 +193,7 @@ export function StreakWelcomeModal() {
                 className="flex size-9 shrink-0 items-center justify-center rounded-[0.625rem] text-sm font-black leading-none text-white"
                 style={{ backgroundColor: heroColor }}
               >
-                {pick.icon}
+                <Emoji>{pick.icon}</Emoji>
               </span>
               <span className="min-w-0 flex-1">
                 <span
@@ -227,13 +228,13 @@ export function StreakWelcomeModal() {
           {pick ? (
             <Button asChild accentColor={heroColor} className={welcomeCtaClassName}>
               <StaticLink href={`/learn/${pick.slug}`} onClick={dismiss}>
-                <Sparkles className="size-4" aria-hidden="true" />
+                <Sparkles className="size-5" aria-hidden="true" />
                 {t("streak.welcomeButton")}
               </StaticLink>
             </Button>
           ) : (
             <Button onClick={dismiss} accentColor={heroColor} className={welcomeCtaClassName}>
-              <Sparkles className="size-4" aria-hidden="true" />
+              <Sparkles className="size-5" aria-hidden="true" />
               {t("streak.welcomeButton")}
             </Button>
           )}

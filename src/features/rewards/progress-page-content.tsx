@@ -48,12 +48,6 @@ export function ProgressPageContent() {
         className="relative w-full overflow-hidden rounded-3xl p-6 text-center text-white shadow-lg sm:p-8"
         style={heroGradient()}
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/2 rounded-t-3xl bg-gradient-to-b from-white/25 to-transparent"
-        />
-        <span aria-hidden="true" className="absolute -right-10 -top-12 size-40 rounded-full bg-white/15" />
-        <span aria-hidden="true" className="absolute -left-12 -bottom-16 size-40 rounded-full bg-black/10 blur-md" />
 
         <p aria-hidden="true" className="relative text-6xl drop-shadow-sm">
           🏆
@@ -80,7 +74,7 @@ export function ProgressPageContent() {
         Come learn and play together — it&apos;s free, works offline, and there are no ads or accounts.
       </p>
 
-      <Button asChild size="md" className="w-full max-w-xs">
+      <Button asChild className="w-full max-w-xs">
         <StaticLink href="/">Try Happy Kids Academy</StaticLink>
       </Button>
     </div>
@@ -94,10 +88,6 @@ function GenericInvite() {
         className="relative w-full overflow-hidden rounded-3xl p-8 text-white shadow-lg"
         style={heroGradient()}
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/2 rounded-t-3xl bg-gradient-to-b from-white/25 to-transparent"
-        />
         <p aria-hidden="true" className="relative text-6xl drop-shadow-sm">
           🏆
         </p>
@@ -109,7 +99,7 @@ function GenericInvite() {
       <p className="max-w-sm text-sm font-semibold text-muted-foreground">
         Alphabet, numbers, math, shapes, colors, animals, quizzes, and games — free, offline, no ads or accounts.
       </p>
-      <Button asChild size="md" className="w-full max-w-xs">
+      <Button asChild className="w-full max-w-xs">
         <StaticLink href="/">Explore Happy Kids Academy</StaticLink>
       </Button>
     </div>

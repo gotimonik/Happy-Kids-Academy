@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ConfettiOverlay } from "@/components/shared/confetti-overlay";
@@ -45,7 +46,7 @@ export function StreakMilestoneCelebration() {
         <DialogContent className="text-center">
           <DialogHeader>
             <p aria-hidden="true" className="animate-float mx-auto text-6xl drop-shadow-sm">
-              🔥
+              <Emoji className="drop-3d">🔥</Emoji>
             </p>
             <DialogTitle className="text-center font-display text-2xl">
               {t("streak.milestoneTitle", { days: milestone ?? 0 })}

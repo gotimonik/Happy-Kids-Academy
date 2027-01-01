@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 
 interface PickRecord {
   readonly date: string;
@@ -32,6 +33,6 @@ export const useDailyPickStore = create<DailyPickState>()(
         }),
       resetAll: () => set({ history: [] }),
     }),
-    { name: "hka-daily-pick" },
+    { ...childStorage("hka-daily-pick") },
   ),
 );

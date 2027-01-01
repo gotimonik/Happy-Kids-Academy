@@ -67,13 +67,8 @@ export function normalizePathname(pathname: string): string {
 
 /**
  * True when `href` points at the page currently on screen (same path, query,
- * and hash). In the native Capacitor app this link becomes a hard
- * `window.location` navigation (see below), so clicking a link back to the
- * current page — e.g. tapping the already-active tab in the bottom/side nav —
- * would otherwise force a full reload for no reason: a visible flash and lost
- * scroll/animation state. Treating it as a no-op instead matches how native
- * app tab bars behave. (In the browser this also just skips a redundant
- * client-side navigation to the same URL.)
+ * and hash). Tapping the tab you're already on does nothing, like a native
+ * tab bar, instead of redrawing the page.
  */
 export function isCurrentLocation(href: string): boolean {
   if (
@@ -113,34 +108,13 @@ export function StaticLink({
       return;
     }
 
-    if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() === "ios") {
-      // Plain web (browser dev/prod, not the packaged app) and the iOS app:
-      // let Next's `<Link>` do its normal client-side transition below — no
-      // `event.preventDefault()` here, so nothing further needs handling.
-      //
-      // On iOS a client-side transition only fetches the target page's
-      // static RSC payload (`/games.txt` — a real file in the export,
-      // served as `text/plain`, which Next accepts in export mode), so it
-      // needs no extensionless-URL rewriting and avoids the full-document
-      // reload (black flash + skeletons) a hard `.html` navigation causes.
-      // The one case it leaves behind — the document itself being reloaded
-      // at an extensionless URL — is handled by `useRecoverExtensionlessUrl`.
-      return;
-    }
-
-    // Native Capacitor WebView: it serves the exported site as literal
-    // static files with no server-side URL rewriting, so an extensionless
-    // route like `/learn/animals` 404s — it has to be `/learn/animals.html`.
-    // Next's client router doesn't know about that rewrite, so this bypasses
-    // it with a hard navigation straight to the corrected `.html` path.
-    const nativeHref = toNativeStaticHref(href);
-
-    if (nativeHref === href) {
-      return;
-    }
-
-    event.preventDefault();
-    window.location.href = nativeHref;
+    // Otherwise Next's `<Link>` does its normal client-side transition, on
+    // the web and in both native apps. In the apps that fetches the target
+    // page's static payload (`/games.txt`, a real file in the export), so
+    // screens change instantly instead of reloading the whole document
+    // (white flash, lost sounds and animations). If that fetch ever fails,
+    // Next falls back to loading the URL itself, and
+    // `useRecoverExtensionlessUrl` below sends that to the right file.
   }
 
   return (
@@ -151,19 +125,18 @@ export function StaticLink({
 }
 
 /**
- * iOS app only. After a client-side navigation the WebView's URL is the
- * extensionless route (e.g. `capacitor://localhost/games`). If the document
- * is ever reloaded at that URL — iOS reloads the WebView after its web
- * content process is killed in the background, or Next falls back to a
- * full navigation — Capacitor's iOS asset handler serves the root
- * `index.html` for any extensionless path, so the Home page would render
- * under the `/games` URL. This runs once per document load and swaps such a
- * URL for its real static file (`/games.html`). A no-op on web, Android,
- * and every normal launch (which starts at `/`).
+ * Native apps only. After a client-side navigation the WebView's URL is the
+ * extensionless route (e.g. `https://localhost/games`). If the document is
+ * ever reloaded at that URL — the system kills the WebView's process in the
+ * background, or Next falls back to a full navigation — Capacitor serves the
+ * root `index.html` for any extensionless path, so the Home page would
+ * render under the `/games` URL. This runs once per document load and swaps
+ * such a URL for its real static file (`/games.html`). A no-op on the web
+ * and on every normal launch (which starts at `/`).
  */
 export function useRecoverExtensionlessUrl() {
   useEffect(() => {
-    if (Capacitor.getPlatform() !== "ios") return;
+    if (!Capacitor.isNativePlatform()) return;
 
     const { pathname, search, hash } = window.location;
     const relative = `${pathname}${search}${hash}`;

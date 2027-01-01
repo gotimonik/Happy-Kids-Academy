@@ -25,7 +25,7 @@ export function ErrorState({
       <p className="max-w-sm text-sm text-muted-foreground">{description ?? t("error.description")}</p>
       {onRetry && (
         <Button variant="outline" onClick={onRetry}>
-          <RotateCcw className="size-4" aria-hidden="true" />
+          <RotateCcw className="size-5" aria-hidden="true" />
           {t("common.tryAgain")}
         </Button>
       )}

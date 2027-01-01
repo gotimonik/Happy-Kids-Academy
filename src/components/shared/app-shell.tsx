@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AppHeader } from "./app-header";
-import { SideNav } from "./side-nav";
+import { BottomNav } from "./bottom-nav";
 import { SiteFooter } from "./site-footer";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -8,7 +8,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     // Deliberately no `bg-background` here: this box spans the full
     // viewport in normal document flow, so an opaque fill would paint over
     // (and completely hide) the fixed, negative-z-index `<AnimatedBackground>`
-    // blobs/sparkles rendered earlier in `RootLayout` — leaving the app
+    // clouds rendered earlier in `RootLayout` — leaving the app
     // looking like flat, ambient-free color. `body` still carries its own
     // background as the base fill beneath everything.
     //
@@ -28,25 +28,24 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       <AppHeader />
       <div
-        className="mx-auto flex w-full max-w-6xl flex-1 gap-6 pt-6 [--shell-px:1rem] md:[--shell-px:2rem]"
+        className="mx-auto flex w-full max-w-6xl flex-1 pt-5 pb-6 md:pt-7 [--shell-px:1rem] md:[--shell-px:2rem]"
         // Keeps content clear of the notch in landscape (0 otherwise).
         style={{
           paddingLeft: "max(var(--shell-px), env(safe-area-inset-left))",
           paddingRight: "max(var(--shell-px), env(safe-area-inset-right))",
         }}
       >
-        <SideNav />
         <main id="main-content" className="min-w-0 flex-1">
           {children}
         </main>
       </div>
       {/*
         SiteFooter carries the bottom spacing itself (home-indicator safe
-        area + breathing room + ad-banner headroom), so its background runs
-        to the very bottom of the screen instead of ending above a
-        differently colored spacer.
+        area + breathing room). It's website furniture, so phones and the apps
+        don't show it; its links are on the Grown-ups tab there.
       */}
       <SiteFooter />
+      <BottomNav />
     </div>
   );
 }

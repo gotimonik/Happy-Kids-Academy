@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { animalsCategory } from "@/data/categories/animals";
 import { vehiclesCategory } from "@/data/categories/vehicles";
+import { playOops, playPop } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
+import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
 import { shuffle } from "@/lib/quiz/utils";
 
 export interface SortItem {
@@ -42,6 +44,7 @@ export function useSortingGame() {
   const [sorted, setSorted] = useState<Set<string>>(new Set());
   const [wrongBucket, setWrongBucket] = useState<SortItem["bucket"] | null>(null);
   const { playWinChime } = useChime();
+  const { speak } = useSpeechSynthesis();
 
   useEffect(() => {
     // Shuffled item order depends on `Math.random()`, so it's set post-mount.
@@ -72,16 +75,19 @@ export function useSortingGame() {
 
       if (item.bucket === bucket) {
         vibrate(30);
+        playPop();
+        void speak(item.label);
         setSorted((prev) => new Set(prev).add(item.id));
         setSelectedId((current) => (current === id ? null : current));
         if (sorted.size + 1 === items.length) playWinChime();
       } else {
-        vibrate(100);
+        playOops();
+        vibrate(60);
         setWrongBucket(bucket);
         setTimeout(() => setWrongBucket(null), 500);
       }
     },
-    [items, sorted, playWinChime],
+    [items, sorted, playWinChime, speak],
   );
 
   /** Tap-to-select flow: drops whichever item is currently selected. */

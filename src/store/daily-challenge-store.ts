@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { localDateKey } from "@/lib/date/local-date-key";
 
 interface DailyChallengeState {
@@ -18,6 +19,6 @@ export const useDailyChallengeStore = create<DailyChallengeState>()(
       recordCompletion: () => set({ lastCompletedDate: localDateKey() }),
       resetAll: () => set({ lastCompletedDate: null }),
     }),
-    { name: "hka-daily-challenge" },
+    { ...childStorage("hka-daily-challenge") },
   ),
 );

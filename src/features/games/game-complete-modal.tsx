@@ -1,9 +1,16 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useEffect, useState, type ReactNode } from "react";
+import { StaticLink } from "@/components/shared/static-link";
+import { playFanfare } from "@/lib/audio/sounds";
+import { RewardRays } from "@/components/shared/reward-rays";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ConfettiOverlay } from "@/components/shared/confetti-overlay";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { normalizePathname } from "@/components/shared/static-link";
+import { useActivityStore } from "@/store/activity-store";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 /**
@@ -38,6 +45,7 @@ export function GameCompleteModal({
   onPlayAgain,
   accentColor = "var(--success)",
   celebrate = true,
+  more,
 }: {
   /** The game's own "finished" condition. */
   trigger: boolean;
@@ -49,6 +57,8 @@ export function GameCompleteModal({
   accentColor?: string;
   /** Skips the confetti burst — set false alongside a non-default `accentColor` for a losing ending, so it doesn't read as a celebration. */
   celebrate?: boolean;
+  /** Where the second button goes. Defaults to the Games list. */
+  more?: { href: string; label: string };
 }) {
   const [open, setOpen] = useState(false);
   const t = useTranslation();
@@ -64,34 +74,60 @@ export function GameCompleteModal({
     if (trigger) setOpen(true);
   }, [trigger]);
 
+  // Brain Gym uses this popup too, but records itself (see `brain-store`).
+  const countsAsGame = trigger && !more;
+  useEffect(() => {
+    if (!countsAsGame) return;
+    useActivityStore.getState().recordActivity("play", normalizePathname(window.location.pathname).split("/").pop() ?? "game");
+  }, [countsAsGame]);
+
+  useEffect(() => {
+    if (trigger && celebrate) playFanfare();
+  }, [trigger, celebrate]);
+
+  const playAgain = (
+    <Button
+      type="button"
+      accentColor={accentColor}
+      className="w-full px-2 text-white hover:brightness-110"
+      onClick={() => {
+        setOpen(false);
+        onPlayAgain();
+      }}
+    >
+      {t("common.playAgain")}
+    </Button>
+  );
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      {open && celebrate && <ConfettiOverlay />}
-      <DialogContent className="text-center">
-        <DialogHeader className="items-center text-center">
-          <span
-            aria-hidden="true"
-            className="mb-1 flex size-16 items-center justify-center rounded-full text-4xl"
-            style={{ backgroundColor: `color-mix(in srgb, ${accentColor} 16%, transparent)` }}
+    <>
+      {/* Closing the popup must never be a dead end: the button stays on the page. */}
+      {trigger && !open && <div data-activity-done>{playAgain}</div>}
+      <Dialog open={open} onOpenChange={setOpen}>
+        {open && celebrate && <ConfettiOverlay />}
+        <DialogContent className="rounded-[2rem] p-0 text-center">
+          <div
+            className={cn(
+              "flex justify-center overflow-hidden py-8 text-[5rem] leading-none",
+              celebrate ? "bg-gradient-to-br from-[#7C6CF0] via-[#A45EEA] to-[#EC5FA5]" : "bg-secondary",
+            )}
           >
-            {celebrate ? "🎉" : "🎮"}
-          </span>
-          <DialogTitle>{title}</DialogTitle>
-          {description && <DialogDescription>{description}</DialogDescription>}
-        </DialogHeader>
-        <Button
-          type="button"
-          size="md"
-          accentColor={accentColor}
-          className="w-full text-white hover:brightness-110"
-          onClick={() => {
-            setOpen(false);
-            onPlayAgain();
-          }}
-        >
-          {t("common.playAgain")}
-        </Button>
-      </DialogContent>
-    </Dialog>
+            <RewardRays>
+              <Emoji className="drop-3d">{celebrate ? "🏆" : "💪"}</Emoji>
+            </RewardRays>
+          </div>
+          <DialogHeader className="items-center px-5 pt-4 text-center sm:items-center sm:px-5 sm:text-center">
+            <DialogTitle className="text-2xl">{title}</DialogTitle>
+            {description && <DialogDescription className="text-sm font-bold">{description}</DialogDescription>}
+          </DialogHeader>
+          <div className="grid grid-cols-2 gap-3 px-5 pb-6 pt-2">
+            <Button asChild variant="outline" className="px-2">
+              <StaticLink href={more?.href ?? "/games"}>{more?.label ?? t("common.moreGames")}</StaticLink>
+            </Button>
+            {playAgain}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

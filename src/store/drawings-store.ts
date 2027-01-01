@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { INITIAL_DRAWING_GALLERY, type DrawingGalleryState, type SavedDrawing } from "@/types/drawing";
 
 interface DrawingGalleryActions {
@@ -63,7 +64,7 @@ export const useDrawingsStore = create<DrawingGalleryStore>()(
         set((state) => ({ drawings: state.drawings.filter((drawing) => drawing.id !== id) })),
     }),
     {
-      name: "hka-drawings",
+      ...childStorage("hka-drawings"),
     },
   ),
 );

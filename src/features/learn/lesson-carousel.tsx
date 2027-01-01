@@ -1,12 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Emoji } from "@/components/shared/emoji";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { ConfettiOverlay } from "@/components/shared/confetti-overlay";
+import { StaticLink } from "@/components/shared/static-link";
 import { Button } from "@/components/ui/button";
+import { playFanfare } from "@/lib/audio/sounds";
 import { Progress } from "@/components/ui/progress";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { trackEvent } from "@/lib/analytics/track-event";
 import { cn } from "@/lib/utils";
+import { useActivityStore } from "@/store/activity-store";
+import { useLessonPositionStore } from "@/store/lesson-position-store";
 import { useProgressStore } from "@/store/progress-store";
 import type { LearningCategory } from "@/types/category";
 import { FlashCard } from "./flash-card";
@@ -34,7 +40,7 @@ function ItemLongDescription({
   const t = useTranslation();
 
   return (
-    <div className="rounded-3xl border border-border bg-card p-5 text-left shadow-lg sm:p-6">
+    <div className="rounded-3xl bg-card p-4 text-left sm:p-5">
       <button
         type="button"
         onClick={() => setExpanded((value) => !value)}
@@ -63,32 +69,56 @@ function ItemLongDescription({
   );
 }
 
-export function LessonCarousel({
-  category,
-  onFinish,
-}: {
-  category: LearningCategory;
-  onFinish: () => void;
-}) {
-  const [index, setIndex] = useState(0);
-  const incrementLessonsCompleted = useProgressStore((state) => state.incrementLessonsCompleted);
-  const t = useTranslation();
+/** How far a finger has to travel sideways to count as a page turn. */
+const SWIPE_PX = 50;
+
+/** Turning this many cards in one visit counts as an activity. */
+export const CARDS_PER_ACTIVITY = 5;
+
+export function LessonCarousel({ category }: { category: LearningCategory }) {
   const total = category.items.length;
+  const savePosition = useLessonPositionStore((state) => state.setPosition);
+  const [index, setIndex] = useState(() => {
+    const saved = useLessonPositionStore.getState().positions[category.slug] ?? 0;
+    return saved < total ? saved : 0;
+  });
+  const [finished, setFinished] = useState(false);
+  const incrementLessonsCompleted = useProgressStore((state) => state.incrementLessonsCompleted);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const t = useTranslation();
   const item = category.items[index];
 
+  const goTo = useCallback(
+    (next: number) => {
+      setIndex(next);
+      savePosition(category.slug, next);
+    },
+    [category.slug, savePosition],
+  );
+
+  // Whole lessons are long (up to 100 cards), so a good stretch counts as an activity.
+  const cardsSeen = useRef(0);
+
   const goNext = useCallback(() => {
-    if (index < total - 1) {
-      setIndex((i) => i + 1);
-    } else {
-      incrementLessonsCompleted();
-      trackEvent("lesson_complete", { category: category.slug, items_count: total });
-      onFinish();
+    if (finished) return;
+    cardsSeen.current += 1;
+    if (cardsSeen.current === CARDS_PER_ACTIVITY || (index === total - 1 && cardsSeen.current < CARDS_PER_ACTIVITY)) {
+      useActivityStore.getState().recordActivity("learn", category.slug);
     }
-  }, [index, total, incrementLessonsCompleted, onFinish, category.slug]);
+    if (index < total - 1) {
+      goTo(index + 1);
+      return;
+    }
+    savePosition(category.slug, 0);
+    setFinished(true);
+    incrementLessonsCompleted();
+    playFanfare();
+    trackEvent("lesson_complete", { category: category.slug, items_count: total });
+  }, [finished, index, total, goTo, savePosition, category.slug, incrementLessonsCompleted]);
 
   const goBack = useCallback(() => {
-    setIndex((i) => Math.max(0, i - 1));
-  }, []);
+    if (!finished && index > 0) goTo(index - 1);
+  }, [finished, index, goTo]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -99,81 +129,94 @@ export function LessonCarousel({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [goNext, goBack]);
 
+  if (finished) {
+    return (
+      <div
+        data-activity-done
+        className="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-3xl panel-3d p-6 text-center">
+        <ConfettiOverlay />
+        <span aria-hidden="true" className="animate-float text-7xl leading-none">
+          <Emoji className="drop-3d">🏅</Emoji>
+        </span>
+        <h2 className="font-display text-3xl font-bold">{t("learn.finishedTitle")}</h2>
+        <p className="text-lg font-bold text-muted-foreground">{t("learn.finishedDescription", { count: total })}</p>
+        <div className="mt-2 flex w-full flex-col gap-4">
+          <Button asChild accentColor={category.color}>
+            <StaticLink href={`/learn/${category.slug}/quiz`}>{t("learn.tile.quizTitle")}</StaticLink>
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              goTo(0);
+              setFinished(false);
+            }}
+          >
+            {t("learn.again")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   if (!item) return null;
 
   return (
-    // Capped to `max-w-md` — the same single-column width the writing
-    // practice pad, drawing game, and coloring game all use — instead of
-    // stretching to fill the whole main content column. Left uncapped, this
-    // page's narrow content (a single card, a couple of buttons) spread out
-    // across the full ~6xl main width on a wide desktop window, leaving a
-    // huge empty gutter on both sides of everything.
+    // `max-w-md`: the same single column the writing, drawing and coloring screens use.
     <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       <div className="flex items-center gap-3">
-        <Progress value={((index + 1) / total) * 100} className="flex-1" />
-        <span className="shrink-0 text-sm font-bold text-muted-foreground">
+        <Progress
+          value={((index + 1) / total) * 100}
+          className="h-3 flex-1 bg-card"
+          indicatorStyle={{ backgroundColor: category.color }}
+        />
+        <span className="shrink-0 text-sm font-extrabold">
           {index + 1} / {total}
         </span>
       </div>
 
-      <FlashCard key={item.id} item={item} accentColor={category.color} />
+      <div
+        // `pan-y`: the page still scrolls up and down, sideways is ours.
+        className="touch-pan-y"
+        onPointerDown={(event) => {
+          swipeStart.current = { x: event.clientX, y: event.clientY };
+        }}
+        onPointerCancel={() => {
+          swipeStart.current = null;
+        }}
+        onPointerUp={(event) => {
+          const start = swipeStart.current;
+          swipeStart.current = null;
+          if (!start) return;
+          const dx = event.clientX - start.x;
+          if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(event.clientY - start.y)) return;
+          if (dx < 0) goNext();
+          else goBack();
+        }}
+      >
+        <FlashCard key={item.id} item={item} accentColor={category.color} />
+      </div>
 
-      {/*
-        Deliberately NOT sticky/height-clamped like the Writing Practice
-        bar: a `sticky` bar pins itself near the bottom of the viewport
-        from the moment the page loads (not just once you've scrolled to
-        it), which only avoids covering the card above if that card's
-        height is capped to leave room — and capping a *text* card like
-        this one means it can need its own inner scrollbar the moment real
-        content (a longer fact, a wrapped label, a narrower window) makes
-        it taller than expected. A plain in-flow row avoids both problems
-        at once: it always sits right after the card with a normal gap, so
-        there's nothing to overlap and nothing needs to scroll except the
-        page itself, exactly like any other content. Styled to look like a
-        floating bar for visual consistency with the rest of the app, it
-        just isn't actually pinned to the viewport.
-      */}
-      <div className="flex gap-3 rounded-3xl border border-border bg-card/95 p-3 shadow-lg backdrop-blur">
+      {/* Always right under the card and never pinned, so it can't cover a tall card. */}
+      <div className="flex gap-3">
         <Button
           type="button"
           variant="outline"
-          size="md"
-          className="flex-1"
+          className="w-16 px-0"
+          aria-label={t("learn.back")}
           onClick={goBack}
           disabled={index === 0}
         >
-          <ChevronLeft className="size-5" aria-hidden="true" />
-          {t("learn.back")}
+          <ChevronLeft className="size-5" strokeWidth={3} aria-hidden="true" />
         </Button>
-        <Button
-          type="button"
-          size="md"
-          className="flex-1"
-          accentColor={category.color}
-          onClick={goNext}
-        >
+        <Button type="button" className="flex-1" accentColor={category.color} onClick={goNext}>
           {index < total - 1 ? t("learn.next") : t("learn.finish")}
-          <ChevronRight className="size-5" aria-hidden="true" />
+          <ChevronRight className="size-5" strokeWidth={3} aria-hidden="true" />
         </Button>
       </div>
 
-      {/*
-        A longer, substantive paragraph about the current item — separate
-        from the flash card above (which stays focused on the compact
-        name/detail/short-fact layout it was designed around) and from the
-        short `fact` line on it. Plain in-flow content like the nav bar
-        above, so it's part of the normal page flow rather than an overlay.
-        Not every item has one yet (see `LearningItem.longDescription`), so
-        this simply renders nothing for those rather than an empty card.
-        Collapsed by default — see `ItemLongDescription`'s own doc.
-      */}
+      {/* Reading for a grown-up to share; collapsed so it doesn't push anything around. */}
       {item.longDescription && (
-        // `key` is prefixed rather than reusing the bare `item.id` FlashCard
-        // uses above — both are just individual JSX children here, not a
-        // mapped list, but React still checks key uniqueness across all of
-        // a parent's children, so two siblings keyed identically (they're
-        // for the *same* item, after all) trip its "duplicate key" warning
-        // even though neither is actually a duplicate render.
         <ItemLongDescription
           key={`desc-${item.id}`}
           text={item.longDescription}

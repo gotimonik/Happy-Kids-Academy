@@ -116,10 +116,10 @@ const withExpressions: Item[] = items.map((item, index) => {
 
 export const mathCategory: LearningCategory = {
   slug: "math",
-  icon: "+ −",
+  icon: "1+2",
   title: "Math",
   subtitle: "Add • subtract • multiply • divide",
-  color: "#37C183",
+  color: "#1FA866",
   trace: false,
   items: withExpressions,
 };

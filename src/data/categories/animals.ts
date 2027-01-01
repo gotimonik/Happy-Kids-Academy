@@ -10,19 +10,14 @@ const NAMES = [
   "Porcupine", "Raccoon", "Reindeer", "Seal",
 ] as const;
 
-// Every animal has its own distinct icon — no two entries share a picture.
-// Unicode doesn't have a dedicated emoji for several close relatives here
-// (cheetah, chimpanzee, alpaca, antelope, hyena, jackal, mongoose,
-// porcupine, reindeer, ...), so those use the closest distinct stand-in
-// instead of reusing another animal's exact icon (e.g. leopard and cheetah
-// previously showed the identical 🐆, wolf/hyena/jackal all showed 🐺, and
-// so on).
+// Animals with no emoji of their own use our own pictures (`:yak:`, see
+// `lib/ui/pictures.ts`), never a look-alike: every picture belongs to one animal.
 const ICONS = [
   "🦁", "🐯", "🐘", "🐶", "🐱", "🐄", "🐴", "🐒", "🐻", "🦒",
   "🦓", "🦌", "🐇", "🦊", "🐺", "🐼", "🦘", "🐫", "🐐", "🐑",
-  "🐖", "🫏", "🐃", "🦏", "🦛", "🐆", "🐅", "🦍", "🐵", "🐿️",
-  "🐁", "🐀", "🦦", "🦫", "🐹", "🦔", "🦇", "🦥", "🐨", "🐂",
-  "🦙", "🐏", "🦬", "🐕", "🦡", "🦨", "🐗", "🦝", "❄️", "🦭",
+  "🐖", "🫏", "🐃", "🦏", "🦛", "🐆", ":cheetah:", "🦍", ":chimpanzee:", "🐿️",
+  "🐁", "🐀", "🦦", "🦫", ":mole:", "🦔", "🦇", "🦥", "🐨", ":yak:",
+  "🦙", ":alpaca:", ":antelope:", ":hyena:", ":jackal:", ":mongoose:", ":porcupine:", "🦝", ":reindeer:", "🦭",
 ] as const;
 
 const FACTS = [
@@ -189,7 +184,7 @@ export const animalsCategory: LearningCategory = {
   icon: "🐘",
   title: "Animals",
   subtitle: "50 animals • voice • sounds",
-  color: "#00B894",
+  color: "#00A07F",
   trace: false,
   items: namedItems("animals", NAMES, ICONS, "Animal", SOUNDS, undefined, FACTS, ANIMALS_LONG_DESCRIPTIONS),
 };

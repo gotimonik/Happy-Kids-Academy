@@ -50,10 +50,10 @@ export const buttonVariants = cva(
           "btn-tactile border-2 border-border bg-card text-foreground shadow-[0_5px_0_0_color-mix(in_srgb,var(--btn-accent,var(--border))_100%,black_8%),0_8px_14px_-6px_rgba(20,30,60,0.12)] hover:bg-secondary hover:-translate-y-0.5 active:translate-y-[5px] active:shadow-[0_1px_0_0_color-mix(in_srgb,var(--btn-accent,var(--border))_100%,black_8%)]",
       },
       size: {
+        // Every action button in the app is this one size, big enough for small fingers (44px).
+        // `sm` is only for minor controls next to other content.
+        md: "h-11 px-5 text-base",
         sm: "h-9 px-4",
-        md: "h-11 px-5",
-        lg: "h-14 px-7 text-base",
-        kid: "h-16 px-8 text-lg",
         icon: "size-11",
       },
     },

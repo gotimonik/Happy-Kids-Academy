@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { trackEvent } from "@/lib/analytics/track-event";
 import { cn } from "@/lib/utils";
 import { GameCompleteModal } from "../game-complete-modal";
@@ -19,19 +19,19 @@ export function SimonPatternGame() {
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="flex items-center gap-6 text-sm font-bold text-muted-foreground">
+      <div className="flex items-center gap-6 text-base font-extrabold text-muted-foreground">
         <span>Level {level}</span>
         {bestLevel > 0 && <span>Best {bestLevel}</span>}
       </div>
 
-      <p className="text-center text-sm text-muted-foreground" aria-live="polite">
-        {phase === "playing" && "Watch the pattern..."}
-        {phase === "input" && "Your turn — repeat the pattern"}
-        {phase === "idle" && "Get ready..."}
-        {phase === "gameover" && "Game over!"}
+      <p className="text-center font-display text-2xl font-bold" aria-live="polite">
+        {phase === "playing" && "👀 Watch!"}
+        {phase === "input" && "👆 Your turn!"}
+        {phase === "idle" && "Get ready…"}
+        {phase === "gameover" && "Good try!"}
       </p>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid w-full max-w-72 grid-cols-2 gap-4" data-own-sound>
         {Array.from({ length: PAD_COUNT }, (_, i) => (
           <button
             key={i}
@@ -40,11 +40,10 @@ export function SimonPatternGame() {
             disabled={phase !== "input"}
             aria-label={`${PAD_LABELS[i]} pad`}
             className={cn(
-              "size-28 rounded-3xl shadow-md transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-32",
-              activePad === i ? "scale-95 brightness-125" : "hover:scale-[1.02]",
-              phase !== "input" && phase !== "playing" && "opacity-70",
+              "block-3d aspect-square rounded-3xl transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              activePad === i ? "scale-95 ring-8 ring-white brightness-110" : phase === "input" ? "" : "brightness-90",
             )}
-            style={{ backgroundColor: PAD_COLORS[i] }}
+            style={{ "--block": PAD_COLORS[i] } as CSSProperties}
           />
         ))}
       </div>
@@ -54,7 +53,7 @@ export function SimonPatternGame() {
         title={`You reached level ${level}!`}
         description={bestLevel > level ? `Your best is still level ${bestLevel} — give it another go!` : undefined}
         onPlayAgain={start}
-        accentColor="var(--destructive)"
+        accentColor="#E5533D"
         celebrate={false}
       />
     </div>

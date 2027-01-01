@@ -26,7 +26,13 @@ const config: CapacitorConfig = {
     contentInset: "never",
   },
   plugins: {
-    // Launch screen: the app logo (`public/logo.png`) centered on white, from
+    // The grown-ups' daily reminder: a white star in the status bar, in the brand color
+    // (`android/app/src/main/res/drawable/ic_stat_star.xml`).
+    LocalNotifications: {
+      smallIcon: "ic_stat_star",
+      iconColor: "#6C5CE7",
+    },
+    // Launch screen: the app logo (`public/logo.png`) on pale sky blue, from
     // `assets/splash.png` (`npx capacitor-assets generate`). The logo is kept
     // to ~38% of the square image so it isn't cropped when iOS aspect-fills
     // it onto a tall phone screen.
@@ -43,7 +49,7 @@ const config: CapacitorConfig = {
       launchShowDuration: 4000,
       launchAutoHide: true,
       launchFadeOutDuration: 250,
-      backgroundColor: "#FFFFFF",
+      backgroundColor: "#A9DBFF",
       androidSplashResourceName: "splash",
       androidScaleType: "FIT_CENTER",
       showSpinner: false,

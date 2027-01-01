@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { clampTable, MAX_TABLE, MIN_TABLE, STRIP_MAX_TABLE } from "./config";
 
 const TABLE_NUMBERS = Array.from({ length: STRIP_MAX_TABLE }, (_, index) => index + MIN_TABLE);
-const ACCENT = "#37C183";
+const ACCENT = "#16804B";
 const DEFAULT_TABLE = 2;
 
 /**
@@ -63,20 +63,20 @@ export function TimesTablesHub() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5">
+      <div className="rounded-3xl border border-border bg-card p-4 sm:p-5">
         <h1 className="font-display text-xl font-bold">Table of {selected}</h1>
-        <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-2">
           {rows.map((row) => (
             <li key={row.multiplier}>
               <button
                 type="button"
                 onClick={() => speak(`${selected} times ${row.multiplier} equals ${row.product}`)}
-                className="flex w-full items-center justify-between gap-2 rounded-xl bg-secondary px-4 py-2.5 text-left font-bold transition-colors hover:bg-secondary/70 active:scale-[0.98]"
+                className="flex w-full items-center justify-between gap-2 rounded-xl bg-secondary px-3 py-3 text-left text-lg font-extrabold transition-colors hover:bg-secondary/70 active:scale-[0.98]"
               >
                 <span>
-                  {selected} × {row.multiplier} = <span style={{ color: ACCENT }}>{row.product}</span>
+                  {selected} × {row.multiplier} = <span className="text-[#16804B] dark:text-[#5BD996]">{row.product}</span>
                 </span>
-                <Volume2 className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <Volume2 className="hidden size-4 shrink-0 text-muted-foreground min-[400px]:block" aria-hidden="true" />
               </button>
             </li>
           ))}
@@ -84,11 +84,11 @@ export function TimesTablesHub() {
       </div>
 
       <div className="flex gap-3">
-        <Button asChild size="md" className="flex-1">
-          <StaticLink href={`/games/times-tables?table=${selected}`}>Practice table of {selected}</StaticLink>
+        <Button asChild className="flex-1">
+          <StaticLink href={`/games/times-tables?table=${selected}`}>Practice × {selected}</StaticLink>
         </Button>
-        <Button asChild variant="outline" size="md" className="flex-1">
-          <StaticLink href="/games/times-tables?table=mixed">Mixed practice</StaticLink>
+        <Button asChild variant="outline" className="flex-1">
+          <StaticLink href="/games/times-tables?table=mixed">Mix them all</StaticLink>
         </Button>
       </div>
 
@@ -112,7 +112,7 @@ export function TimesTablesHub() {
               onChange={(event) => setJumpValue(event.target.value)}
               className="h-8 w-16 rounded-lg border border-border bg-background px-2 text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             />
-            <Button type="submit" size="sm" variant="outline" className="h-8 px-3 text-xs">
+            <Button type="submit" size="sm" variant="outline">
               Go
             </Button>
           </form>
@@ -124,7 +124,7 @@ export function TimesTablesHub() {
             onClick={() => setSelected((current) => clampTable(current - 1))}
             disabled={selected <= MIN_TABLE}
             aria-label="Previous table"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-background text-foreground transition-transform active:scale-90 disabled:opacity-40"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-background text-foreground transition-transform active:scale-90 disabled:opacity-40"
           >
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
@@ -141,7 +141,7 @@ export function TimesTablesHub() {
                 onClick={() => setSelected(number)}
                 aria-pressed={number === selected}
                 className={cn(
-                  "flex size-9 shrink-0 scroll-mx-1 snap-center items-center justify-center rounded-full text-sm font-black transition-all active:scale-90",
+                  "flex size-11 shrink-0 scroll-mx-1 snap-center items-center justify-center rounded-full text-sm font-black transition-all active:scale-90",
                   number === selected
                     ? "text-white shadow-md"
                     : "border border-border bg-background text-foreground hover:bg-secondary",
@@ -158,7 +158,7 @@ export function TimesTablesHub() {
             onClick={() => setSelected((current) => clampTable(current + 1))}
             disabled={selected >= MAX_TABLE}
             aria-label="Next table"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-background text-foreground transition-transform active:scale-90 disabled:opacity-40"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-background text-foreground transition-transform active:scale-90 disabled:opacity-40"
           >
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>

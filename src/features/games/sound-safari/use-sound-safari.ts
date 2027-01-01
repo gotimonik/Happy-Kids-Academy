@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { animalsCategory } from "@/data/categories/animals";
+import { playOops } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
 import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
@@ -13,12 +14,9 @@ const SOUND_ITEMS = animalsCategory.items.filter((item) => Boolean(item.sound));
 
 function pickRound(): { target: LearningItem; options: LearningItem[] } {
   const target = SOUND_ITEMS[Math.floor(Math.random() * SOUND_ITEMS.length)] ?? SOUND_ITEMS[0]!;
-  // Several animals share the exact same emoji (Wolf/Hyena/Jackal all render
-  // 🐺, Leopard/Cheetah both 🐆, etc.). A distractor that looks identical to
-  // the target makes the round unwinnable by reasoning — the child hears the
-  // right sound but sees two indistinguishable icons — so those are excluded.
+  // Several animals make the same sound (camels and yaks both grunt), and only one answer may be right.
   const distractorPool = animalsCategory.items.filter(
-    (item) => item.id !== target.id && item.icon !== target.icon,
+    (item) => item.sound !== target.sound,
   );
   const distractors = shuffle(distractorPool).slice(0, 2);
   return { target, options: shuffle([target, ...distractors]) };
@@ -29,6 +27,7 @@ export function useSoundSafari() {
   const [score, setScore] = useState(0);
   const [current, setCurrent] = useState<{ target: LearningItem; options: LearningItem[] } | null>(null);
   const [status, setStatus] = useState<"answering" | "correct" | "incorrect" | "finished">("answering");
+  const missedRef = useRef(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { speak } = useSpeechSynthesis();
@@ -63,7 +62,9 @@ export function useSoundSafari() {
 
       if (itemId === current.target.id) {
         const nextRound = round + 1;
-        setScore((s) => s + 1);
+        // First-try answers only, same as the quizzes.
+        if (!missedRef.current) setScore((s) => s + 1);
+        missedRef.current = false;
         setStatus("correct");
         vibrate(30);
         playWinChime();
@@ -81,8 +82,10 @@ export function useSoundSafari() {
           }
         }, 900);
       } else {
+        missedRef.current = true;
         setStatus("incorrect");
-        vibrate(100);
+        playOops();
+        vibrate(60);
         timeoutRef.current = setTimeout(() => setStatus("answering"), 800);
       }
     },
@@ -92,6 +95,7 @@ export function useSoundSafari() {
   const restart = useCallback(() => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     const first = pickRound();
+    missedRef.current = false;
     setRound(0);
     setScore(0);
     setCurrent(first);

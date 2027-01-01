@@ -11,8 +11,8 @@ const NAMES = [
 // Every fruit has its own distinct icon — no two entries share a picture.
 // Unicode doesn't have a dedicated emoji for several of these (papaya,
 // pomegranate, raspberry, fig, date, lychee, jackfruit, custard apple), so
-// those used the closest distinct stand-in (a matching color/shape, or —
-// for dragon fruit and custard apple — a fun pun on the name) instead of
+// those used the closest distinct stand-in (a matching color/shape, or
+// a fun pun on the name) instead of
 // reusing another fruit's exact icon.
 const ICONS = [
   "🍎", "🍌", "🥭", "🍊", "🍇", "🍉", "🍍", "🧡", "🍏", "❤️",
@@ -32,6 +32,10 @@ const IMAGE_OVERRIDES: Partial<Record<(typeof NAMES)[number], string>> = {
   Fig: "/images/produce/fig.svg",
   Date: "/images/produce/date.svg",
   Lychee: "/images/produce/lychee.svg",
+  "Dragon fruit": "/images/produce/dragon-fruit.svg",
+  Plum: "/images/produce/plum.svg",
+  Lime: "/images/produce/lime.svg",
+  Apricot: "/images/produce/apricot.svg",
   Jackfruit: "/images/produce/jackfruit.svg",
   "Custard apple": "/images/produce/custard-apple.svg",
 };

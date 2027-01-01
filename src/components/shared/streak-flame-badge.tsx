@@ -29,12 +29,18 @@ export function StreakFlameBadge() {
   const lit = currentStreak > 0;
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-primary shadow-sm">
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-primary shadow-sm">
       <Flame
         className={lit ? "size-4 fill-current text-[#FF7A45]" : "size-4 text-muted-foreground"}
         aria-hidden="true"
       />
-      {lit ? t("streak.dayCount", { count: currentStreak }) : t("streak.startToday")}
+      {/* Just the number on phones, so the badges stay on one row. */}
+      <span aria-hidden="true" className="sm:hidden">
+        {currentStreak}
+      </span>
+      <span className="max-sm:sr-only">
+        {lit ? t("streak.dayCount", { count: currentStreak }) : t("streak.startToday")}
+      </span>
     </span>
   );
 }

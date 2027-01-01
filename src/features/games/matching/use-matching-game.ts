@@ -5,6 +5,8 @@ import { alphabetCategory } from "@/data/categories/alphabet";
 import { fruitsCategory } from "@/data/categories/fruits";
 import { numbersCategory } from "@/data/categories/numbers";
 import { shapesCategory } from "@/data/categories/shapes";
+import { playOops } from "@/lib/audio/sounds";
+import { useActivityStore } from "@/store/activity-store";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
 import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
@@ -14,11 +16,13 @@ import type { LearningItem } from "@/types/item";
 type MatchMode = "letter" | "number" | "shape" | "fruit";
 
 const MODES: readonly { mode: MatchMode; title: string; category: typeof alphabetCategory }[] = [
-  { mode: "letter", title: "Letter → Picture", category: alphabetCategory },
-  { mode: "number", title: "Number → Word", category: numbersCategory },
-  { mode: "shape", title: "Shape → Name", category: shapesCategory },
-  { mode: "fruit", title: "Fruit → Name", category: fruitsCategory },
+  { mode: "letter", title: "Match the letters", category: alphabetCategory },
+  { mode: "number", title: "Match the numbers", category: numbersCategory },
+  { mode: "shape", title: "Match the shapes", category: shapesCategory },
+  { mode: "fruit", title: "Match the fruits", category: fruitsCategory },
 ];
+
+const COUNTABLE_MAX = 9;
 
 /** The glyph shown on the left-hand tile for a given mode — mirrors `leftValueFor` below. */
 function leftGlyph(mode: MatchMode, item: LearningItem): string {
@@ -34,7 +38,9 @@ function pickRound() {
   // pairing a coin flip instead of a real match — so rounds only draw items
   // whose displayed glyph is unique among the three.
   const seenGlyphs = new Set<string>();
-  const uniqueItems = shuffle(config.category.items).filter((item) => {
+  // Numbers are matched by counting, so only ones small enough to count.
+  const pool = config.mode === "number" ? config.category.items.slice(0, COUNTABLE_MAX) : config.category.items;
+  const uniqueItems = shuffle(pool).filter((item) => {
     const glyph = leftGlyph(config.mode, item);
     if (seenGlyphs.has(glyph)) return false;
     seenGlyphs.add(glyph);
@@ -70,6 +76,7 @@ export function leftImageFor(mode: MatchMode, item: LearningItem): string | unde
 
 export function rightValueFor(mode: MatchMode, item: LearningItem): string {
   if (mode === "letter") return `${item.icon ?? ""}  ${item.label}`;
+  if (mode === "number") return "🍎".repeat(Number(item.symbol) || 0);
   return item.label;
 }
 
@@ -80,6 +87,13 @@ export function useMatchingGame() {
   const [feedback, setFeedback] = useState<{ status: "correct" | "incorrect"; message: string } | null>(
     null,
   );
+
+  // The message clears itself; it used to stay on screen for the rest of the game.
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(null), 1600);
+    return () => clearTimeout(timer);
+  }, [feedback]);
 
   const { playWinChime } = useChime();
   const { speak } = useSpeechSynthesis();
@@ -100,7 +114,10 @@ export function useMatchingGame() {
   const selectLeft = useCallback((index: number) => {
     if (matched[index]) return;
     setSelectedLeft(index);
-  }, [matched]);
+    const item = round.items[index];
+    // Fruit and shape names are the answer, so only letters and numbers are read out.
+    if (item && (round.mode === "letter" || round.mode === "number")) void speak(item.symbol ?? "");
+  }, [matched, round, speak]);
 
   const selectRight = useCallback(
     (rightPosition: number) => {
@@ -108,7 +125,7 @@ export function useMatchingGame() {
       if (targetIndex === undefined || matched[targetIndex]) return;
 
       if (selectedLeft === null) {
-        setFeedback({ status: "incorrect", message: "Choose an item on the left first" });
+        setFeedback({ status: "incorrect", message: "Tap a picture on the left first" });
         return;
       }
 
@@ -123,12 +140,14 @@ export function useMatchingGame() {
         if (allDone) {
           setFeedback({ status: "correct", message: "All matched! Wonderful!" });
           speak("All matched! Wonderful!");
+          useActivityStore.getState().recordActivity("play", "matching");
         } else {
           setFeedback({ status: "correct", message: "Great match!" });
         }
       } else {
-        vibrate(100);
-        setFeedback({ status: "incorrect", message: "Not this one — try again" });
+        playOops();
+        vibrate(60);
+        setFeedback({ status: "incorrect", message: "Good try! Pick another one." });
       }
     },
     [round, selectedLeft, matched, playWinChime, speak],

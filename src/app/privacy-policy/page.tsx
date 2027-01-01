@@ -19,10 +19,10 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2>The short version</h2>
           <p>
-            Happy Kids Academy does not collect, store, or transmit any personal information. There
+            Happy Kids Academy does not collect or transmit any personal information. There
             are no user accounts, no sign-ups, and no servers involved in normal use. Everything the
-            app remembers — stars, coins, badges, language, and sound preferences — stays in your
-            browser, on your device. We do use privacy-conscious, anonymous usage analytics to
+            app remembers — stars, coins, badges, language, sound preferences, and the child&apos;s
+            name if you choose to add one — stays in your browser, on your device. We do use privacy-conscious, anonymous usage analytics to
             understand which pages and games are popular, described below.
           </p>
         </section>
@@ -32,7 +32,8 @@ export default function PrivacyPolicyPage() {
           <p>
             The app uses your browser&apos;s local storage to remember your progress between visits.
             This includes: stars and best quiz scores per topic, coins, lessons completed, total time
-            spent in the app, and your language/voice/music settings. None of this is sent anywhere —
+            spent in the app, the child&apos;s pet, stickers, world and drawings, any name you type in, and your
+            language/voice/music settings. None of this is sent anywhere —
             it never leaves your device, and we (the app&apos;s developers) never see it.
           </p>
           <p>

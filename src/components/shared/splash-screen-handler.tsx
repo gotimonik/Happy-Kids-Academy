@@ -21,7 +21,7 @@ export function SplashScreenHandler() {
       await new Promise(resolve => requestAnimationFrame(resolve));
 
       // Small extra delay helps slower devices actually finish hydrating
-      // (e.g. the home page's SideNav/HomeHero skeleton-to-real swap, which
+      // (e.g. the home page's HomeHero skeleton-to-real swap, which
       // needs one more render pass after mount) before the splash lifts.
       setTimeout(async () => {
         await SplashScreen.hide();

@@ -5,12 +5,16 @@ import { useEffect, useState } from "react";
 
 const COLORS = ["#6C5CE7", "#FFD166", "#37C183", "#EE6352", "#45AAF2"];
 
+/** Squares, ribbons and dots. */
+const SHAPES = ["size-2.5 rounded-sm", "h-4 w-2 rounded-sm", "size-3 rounded-full"];
+
 interface ConfettiPiece {
   readonly id: number;
   readonly left: number;
   readonly delay: number;
   readonly color: string;
   readonly rotate: number;
+  readonly shape: string;
 }
 
 function generatePieces(count: number): ConfettiPiece[] {
@@ -19,7 +23,8 @@ function generatePieces(count: number): ConfettiPiece[] {
     left: Math.random() * 100,
     delay: Math.random() * 0.4,
     color: COLORS[i % COLORS.length] ?? "#6C5CE7",
-    rotate: Math.random() * 360,
+    rotate: 360 + Math.random() * 540,
+    shape: SHAPES[i % SHAPES.length] ?? "",
   }));
 }
 
@@ -41,9 +46,9 @@ export function ConfettiOverlay({ count = 24 }: { count?: number }) {
         <motion.span
           key={piece.id}
           initial={{ y: -40, x: `${piece.left}vw`, opacity: 1, rotate: 0 }}
-          animate={{ y: "100vh", opacity: 0, rotate: piece.rotate }}
+          animate={{ y: "100vh", opacity: 0, rotate: piece.rotate, rotateX: piece.rotate }}
           transition={{ duration: 1.6, delay: piece.delay, ease: "easeIn" }}
-          className="absolute top-0 block size-2.5 rounded-sm"
+          className={`absolute top-0 block ${piece.shape}`}
           style={{ backgroundColor: piece.color }}
         />
       ))}

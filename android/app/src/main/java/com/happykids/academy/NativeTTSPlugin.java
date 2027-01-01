@@ -9,6 +9,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import android.util.Log;
 
 import com.getcapacitor.JSObject;
@@ -22,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 @CapacitorPlugin(name = "NativeTTS")
 public class NativeTTSPlugin extends Plugin {
@@ -30,6 +32,7 @@ public class NativeTTSPlugin extends Plugin {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final List<Runnable> pendingActions = new ArrayList<>();
     private final Map<String, PluginCall> activeCalls = new HashMap<>();
+    private final Map<String, Voice> bestVoices = new HashMap<>();
     private final AudioManager.OnAudioFocusChangeListener audioFocusChangeListener = focusChange -> {
     };
 
@@ -80,8 +83,11 @@ public class NativeTTSPlugin extends Plugin {
             if (languageResult == TextToSpeech.LANG_MISSING_DATA
                     || languageResult == TextToSpeech.LANG_NOT_SUPPORTED) {
                 Log.w(TAG, "Language unavailable, using default voice: " + localeTag);
-                textToSpeech.setLanguage(Locale.US);
+                locale = Locale.US;
+                textToSpeech.setLanguage(locale);
             }
+
+            useBestVoice(locale);
 
             textToSpeech.setPitch((float) pitch);
             textToSpeech.setSpeechRate((float) rate);
@@ -133,9 +139,51 @@ public class NativeTTSPlugin extends Plugin {
         });
     }
 
+    /**
+     * Phones often default to a small, robotic voice with a better one already installed. Picks the
+     * best that works offline, and keeps the phone's own choice when nothing beats it.
+     */
+    private void useBestVoice(Locale locale) {
+        String key = locale.toLanguageTag();
+
+        try {
+            Voice best = bestVoices.get(key);
+
+            if (best == null) {
+                best = textToSpeech.getVoice();
+                Set<Voice> voices = textToSpeech.getVoices();
+
+                if (best == null || voices == null) {
+                    return;
+                }
+
+                for (Voice voice : voices) {
+                    Set<String> features = voice.getFeatures();
+                    boolean installed = features == null
+                            || !features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED);
+                    boolean sameLanguage = locale.getISO3Language().equals(voice.getLocale().getISO3Language())
+                            && locale.getISO3Country().equals(voice.getLocale().getISO3Country());
+
+                    if (sameLanguage && installed && !voice.isNetworkConnectionRequired()
+                            && voice.getQuality() > best.getQuality()) {
+                        best = voice;
+                    }
+                }
+
+                bestVoices.put(key, best);
+            }
+
+            textToSpeech.setVoice(best);
+        } catch (RuntimeException error) {
+            // Some phone makers' speech engines throw here. The language's default voice is already set.
+            Log.w(TAG, "Keeping the default voice.", error);
+        }
+    }
+
     private void configureTextToSpeech() {
+        // Media, so the phone's normal volume buttons control the voice like every other sound in the app.
         textToSpeech.setAudioAttributes(new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                 .build());
 
@@ -201,7 +249,7 @@ public class NativeTTSPlugin extends Plugin {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             audioFocusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
                     .setAudioAttributes(new AudioAttributes.Builder()
-                            .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
                             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                             .build())
                     .setOnAudioFocusChangeListener(audioFocusChangeListener)

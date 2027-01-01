@@ -13,7 +13,7 @@ const NAMES = [
 // reusing foot/leg/arm's exact icon.
 const ICONS = [
   "👁️", "👂", "👃", "👄", "✋", "💪", "🦵", "🙂", "☝️", "🦶",
-  "🔟", "💇", "🦷", "👅", "🧣", "🤷", "🧎", "🦾", "🫁", "🎒",
+  ":toe:", ":hair:", "🦷", "👅", ":neck:", ":shoulder:", ":knee:", ":elbow:", ":chest:", ":back:",
 ] as const;
 
 const FACTS = [
@@ -64,7 +64,7 @@ const BODY_PARTS_LONG_DESCRIPTIONS = [
 
 export const bodyPartsCategory: LearningCategory = {
   slug: "body-parts",
-  icon: "👁️",
+  icon: "🖐️",
   title: "Body Parts",
   subtitle: "Learn your body",
   color: "#E17055",

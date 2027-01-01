@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { starsForRatio } from "@/lib/scoring";
 import type { CategorySlug } from "@/types/category";
 import {
@@ -95,7 +96,7 @@ export const useWritingPracticeStore = create<WritingPracticeStore>()(
         }),
       resetAll: () => set(() => ({ ...INITIAL_WRITING_PRACTICE })),
     }),
-    { name: "hka-writing-practice" },
+    { ...childStorage("hka-writing-practice") },
   ),
 );
 

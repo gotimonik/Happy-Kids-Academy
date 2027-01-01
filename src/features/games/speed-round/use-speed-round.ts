@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playOops } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
+import { useLeaveDialogStore } from "@/store/leave-dialog-store";
 import type { QuizQuestion, QuizStatus } from "@/types/quiz";
 
 const DURATION_SECONDS = 60;
@@ -38,8 +40,13 @@ export function useSpeedRound({ generateQuestion, onFinish }: UseSpeedRoundOptio
     setQuestion(generateQuestionRef.current());
   }, []);
 
+  // The clock also stops while "keep going or go back?" is showing.
+  // Otherwise depends only on finished/not finished: restarting the interval on every
+  // answer would hand back part of a second each time.
+  const isFinished = status === "finished";
+  const paused = useLeaveDialogStore((state) => state.open);
   useEffect(() => {
-    if (status === "finished") return;
+    if (isFinished || paused) return;
     const interval = setInterval(() => {
       setTimeLeft((t) => {
         if (t <= 1) {
@@ -50,7 +57,7 @@ export function useSpeedRound({ generateQuestion, onFinish }: UseSpeedRoundOptio
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [status]);
+  }, [isFinished, paused]);
 
   useEffect(() => {
     if (timeLeft === 0 && status !== "finished") {
@@ -81,6 +88,7 @@ export function useSpeedRound({ generateQuestion, onFinish }: UseSpeedRoundOptio
         vibrate(25);
         playWinChime();
       } else {
+        playOops();
         vibrate(90);
       }
 

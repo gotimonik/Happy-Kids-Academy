@@ -2,11 +2,13 @@
 
 import { Award, Clock, Coins, ListChecks, Star, Target } from "lucide-react";
 import { categories } from "@/data/categories";
+import { ChildChip } from "@/features/children/child-chip";
+import { BrainSkillsCard } from "@/features/brain/brain-skills-card";
 import { RewardStatCard } from "@/features/rewards/reward-stat-card";
 import { Skeleton } from "@/components/shared/skeleton-card";
 import { useStoreHydrated } from "@/lib/use-store-hydrated";
-import { heroGradient } from "@/lib/ui/tile-gradient";
 import { selectBadges, useProgressStore } from "@/store/progress-store";
+import { LegalLinks, ParentLinks } from "./parent-links";
 import { StarsByCategoryChart } from "./stars-by-category-chart";
 
 /** Renders `125` as `2h 5m` and anything under an hour as e.g. `42 min`, so a
@@ -22,9 +24,9 @@ function formatTimeSpent(totalSeconds: number): string {
 
 function ParentDashboardSkeleton() {
   return (
-    <div aria-busy="true" aria-label="Loading learning summary" className="flex flex-col gap-6">
-      <Skeleton className="h-40 w-full rounded-3xl" />
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+    <div aria-busy="true" aria-label="Loading learning summary" className="flex flex-col gap-4">
+      <Skeleton className="h-36 w-full rounded-3xl" />
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
           <Skeleton key={i} className="h-28 w-full rounded-2xl" />
         ))}
@@ -51,28 +53,15 @@ export function ParentDashboard() {
   if (!hydrated) return <ParentDashboardSkeleton />;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div
-        className="relative w-full overflow-hidden rounded-3xl p-6 text-center text-white shadow-lg sm:p-8"
-        style={heroGradient()}
-      >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/2 rounded-t-3xl bg-gradient-to-b from-white/25 to-transparent"
-        />
-        <span aria-hidden="true" className="absolute -right-10 -top-12 size-40 rounded-full bg-white/15" />
-        <span aria-hidden="true" className="absolute -left-12 -bottom-16 size-40 rounded-full bg-black/10 blur-md" />
+    <div className="flex flex-col gap-4">
+      <ParentLinks />
 
-        <p aria-hidden="true" className="relative text-6xl drop-shadow-sm">
-          📊
-        </p>
-        <h1 className="relative mt-2 font-display text-2xl font-bold">Learning summary</h1>
-        <p className="relative mx-auto mt-1 max-w-xs text-sm font-semibold text-white/85">
-          A quick look at how your child is progressing across Happy Kids Academy
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-2xl font-bold">Learning summary</h2>
+        <ChildChip />
       </div>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <RewardStatCard
           icon={<Clock />}
           label="Time spent"
@@ -101,7 +90,11 @@ export function ParentDashboard() {
         <RewardStatCard icon={<Award />} label="Badges" value={badges} accentColor="#6C5CE7" />
       </div>
 
+      <BrainSkillsCard />
+
       <StarsByCategoryChart />
+
+      <LegalLinks />
     </div>
   );
 }

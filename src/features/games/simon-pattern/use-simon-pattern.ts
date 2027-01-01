@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playNote } from "@/lib/audio/sounds";
 import { vibrate } from "@/lib/haptics/vibrate";
 
 export const PAD_COUNT = 4;
@@ -10,15 +11,6 @@ const STEP_GAP_MS = 220;
 const ROUND_START_DELAY_MS = 900;
 
 export type SimonPhase = "idle" | "playing" | "input" | "gameover";
-
-type AudioContextConstructor = typeof AudioContext;
-
-function getAudioContextConstructor(): AudioContextConstructor | undefined {
-  if (typeof window === "undefined") return undefined;
-  return (
-    window.AudioContext ?? (window as unknown as { webkitAudioContext?: AudioContextConstructor }).webkitAudioContext
-  );
-}
 
 export function useSimonPattern() {
   const [sequence, setSequence] = useState<number[]>([]);
@@ -30,7 +22,6 @@ export function useSimonPattern() {
 
   const generationRef = useRef(0);
   const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
-  const contextRef = useRef<AudioContext | null>(null);
 
   const clearTimeouts = useCallback(() => {
     timeoutsRef.current.forEach(clearTimeout);
@@ -39,24 +30,7 @@ export function useSimonPattern() {
 
   useEffect(() => clearTimeouts, [clearTimeouts]);
 
-  const playTone = useCallback((padIndex: number) => {
-    const Ctor = getAudioContextConstructor();
-    if (!Ctor) return;
-    const context = contextRef.current ?? new Ctor();
-    contextRef.current = context;
-
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    oscillator.type = "triangle";
-    oscillator.frequency.value = PAD_FREQUENCIES[padIndex] ?? 440;
-    gain.gain.setValueAtTime(0.0001, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.28, context.currentTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.35);
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-    oscillator.start();
-    oscillator.stop(context.currentTime + 0.35);
-  }, []);
+  const playTone = useCallback((padIndex: number) => playNote(PAD_FREQUENCIES[padIndex] ?? 440), []);
 
   const playSequence = useCallback(
     (fullSequence: number[], generation: number) => {
@@ -126,11 +100,14 @@ export function useSimonPattern() {
     (padIndex: number) => {
       if (phase !== "input") return;
       playTone(padIndex);
+      setActivePad(padIndex);
+      timeoutsRef.current.push(setTimeout(() => setActivePad((pad) => (pad === padIndex ? null : pad)), 220));
 
       const expected = sequence[userIndex];
       if (padIndex !== expected) {
         vibrate([80, 40, 80]);
         clearTimeouts();
+        setActivePad(null);
         setPhase("gameover");
         setBestLevel((best) => Math.max(best, level));
         return;

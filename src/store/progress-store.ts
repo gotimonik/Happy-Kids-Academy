@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { starsForRatio } from "@/lib/scoring";
 import type { CategorySlug } from "@/types/category";
 import { INITIAL_PROGRESS, type ProgressState } from "@/types/progress";
@@ -14,6 +15,8 @@ interface ProgressActions {
     totalRounds: number,
   ) => void;
   addCoins: (amount: number) => void;
+  /** Takes coins away if there are enough, and says whether it did. */
+  spendCoins: (amount: number) => boolean;
   incrementLessonsCompleted: () => void;
   addTimeSeconds: (seconds: number) => void;
   resetProgress: () => void;
@@ -23,7 +26,7 @@ export type ProgressStore = ProgressState & ProgressActions;
 
 export const useProgressStore = create<ProgressStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       ...INITIAL_PROGRESS,
       recordQuizResult: (category, score, totalRounds) =>
         set((state) => {
@@ -44,6 +47,12 @@ export const useProgressStore = create<ProgressStore>()(
           };
         }),
       addCoins: (amount) => set((state) => ({ coins: state.coins + amount })),
+      spendCoins: (amount) => {
+        const { coins } = get();
+        if (coins < amount) return false;
+        set({ coins: coins - amount });
+        return true;
+      },
       incrementLessonsCompleted: () =>
         set((state) => ({ lessonsCompleted: state.lessonsCompleted + 1 })),
       addTimeSeconds: (seconds) =>
@@ -51,7 +60,7 @@ export const useProgressStore = create<ProgressStore>()(
       resetProgress: () => set(() => ({ ...INITIAL_PROGRESS })),
     }),
     {
-      name: "hka-progress",
+      ...childStorage("hka-progress"),
       partialize: (state) => ({
         starsByCategory: state.starsByCategory,
         bestScoreByCategory: state.bestScoreByCategory,
