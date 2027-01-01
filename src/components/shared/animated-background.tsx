@@ -20,9 +20,12 @@ const SCENERY = [
   { art: "🌻", left: "93%", bottom: "24%", size: "2rem" },
 ] as const;
 
+/** Widest band first; each one is drawn inside the last. */
+const RAINBOW = ["#ff7b8a", "#ffb35c", "#ffe26b", "#8fe08a", "#74c5ff", "#b79bff"];
+
 /**
- * The little world behind every screen: sun, drifting clouds, a balloon, and
- * rolling hills along the bottom. Shading on each layer gives it depth, and
+ * The little world behind every screen: sun and sunbeams, drifting
+ * clouds, a balloon, and a rainbow over rolling hills along the bottom. Shading on each layer gives it depth, and
  * it fills the space under short game screens.
  *
  * Fixed behind the content and never tappable. Everything moves with CSS
@@ -33,6 +36,7 @@ const SCENERY = [
 export function AnimatedBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div className="scene-rays absolute inset-0" />
       <div className="scene-sun absolute -right-5 top-16 size-20 rounded-full md:right-[5%] md:top-24 md:size-24" />
 
       {CLOUDS.map((cloud) => (
@@ -64,11 +68,19 @@ export function AnimatedBackground() {
       <ThemeSky />
 
       <div className="absolute inset-x-0 bottom-0 h-[34vh] min-h-52">
+        <svg
+          viewBox="0 0 200 100"
+          className="absolute bottom-[62%] left-1/2 w-[115vw] max-w-3xl -translate-x-1/2 opacity-60 dark:opacity-15 md:left-[30%]"
+        >
+          {RAINBOW.map((color, index) => (
+            <circle key={color} cx="100" cy="100" r={95 - index * 6} fill="none" stroke={color} strokeWidth="6.3" />
+          ))}
+        </svg>
         <Hills id="hill" />
         {SCENERY.map((item, index) => (
           <span
             key={index}
-            className="animate-sway absolute origin-bottom leading-none max-md:opacity-50 dark:brightness-[0.35]"
+            className="animate-sway absolute origin-bottom leading-none max-md:opacity-80 dark:brightness-[0.35]"
             style={{ left: item.left, bottom: item.bottom, fontSize: item.size, animationDelay: `${index * -0.7}s` }}
           >
             <Emoji>{item.art}</Emoji>
