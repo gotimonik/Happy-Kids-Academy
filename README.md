@@ -65,6 +65,26 @@ Wrap any emoji in `<Emoji>` (`components/shared/emoji.tsx`) to draw it as a 3D p
 - The on-screen Back button and Android's hardware Back share one rule, `lib/navigation/trail.ts`: close an open popup; inside a lesson, quiz or game ask "keep going or go back?" and then return to the list it was started from; elsewhere go one screen back; on Home minimize the app. Result screens set `data-activity-done` to skip the question. Don't use raw `history.back()`; it can loop.
 - All platforms use client-side transitions. If the WebView reloads at an extensionless URL, `useRecoverExtensionlessUrl` swaps in the matching `.html` file.
 
+## Daily play
+
+| What | Where | Good to know |
+| --- | --- | --- |
+| Pet buddy | `/pet`, `lib/pet` | Grows with finished activities. Never gets sad or hungry. |
+| Surprise box, sticker book | `/stickers`, `lib/stickers` | At most two stickers a day, never a repeat. |
+| Today's Adventure | `lib/adventure` | Learn, play, think. Picked from the date, so it's the same all day. |
+| Themes and festivals | `lib/themes/themes.ts` | **Diwali and Holi dates run to 2030, Eid to 2028.** Add new ones there. |
+| My World | `/world`, `lib/world` | Coins buy things for the hills behind every screen. |
+| Bedtime stories | `/bedtime`, `lib/bedtime/stories.ts` | Always dark; no coins or sound effects. |
+| Child profiles | `/children`, `lib/children/child-storage.ts` | See below. |
+| Certificate | `/rewards/certificate`, `lib/rewards/certificate.ts` | From 15 stars. Save or print. |
+| Time limit, parent reminder | Settings, `features/parent-controls` | Behind the grown-up question. |
+
+**Saving something per child:** pass `childStorage("hka-…")` to zustand's `persist`, add the name to
+`CHILD_STORE_NAMES`, and add its reset to `store/reset-child-progress.ts`. Settings shared by the whole
+phone use plain `persist`.
+
+**Buttons:** use `<Button>` with no `size`; it's the one size for the whole app. `size="sm"` is for minor controls.
+
 ## Content fidelity
 
 All learning content (26 letters, 100 numbers, 43 math facts, 10 shapes, 10 colors, 50 animals,
