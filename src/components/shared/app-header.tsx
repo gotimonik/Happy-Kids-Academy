@@ -6,6 +6,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { isActivityRoute, pageTitle } from "@/lib/navigation/page-title";
 import { TAB_ROOTS } from "@/lib/navigation/trail";
 import { useBackButton } from "@/lib/navigation/use-go-back";
+import { cn } from "@/lib/utils";
 import { SoundToggle } from "./sound-toggle";
 import { StarsPill } from "./stars-pill";
 import { TopNav } from "./top-nav";
@@ -36,11 +37,25 @@ export function AppHeader() {
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-3 sm:px-4 md:px-8">
         {isRoot ? (
           <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 font-display text-lg font-bold">
+            {title && (
+              // Other tabs on phones: the icon and where you are. From `md` up the menu shows that.
+              <span className="flex min-w-0 items-center gap-2.5 md:hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
+                <img src="/icons/icon-192.png" alt="" width={36} height={36} className="size-9 shrink-0 rounded-xl" />
+                <span className="truncate">{title}</span>
+              </span>
+            )}
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
-            <img src="/icons/icon-192.png" alt="" className="size-9 shrink-0 rounded-xl bg-white object-contain" />
-            <span className="truncate md:hidden">{title ?? "Happy Kids"}</span>
-            {/* The menu beside it already shows which page this is. */}
-            <span className="hidden truncate md:inline">Happy Kids</span>
+            <img
+              src="/images/logo-wide.webp"
+              alt="Happy Kids Academy"
+              width={722}
+              height={168}
+              className={cn("h-11 w-auto min-w-0 max-w-full object-contain object-left md:max-lg:hidden", title && "max-md:hidden")}
+            />
+            {/* No room for the whole logo beside the menu on tablets. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
+            <img src="/icons/icon-192.png" alt="Happy Kids Academy" width={40} height={40} className="hidden size-10 rounded-xl md:max-lg:block" />
           </Link>
         ) : (
           <>

@@ -128,18 +128,19 @@ From Android Studio, click **Run** to install on a connected device/emulator, or
 Whenever web code changes, re-run `pnpm run cap:sync` before rebuilding in Android Studio — the
 `android/app/src/main/assets/public` folder is generated output and shouldn't be edited directly.
 
-**App icon & splash screen:** the browser favicon, PWA/manifest icons, apple-touch-icon, Android
-launcher icons, and the native splash screen are all generated from
-[`public/logo.png`](./public/logo.png). If that logo changes, regenerate everything with:
+**Logo, icon & splash screen:** everything is one 3D design, the smiling star in a graduation cap.
 
-```bash
-npx capacitor-assets generate --android
-```
+| File | Used for |
+| --- | --- |
+| `public/logo.png` | The full logo on a transparent background, for anywhere new |
+| `public/images/logo-wide.webp` | The header |
+| `public/images/banner-3d-*.webp` | Home's banner. The star is its own file so it can bounce |
+| `assets/icon.png`, `assets/splash.png` | Sources for the native apps' icon and launch screen |
 
-This reads `assets/icon.png` and `assets/splash.png` (pre-composed, padded versions of the logo —
-regenerate those too if you want to change the padding/background) and writes every Android
-density automatically. The web icons (`public/favicon.ico`, `public/icons/*.png`) are a manual step —
-resize `assets/icon.png` to 192/512/180px and re-run `PIL`'s `.ico` export, or swap in your own.
+If the icon or splash changes, `npx capacitor-assets generate` writes every native size. It also puts a
+16.7% inset on Android's adaptive icon (`mipmap-anydpi-v26/ic_launcher*.xml`): take it off again, or the
+purple background shows a gap around the edge. Resize `assets/icon.png` by hand for `public/icons` and
+`public/favicon.ico`.
 
 Notes:
 - The app has no server/API routes, so `output: "export"` in `next.config.ts` is safe — everything

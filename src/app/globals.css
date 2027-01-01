@@ -157,6 +157,7 @@
   --animate-cloud: cloud 100s linear infinite;
   --animate-wiggle: wiggle 0.4s ease-in-out;
   --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-star-dance: star-dance 3.6s ease-in-out infinite;
   --animate-prize-in: prize-in 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
   --animate-star-land: star-land 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
@@ -245,6 +246,33 @@
   to {
     opacity: 0;
     transform: translateY(-7rem) scale(1.1);
+  }
+}
+
+/* The banner's star: squash, hop, and a wave from side to side. */
+@keyframes star-dance {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: scale(1.04, 0.95);
+  }
+  24% {
+    transform: translateY(-4%) scale(0.98, 1.03) rotate(-2.5deg);
+  }
+  36% {
+    transform: scale(1.03, 0.97);
+  }
+  48%,
+  64% {
+    transform: rotate(3deg);
+  }
+  56% {
+    transform: rotate(-3deg);
+  }
+  74% {
+    transform: none;
   }
 }
 

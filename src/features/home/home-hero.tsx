@@ -4,8 +4,7 @@ import { ChildChip } from "@/features/children/child-chip";
 import { ThemeBadge } from "./theme-badge";
 import { AdventurePath } from "@/features/adventure/adventure-path";
 
-/** Intrinsic size of the banner artwork (`public/images/banner-*.webp`,
- * resized from `public/images/produce/banner.png`). Passed as the `<img>`'s
+/** Intrinsic size of the banner artwork (`public/images/banner-3d-*.webp`). Passed as the `<img>`'s
  * width/height so the browser reserves the right-shaped box before the
  * image loads and the category grid below doesn't jump down. */
 const BANNER_WIDTH = 1794;
@@ -30,22 +29,32 @@ export function HomeHero() {
       <h1 id="home-hero-title" className="sr-only">
         Happy Kids Academy
       </h1>
-      <div className="panel-3d overflow-hidden rounded-3xl border-4 border-white">
+      <div className="panel-3d relative overflow-hidden rounded-3xl border-4 border-white">
         {/* Plain <img>: `output: "export"` has no image optimizer, so
             next/image would add nothing here; srcSet does the sizing. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/banner-1794.webp"
-          srcSet="/images/banner-900.webp 900w, /images/banner-1794.webp 1794w"
+          src="/images/banner-3d-1794.webp"
+          srcSet="/images/banner-3d-900.webp 900w, /images/banner-3d-1794.webp 1794w"
           // Full width minus the page padding; from `lg` it shares the row with the adventure, half each, capped by max-w-6xl.
           sizes="(min-width: 1024px) 540px, (min-width: 768px) calc(100vw - 4rem), calc(100vw - 2rem)"
           width={BANNER_WIDTH}
           height={BANNER_HEIGHT}
-          alt="Happy Kids Academy — Learn, play and grow every day! Alphabet and phonics, numbers and counting, colors and shapes, animals and words, puzzles and games. Fun and interactive learning for kids."
+          alt="Happy Kids Academy: a smiling star in a graduation cap waves beside a rainbow, letter blocks and an open book."
           fetchPriority="high"
           decoding="async"
           // Beside the adventure card it fills the row, so both are the same height.
           className="block h-auto w-full lg:h-full lg:object-cover"
+        />
+        {/* The star is its own picture, in exactly the spot it was rendered for, so it can bounce. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/banner-3d-star.webp"
+          alt=""
+          width={620}
+          height={554}
+          decoding="async"
+          className="animate-star-dance absolute left-[59.09%] top-[27.14%] h-auto w-[30.8%] origin-bottom"
         />
       </div>
       {/* One row of badges: under the banner on phones, across the top from `lg`. */}
