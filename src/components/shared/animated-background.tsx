@@ -68,7 +68,7 @@ export function AnimatedBackground() {
         {SCENERY.map((item, index) => (
           <span
             key={index}
-            className="animate-sway absolute origin-bottom leading-none dark:brightness-50"
+            className="animate-sway absolute origin-bottom leading-none dark:brightness-[0.35]"
             style={{ left: item.left, bottom: item.bottom, fontSize: item.size, animationDelay: `${index * -0.7}s` }}
           >
             <Emoji>{item.art}</Emoji>

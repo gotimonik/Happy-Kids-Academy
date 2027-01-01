@@ -16,7 +16,7 @@ export function ThemeSky() {
   return SPOTS.map((spot, index) => (
     <span
       key={`${theme.id}-${index}`}
-      className="animate-float absolute leading-none"
+      className="animate-float absolute leading-none dark:opacity-25"
       style={{ left: spot.left, top: spot.top, fontSize: spot.size, animationDelay: spot.delay }}
     >
       <Emoji>{theme.sky[index] ?? ""}</Emoji>

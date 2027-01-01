@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllCategorySlugs, getCategory } from "@/data/categories";
+import { BEDTIME_STORIES } from "@/lib/bedtime/stories";
 import { BRAIN_GAMES } from "@/lib/brain/brain-games";
 import { GAME_REGISTRY } from "@/features/games/game-registry";
 
@@ -16,6 +17,7 @@ const STATIC_ROUTES = [
   "/pet",
   "/stickers",
   "/world",
+  "/bedtime",
   "/rewards",
   "/progress",
   "/parents",
@@ -70,5 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...categoryEntries, ...gameEntries, ...brainEntries];
+  const storyEntries: MetadataRoute.Sitemap = BEDTIME_STORIES.map((story) => ({
+    url: `${siteUrl}/bedtime/${story.id}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...categoryEntries, ...gameEntries, ...brainEntries, ...storyEntries];
 }

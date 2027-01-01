@@ -13,7 +13,7 @@ export function WorldInBackground() {
   return placed.map((item) => (
     <span
       key={item.id}
-      className="absolute -translate-x-1/2 leading-none dark:brightness-50"
+      className="absolute -translate-x-1/2 leading-none dark:brightness-[0.35]"
       style={{
         left: `${item.x}%`,
         bottom: `${item.y}%`,

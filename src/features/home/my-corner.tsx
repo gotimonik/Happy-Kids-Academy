@@ -3,6 +3,7 @@
 import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { useStickerStore } from "@/store/sticker-store";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { BedtimeCard } from "./bedtime-card";
 import { BrainGymCard, DailyChallengeCard, FeatureCard } from "./feature-cards";
 import { PetCard } from "./pet-card";
 
@@ -33,12 +34,9 @@ export function MyCorner() {
         title={t("world.title")}
         subtitle={t("world.subtitle")}
       />
-      <div className="lg:col-span-2">
-        <DailyChallengeCard />
-      </div>
-      <div className="lg:col-span-2">
-        <BrainGymCard />
-      </div>
+      <DailyChallengeCard />
+      <BrainGymCard />
+      <BedtimeCard />
     </section>
   );
 }

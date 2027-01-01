@@ -67,7 +67,7 @@ export function parentPath(path: string): string {
 }
 
 /** Pages made of tiles to choose from. Back from an activity always lands on one of these. */
-const LISTING_PAGES: readonly string[] = [...TAB_ROOTS, "/brain"];
+const LISTING_PAGES: readonly string[] = [...TAB_ROOTS, "/brain", "/bedtime"];
 
 function isTimesTablesPicker(path: string): boolean {
   return path === "/games/times-tables" && !new URLSearchParams(window.location.search).has("table");
@@ -84,7 +84,7 @@ function listingFor(path: string, trail: readonly string[]): string {
   const listing = started.reverse().find((entry) => LISTING_PAGES.includes(entry));
   if (listing) return listing;
   // No trail, e.g. opened from a shared link.
-  return path.startsWith("/games/") ? "/games" : path.startsWith("/brain/") ? "/brain" : "/";
+  return path.startsWith("/games/") ? "/games" : path.startsWith("/brain/") ? "/brain" : path.startsWith("/bedtime/") ? "/bedtime" : "/";
 }
 
 /**

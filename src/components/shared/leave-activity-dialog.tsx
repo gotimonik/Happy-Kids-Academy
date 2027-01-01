@@ -18,6 +18,7 @@ const PLACES = {
   "/games": { labelKey: "nav.games", art: "🎮" },
   "/games/times-tables": { labelKey: "nav.games", art: "🎮" },
   "/brain": { labelKey: "brain.title", art: "🧠" },
+  "/bedtime": { labelKey: "bedtime.title", art: "🌙" },
   "/rewards": { labelKey: "nav.rewards", art: "🏆" },
   "/parents": { labelKey: "nav.parents", art: "👪" },
 } as const;
