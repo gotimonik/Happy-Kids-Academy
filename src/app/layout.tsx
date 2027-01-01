@@ -9,6 +9,7 @@ import { BackButtonHandler } from "@/components/shared/back-button-handler";
 import { DeepLinkHandler } from "@/components/shared/deep-link-handler";
 import { SplashScreenHandler } from "@/components/shared/splash-screen-handler";
 import { GoogleAnalytics } from "@/components/shared/google-analytics";
+import { AdventureToast } from "@/features/adventure/adventure-toast";
 import { LeaveActivityDialog } from "@/components/shared/leave-activity-dialog";
 import { ParentalGateHost } from "@/components/shared/parental-gate-host";
 import { PwaRegister } from "@/components/shared/pwa-register";
@@ -164,6 +165,7 @@ export default function RootLayout({
           <SplashScreenHandler />
           <BackButtonHandler />
           <LeaveActivityDialog />
+          <AdventureToast />
           <DeepLinkHandler />
           <AppUpdateHandler />
           <RouteEffects />

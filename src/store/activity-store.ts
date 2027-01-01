@@ -5,7 +5,8 @@ import { persist } from "zustand/middleware";
 import { localDateKey } from "@/lib/date/local-date-key";
 
 /** The three kinds of thing a child can do, matching the stops in Today's Adventure. */
-export type ActivityKind = "learn" | "play" | "think";
+export const ACTIVITY_KINDS = ["learn", "play", "think"] as const;
+export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 
 interface ActivityStore {
   /** The local day `today` belongs to. */

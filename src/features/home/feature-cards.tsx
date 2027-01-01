@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Play } from "lucide-react";
+import { Check } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Emoji } from "@/components/shared/emoji";
 import { StaticLink as Link } from "@/components/shared/static-link";
@@ -11,8 +11,8 @@ import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { useBrainStore, useDoneToday } from "@/store/brain-store";
 import { useDailyChallengeStore } from "@/store/daily-challenge-store";
 
-/** A wide Home card for something new to play each day. Shows a tick once it's done. */
-function FeatureCard({
+/** A Home card. Daily things show a tick once they're done. */
+export function FeatureCard({
   href,
   art,
   color,
@@ -25,28 +25,31 @@ function FeatureCard({
   color: string;
   title: string;
   subtitle: string;
-  done: boolean;
+  /** Leave out for things that are never finished. */
+  done?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className="tilt-3d block-3d flex items-center gap-3 rounded-3xl px-3.5 py-2.5 text-white"
+      className="tilt-3d block-3d flex h-full min-h-18 items-center gap-2.5 rounded-3xl px-3 py-2.5 text-white"
       style={{ "--block": color } as CSSProperties}
     >
-      <span aria-hidden="true" className="float-3d text-5xl leading-none">
+      <span aria-hidden="true" className="float-3d text-[2.75rem] leading-none">
         <Emoji className="drop-3d">{art}</Emoji>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-display text-lg font-bold leading-tight">{title}</span>
-        <span className="block text-sm font-bold text-white/90">{subtitle}</span>
+        <span className="block font-display text-base font-bold leading-tight sm:text-lg">{title}</span>
+        <span className="block text-xs font-bold text-white/90 sm:text-sm">{subtitle}</span>
       </span>
-      <span
-        aria-hidden="true"
-        className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white"
-        style={{ color }}
-      >
-        {done ? <Check className="size-6" strokeWidth={3.5} /> : <Play className="ml-0.5 size-5 fill-current" />}
-      </span>
+      {done && (
+        <span
+          aria-hidden="true"
+          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white"
+          style={{ color }}
+        >
+          <Check className="size-5" strokeWidth={4} />
+        </span>
+      )}
     </Link>
   );
 }

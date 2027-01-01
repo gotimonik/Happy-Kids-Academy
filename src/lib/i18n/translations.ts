@@ -73,6 +73,17 @@ const en = {
   "stickers.open": "My Sticker Book",
   "stickers.missing": "Not collected yet",
 
+  "box.lockedSecond": "Finish the adventure for one more!",
+  "adventure.title": "Today's Adventure",
+  "adventure.done": "Adventure complete! See you tomorrow!",
+  "adventure.go": "Go!",
+  "adventure.learn": "Learn",
+  "adventure.play": "Play",
+  "adventure.think": "Think",
+  "adventure.stopDone": "{stop} – done!",
+
+  "stickers.count": "{count} stickers",
+
   "nav.home": "Home",
   "nav.games": "Games",
   "nav.rewards": "Rewards",
@@ -239,6 +250,17 @@ const gu: Record<TranslationKey, string> = {
   "stickers.open": "મારી સ્ટિકર બુક",
   "stickers.missing": "હજુ મળ્યું નથી",
 
+  "box.lockedSecond": "બીજું મેળવવા સાહસ પૂરું કરો!",
+  "adventure.title": "આજનું સાહસ",
+  "adventure.done": "સાહસ પૂરું! કાલે મળીશું!",
+  "adventure.go": "ચાલો!",
+  "adventure.learn": "શીખો",
+  "adventure.play": "રમો",
+  "adventure.think": "વિચારો",
+  "adventure.stopDone": "{stop} – પૂરું!",
+
+  "stickers.count": "{count} સ્ટિકર",
+
   "nav.home": "ઘર",
   "nav.games": "રમતો",
   "nav.rewards": "ઈનામો",
@@ -402,6 +424,17 @@ const hi: Record<TranslationKey, string> = {
   "stickers.title": "स्टिकर बुक",
   "stickers.open": "मेरी स्टिकर बुक",
   "stickers.missing": "अभी नहीं मिला",
+
+  "box.lockedSecond": "एक और पाने के लिए रोमांच पूरा करो!",
+  "adventure.title": "आज का रोमांच",
+  "adventure.done": "रोमांच पूरा! कल मिलेंगे!",
+  "adventure.go": "चलो!",
+  "adventure.learn": "सीखो",
+  "adventure.play": "खेलो",
+  "adventure.think": "सोचो",
+  "adventure.stopDone": "{stop} – पूरा!",
+
+  "stickers.count": "{count} स्टिकर",
 
   "nav.home": "होम",
   "nav.games": "खेल",

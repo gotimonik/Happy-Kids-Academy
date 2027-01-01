@@ -12,17 +12,25 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
 import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { cn } from "@/lib/utils";
-import { useActivityStore } from "@/store/activity-store";
+import { useActivityStore, useTodaysActivity } from "@/store/activity-store";
 import { useBoxState, useStickerStore, type BoxPrize } from "@/store/sticker-store";
 
 const COLOR = "#00959B";
 
 /**
- * The daily surprise box. Finishing any activity unlocks it; opening it
- * gives a sticker the child doesn't have yet. Free, one a day, and the same
+ * The daily surprise box. Finishing any activity unlocks one, and finishing
+ * the whole adventure unlocks another; each gives a sticker the child
+ * doesn't have yet. Free, at most two a day, and the same
  * kind of prize every time: a small thank-you, not a game of chance.
  */
-export function SurpriseBox({ showBookLink = true }: { showBookLink?: boolean }) {
+export function SurpriseBox({
+  showBookLink = true,
+  compact = false,
+}: {
+  showBookLink?: boolean;
+  /** Just the box, for the end of the adventure path. */
+  compact?: boolean;
+}) {
   const stickersHydrated = useStoreHydrated(useStickerStore);
   const activityHydrated = useStoreHydrated(useActivityStore);
   const box = useBoxState();
@@ -33,7 +41,13 @@ export function SurpriseBox({ showBookLink = true }: { showBookLink?: boolean })
   const [prize, setPrize] = useState<BoxPrize | null>(null);
   const state = stickersHydrated && activityHydrated ? box : "locked";
 
-  const message = { locked: t("box.locked"), ready: t("box.ready"), opened: t("box.opened") }[state];
+  const activity = useTodaysActivity();
+  const startedToday = Object.values(activity).some((list) => list.length > 0);
+  const message = {
+    locked: startedToday ? t("box.lockedSecond") : t("box.locked"),
+    ready: t("box.ready"),
+    opened: t("box.opened"),
+  }[state];
 
   function unwrap() {
     if (prize) return;
@@ -44,17 +58,41 @@ export function SurpriseBox({ showBookLink = true }: { showBookLink?: boolean })
     if (won.sticker) void speak(`${won.sticker.name}!`);
   }
 
+  function press() {
+    if (state !== "ready") return void speak(message);
+    playPop();
+    setPrize(null);
+    setOpen(true);
+  }
+
   return (
     <>
+      {compact ? (
+        <button
+          type="button"
+          data-own-sound={state === "ready" ? true : undefined}
+          onClick={press}
+          aria-label={`${t("box.title")}. ${message}`}
+          className="relative flex size-14 shrink-0 items-center justify-center rounded-2xl text-[3rem] min-[360px]:size-16 min-[360px]:text-[3.5rem] leading-none focus-visible:outline-2 focus-visible:outline-ring active:scale-90"
+        >
+          <span aria-hidden="true" className={state === "ready" ? "animate-box-shake" : undefined}>
+            <Emoji className={cn("drop-3d", state !== "ready" && "opacity-70 saturate-50")}>🎁</Emoji>
+          </span>
+          {state !== "ready" && (
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-1 -right-1 flex size-7 items-center justify-center rounded-full border-[3px] border-card text-white"
+              style={{ backgroundColor: state === "opened" ? "#168A50" : COLOR }}
+            >
+              {state === "opened" ? <Check className="size-4" strokeWidth={4} /> : <Lock className="size-3.5" strokeWidth={3} />}
+            </span>
+          )}
+        </button>
+      ) : (
       <button
         type="button"
         data-own-sound={state === "ready" ? true : undefined}
-        onClick={() => {
-          if (state !== "ready") return void speak(message);
-          playPop();
-          setPrize(null);
-          setOpen(true);
-        }}
+        onClick={press}
         className="tilt-3d block-3d flex w-full items-center gap-3 rounded-3xl px-3.5 py-2.5 text-left text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         style={{ "--block": COLOR } as CSSProperties}
       >
@@ -75,6 +113,7 @@ export function SurpriseBox({ showBookLink = true }: { showBookLink?: boolean })
           </span>
         )}
       </button>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         {open && prize && <ConfettiOverlay />}

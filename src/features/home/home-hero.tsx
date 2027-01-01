@@ -1,8 +1,6 @@
 import { LevelBadge } from "@/components/shared/level-badge";
 import { StreakFlameBadge } from "@/components/shared/streak-flame-badge";
-import { BrainGymCard, DailyChallengeCard } from "./feature-cards";
-import { SurpriseBox } from "@/features/stickers/surprise-box";
-import { PetCard } from "./pet-card";
+import { AdventurePath } from "@/features/adventure/adventure-path";
 
 /** Intrinsic size of the banner artwork (`public/images/banner-*.webp`,
  * resized from `public/images/produce/banner.png`). Passed as the `<img>`'s
@@ -48,17 +46,12 @@ export function HomeHero() {
           className="block h-auto w-full"
         />
       </div>
-      <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap gap-2">
-        <LevelBadge />
-        <StreakFlameBadge />
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-        <PetCard />
-        <SurpriseBox />
-        <DailyChallengeCard />
-        <BrainGymCard />
-      </div>
+      <div className="flex flex-col gap-3.5">
+        <div className="flex flex-wrap gap-2">
+          <LevelBadge />
+          <StreakFlameBadge />
+        </div>
+        <AdventurePath />
       </div>
     </section>
   );

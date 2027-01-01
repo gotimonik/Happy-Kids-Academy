@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { localDateKey } from "@/lib/date/local-date-key";
 import { nextSticker, type Sticker } from "@/lib/stickers/albums";
-import { useTodaysActivity } from "./activity-store";
+import { ACTIVITY_KINDS, useTodaysActivity } from "./activity-store";
 import { useProgressStore } from "./progress-store";
 
 const BOX_COINS = 5;
@@ -51,13 +51,15 @@ export const useStickerStore = create<StickerStore>()(
 
 export type BoxState = "locked" | "ready" | "opened";
 
-/** Today's box: locked until something is finished, then ready, then opened until tomorrow. */
+/** Today's box: locked until the next one is earned, ready to open, or all opened until tomorrow. */
 export function useBoxState(): BoxState {
   const activity = useTodaysActivity();
   const openedDay = useStickerStore((state) => state.openedDay);
   const openedCount = useStickerStore((state) => state.openedCount);
   const openedToday = openedDay === localDateKey() ? openedCount : 0;
-  const earned = Object.values(activity).some((list) => list.length > 0) ? 1 : 0;
+  // One box for finishing anything at all, and a second for the whole of Today's Adventure.
+  const kindsDone = ACTIVITY_KINDS.filter((kind) => (activity[kind]?.length ?? 0) > 0).length;
+  const earned = kindsDone === 0 ? 0 : kindsDone < ACTIVITY_KINDS.length ? 1 : 2;
   if (openedToday < earned) return "ready";
-  return earned === 0 ? "locked" : "opened";
+  return earned === 2 ? "opened" : "locked";
 }

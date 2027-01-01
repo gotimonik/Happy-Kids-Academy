@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { CategoryGrid } from "@/features/home/category-grid";
 import { HomeHero } from "@/features/home/home-hero";
 import { InstallAppBanner } from "@/features/home/install-app-banner";
+import { MyCorner } from "@/features/home/my-corner";
 import { StreakWelcomeModal } from "@/features/home/streak-welcome-modal";
 import { websiteJsonLd } from "@/lib/seo/json-ld";
 
@@ -18,6 +19,7 @@ export default function HomePage() {
       <JsonLd data={websiteJsonLd()} />
       <StreakWelcomeModal />
       <HomeHero />
+      <MyCorner />
       <InstallAppBanner />
       <CategoryGrid />
     </div>
