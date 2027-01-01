@@ -14,8 +14,8 @@ export function MyCorner() {
   const stickers = useStickerStore((state) => state.stickers.length);
 
   return (
-    <section className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-      <div className="col-span-2">
+    <section className="grid auto-rows-fr grid-cols-2 gap-4 lg:grid-cols-3">
+      <div className="col-span-2 lg:col-span-1">
         <PetCard />
       </div>
       <div>

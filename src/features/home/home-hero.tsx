@@ -26,11 +26,11 @@ const BANNER_HEIGHT = 877;
  */
 export function HomeHero() {
   return (
-    <section aria-labelledby="home-hero-title" className="grid items-center gap-x-5 gap-y-4 lg:grid-cols-[1.35fr_1fr]">
+    <section aria-labelledby="home-hero-title" className="grid gap-4 lg:grid-cols-[1.45fr_1fr] min-[72.5rem]:grid-cols-[1.25fr_1fr]">
       <h1 id="home-hero-title" className="sr-only">
         Happy Kids Academy
       </h1>
-      <div className="panel-3d overflow-hidden rounded-3xl border-4 border-white">
+      <div className="panel-3d overflow-hidden rounded-3xl border-4 border-white lg:h-56 min-[72.5rem]:h-60">
         {/* Plain <img>: `output: "export"` has no image optimizer, so
             next/image would add nothing here; srcSet does the sizing. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -45,18 +45,18 @@ export function HomeHero() {
           alt="Happy Kids Academy — Learn, play and grow every day! Alphabet and phonics, numbers and counting, colors and shapes, animals and words, puzzles and games. Fun and interactive learning for kids."
           fetchPriority="high"
           decoding="async"
-          className="block h-auto w-full"
+          // Beside the adventure card it fills the row, so both are the same height.
+          className="block h-auto w-full lg:h-full lg:object-cover"
         />
       </div>
-      <div className="flex flex-col gap-3.5">
-        <div className="flex flex-wrap gap-2">
-          <ChildChip />
-          <LevelBadge />
-          <StreakFlameBadge />
-          <ThemeBadge />
-        </div>
-        <AdventurePath />
+      {/* One row of badges: under the banner on phones, across the top from `lg`. */}
+      <div className="flex flex-wrap gap-2 lg:order-first lg:col-span-2">
+        <ChildChip />
+        <LevelBadge />
+        <StreakFlameBadge />
+        <ThemeBadge />
       </div>
+      <AdventurePath />
     </section>
   );
 }

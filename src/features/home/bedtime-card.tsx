@@ -11,7 +11,7 @@ export function BedtimeCard() {
   const t = useTranslation();
   const evening = useOnDevice(isStoryTime, false);
   return (
-    <div className={cn("col-span-2", evening && "order-first")}>
+    <div className={cn("col-span-2 lg:col-span-1", evening && "order-first")}>
       <FeatureCard
         href="/bedtime"
         art="🌙"

@@ -24,7 +24,7 @@ function SideNavSkeleton() {
     <nav
       aria-busy="true"
       aria-label="Loading menu"
-      className="sticky top-24 hidden h-fit w-48 shrink-0 flex-col gap-1 panel-3d rounded-3xl p-2.5 md:flex"
+      className="sticky top-21 hidden h-fit w-48 shrink-0 flex-col gap-1 panel-3d rounded-3xl p-2.5 md:flex"
     >
       <div className="flex items-center gap-1.5 px-3 pb-2 pt-1">
         <Skeleton className="size-3.5 rounded-full" />
@@ -55,7 +55,7 @@ export function SideNav() {
   return (
     <nav
       aria-label="Primary"
-      className="sticky top-24 hidden h-fit w-48 shrink-0 flex-col gap-1 panel-3d rounded-3xl p-2.5 md:flex"
+      className="sticky top-21 hidden h-fit w-48 shrink-0 flex-col gap-1 panel-3d rounded-3xl p-2.5 md:flex"
     >
       <div className="flex items-center gap-1.5 px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
         <Sparkle className="size-3.5" aria-hidden="true" />

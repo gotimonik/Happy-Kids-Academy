@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Emoji } from "@/components/shared/emoji";
 import { StaticLink as Link } from "@/components/shared/static-link";
 import { todaysWorkout } from "@/lib/brain/brain-games";
@@ -21,7 +21,7 @@ export function FeatureCard({
   done,
 }: {
   href: string;
-  art: string;
+  art: ReactNode;
   color: string;
   title: string;
   subtitle: string;
@@ -31,23 +31,25 @@ export function FeatureCard({
   return (
     <Link
       href={href}
-      className="tilt-3d block-3d flex h-full min-h-18 items-center gap-2.5 rounded-3xl px-3 py-2.5 text-white"
+      className="tilt-3d block-3d relative flex h-full min-h-20 items-center gap-3 rounded-3xl px-3 py-2.5 text-white"
       style={{ "--block": color } as CSSProperties}
     >
-      <span aria-hidden="true" className="float-3d text-[2.75rem] leading-none">
-        <Emoji className="drop-3d">{art}</Emoji>
+      {/* The same box for every picture, so the titles line up down the page. */}
+      <span aria-hidden="true" className="float-3d flex w-12 shrink-0 justify-center text-5xl leading-none">
+        {typeof art === "string" ? <Emoji className="drop-3d">{art}</Emoji> : art}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-display text-base font-bold leading-tight sm:text-lg">{title}</span>
-        <span className="block text-xs font-bold text-white/90 sm:text-sm">{subtitle}</span>
+        <span className="block text-xs font-bold leading-snug text-white/90 sm:text-sm">{subtitle}</span>
       </span>
       {done && (
+        // On the corner, where it doesn't squeeze the words.
         <span
           aria-hidden="true"
-          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white"
+          className="absolute -right-1.5 -top-1.5 flex size-7 items-center justify-center rounded-full border-2 border-current bg-white shadow-md"
           style={{ color }}
         >
-          <Check className="size-5" strokeWidth={4} />
+          <Check className="size-4" strokeWidth={4} />
         </span>
       )}
     </Link>

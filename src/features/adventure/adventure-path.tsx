@@ -31,14 +31,14 @@ export function AdventurePath() {
   const t = useTranslation();
 
   // The stops depend on the child's own date, which the pre-built page can't know.
-  if (!activityHydrated || !petHydrated) return <Skeleton className="h-[11.5rem] rounded-3xl" />;
+  if (!activityHydrated || !petHydrated) return <Skeleton className="h-52 rounded-3xl lg:h-auto" />;
 
   const stops = adventureFor(localDateKey());
   const isDone = (kind: (typeof stops)[number]["kind"]) => (today[kind]?.length ?? 0) > 0;
   const next = stops.find((stop) => !isDone(stop.kind));
 
   return (
-    <section aria-labelledby="adventure-heading" className="panel-3d flex flex-col gap-3 rounded-3xl p-4">
+    <section aria-labelledby="adventure-heading" className="panel-3d flex flex-col justify-between gap-3 rounded-3xl p-4">
       <h2 id="adventure-heading" className="text-center font-display text-xl font-bold leading-tight">
         {next ? t("adventure.title") : t("adventure.done")}
       </h2>
