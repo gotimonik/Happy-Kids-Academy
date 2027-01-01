@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { addDays, localDateKey } from "@/lib/date/local-date-key";
 import { ACTIVE_DATES_WINDOW, INITIAL_STREAK, STREAK_MILESTONES, type StreakState } from "@/types/streak";
 import { useProgressStore } from "./progress-store";
@@ -83,7 +84,7 @@ export const useStreakStore = create<StreakStore>()(
       resetAll: () => set({ ...INITIAL_STREAK, celebratingMilestone: null }),
     }),
     {
-      name: "hka-streak",
+      ...childStorage("hka-streak"),
       // `celebratingMilestone` is intentionally left out — see its doc above.
       partialize: (state) => ({
         currentStreak: state.currentStreak,

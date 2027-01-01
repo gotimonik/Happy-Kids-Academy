@@ -2,6 +2,7 @@
 
 import { Award, Clock, Coins, ListChecks, Star, Target } from "lucide-react";
 import { categories } from "@/data/categories";
+import { ChildChip } from "@/features/children/child-chip";
 import { BrainSkillsCard } from "@/features/brain/brain-skills-card";
 import { RewardStatCard } from "@/features/rewards/reward-stat-card";
 import { Skeleton } from "@/components/shared/skeleton-card";
@@ -55,7 +56,10 @@ export function ParentDashboard() {
     <div className="flex flex-col gap-4">
       <ParentLinks />
 
-      <h2 className="font-display text-2xl font-bold">Learning summary</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-2xl font-bold">Learning summary</h2>
+        <ChildChip />
+      </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <RewardStatCard

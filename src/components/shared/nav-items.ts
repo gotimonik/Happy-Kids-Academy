@@ -12,7 +12,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { href: "/", labelKey: "nav.home", art: "🏠", color: "#6C5CE7", alsoActiveOn: ["/learn", "/brain", "/pet", "/stickers", "/world", "/bedtime", "/quiz", "/daily-challenge"] },
+  { href: "/", labelKey: "nav.home", art: "🏠", color: "#6C5CE7", alsoActiveOn: ["/learn", "/brain", "/pet", "/stickers", "/world", "/bedtime", "/children", "/quiz", "/daily-challenge"] },
   { href: "/games", labelKey: "nav.games", art: "🎮", color: "#E5533D" },
   { href: "/rewards", labelKey: "nav.rewards", art: "🏆", color: "#D97706" },
   {

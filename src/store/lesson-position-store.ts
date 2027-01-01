@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import type { CategorySlug } from "@/types/category";
 
 interface LessonPositionStore {
@@ -18,6 +19,6 @@ export const useLessonPositionStore = create<LessonPositionStore>()(
       setPosition: (category, index) => set((state) => ({ positions: { ...state.positions, [category]: index } })),
       resetAll: () => set({ positions: {} }),
     }),
-    { name: "hka-lesson-position" },
+    { ...childStorage("hka-lesson-position") },
   ),
 );

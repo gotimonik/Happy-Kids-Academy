@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { localDateKey } from "@/lib/date/local-date-key";
 import { themeFor } from "@/lib/themes/themes";
 import { nextSticker, type Sticker } from "@/lib/stickers/albums";
@@ -46,7 +47,7 @@ export const useStickerStore = create<StickerStore>()(
       },
       resetAll: () => set({ ...INITIAL }),
     }),
-    { name: "hka-stickers" },
+    { ...childStorage("hka-stickers") },
   ),
 );
 

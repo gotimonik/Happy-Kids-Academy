@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { localDateKey } from "@/lib/date/local-date-key";
 
 /** The three kinds of thing a child can do, matching the stops in Today's Adventure. */
@@ -39,7 +40,7 @@ export const useActivityStore = create<ActivityStore>()(
       },
       resetAll: () => set({ ...INITIAL }),
     }),
-    { name: "hka-activity" },
+    { ...childStorage("hka-activity") },
   ),
 );
 

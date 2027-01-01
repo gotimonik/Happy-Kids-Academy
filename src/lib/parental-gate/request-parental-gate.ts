@@ -5,8 +5,8 @@ import { Capacitor } from "@capacitor/core";
  * that leaves the app — links out, the share sheet, the App Store — to sit
  * behind a "parental gate": a check a grown-up can pass but a young child
  * can't. This is that check, for the iOS app only (Android and the website
- * resolve straight to `true`). The one exception is erasing progress, which
- * asks on every platform.
+ * resolve straight to `true`). Erasing progress and grown-ups' settings ask
+ * on every platform.
  *
  * Call it right before the action and only continue on `true`:
  *
@@ -18,8 +18,8 @@ import { Capacitor } from "@capacitor/core";
 export const PARENTAL_GATE_EVENT = "hka:parental-gate";
 
 export interface ParentalGateRequest {
-  /** What the grown-up is approving. "leave" opens something outside the app; "erase" deletes the child's progress. */
-  reason: "leave" | "erase";
+  /** What the grown-up is approving. "leave" opens something outside the app; "erase" deletes the child's progress; "settings" changes something only grown-ups should. */
+  reason: "leave" | "erase" | "settings";
   resolve: (passed: boolean) => void;
 }
 

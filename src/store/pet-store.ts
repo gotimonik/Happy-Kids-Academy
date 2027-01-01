@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import type { ShopItem } from "@/lib/pet/pets";
 import { useActivityStore } from "./activity-store";
 import { useProgressStore } from "./progress-store";
@@ -53,6 +54,6 @@ export const usePetStore = create<PetStore>()(
       },
       resetAll: () => set({ ...INITIAL }),
     }),
-    { name: "hka-pet" },
+    { ...childStorage("hka-pet") },
   ),
 );

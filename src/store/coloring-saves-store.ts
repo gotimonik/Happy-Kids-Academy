@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { INITIAL_COLORING_GALLERY, type ColoringGalleryState, type SavedColoring } from "@/types/coloring";
 
 interface ColoringGalleryActions {
@@ -77,7 +78,7 @@ export const useColoringSavesStore = create<ColoringGalleryStore>()(
         set((state) => ({ colorings: state.colorings.filter((coloring) => coloring.id !== id) })),
     }),
     {
-      name: "hka-colorings",
+      ...childStorage("hka-colorings"),
     },
   ),
 );

@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { nextLevel, todaysWorkout, type BrainGameId } from "@/lib/brain/brain-games";
 import { localDateKey } from "@/lib/date/local-date-key";
 import { useActivityStore } from "./activity-store";
@@ -62,7 +63,7 @@ export const useBrainStore = create<BrainStore>()(
       },
       resetAll: () => set({ ...INITIAL }),
     }),
-    { name: "hka-brain" },
+    { ...childStorage("hka-brain") },
   ),
 );
 

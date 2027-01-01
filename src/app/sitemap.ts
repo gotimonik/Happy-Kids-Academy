@@ -18,6 +18,7 @@ const STATIC_ROUTES = [
   "/stickers",
   "/world",
   "/bedtime",
+  "/children",
   "/rewards",
   "/progress",
   "/parents",

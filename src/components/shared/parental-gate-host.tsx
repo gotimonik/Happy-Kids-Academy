@@ -135,7 +135,9 @@ export function ParentalGateHost() {
             <DialogDescription>
               {pending?.reason === "erase"
                 ? "This deletes stars and progress. To continue, a grown-up needs to answer:"
-                : "This leaves the app. To continue, a grown-up needs to answer:"}
+                : pending?.reason === "settings"
+                  ? "This is a setting for grown-ups. To continue, please answer:"
+                  : "This leaves the app. To continue, a grown-up needs to answer:"}
             </DialogDescription>
           </DialogHeader>
 

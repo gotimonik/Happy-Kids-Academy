@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import type { ShopItem } from "@/lib/pet/pets";
 import { clampToWorld, MAX_PLACED } from "@/lib/world/world-items";
 import { useProgressStore } from "./progress-store";
@@ -59,6 +60,6 @@ export const useWorldStore = create<WorldStore>()(
         }),
       resetAll: () => set({ ...INITIAL }),
     }),
-    { name: "hka-world" },
+    { ...childStorage("hka-world") },
   ),
 );

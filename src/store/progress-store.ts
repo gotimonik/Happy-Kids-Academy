@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { childStorage } from "@/lib/children/child-storage";
 import { starsForRatio } from "@/lib/scoring";
 import type { CategorySlug } from "@/types/category";
 import { INITIAL_PROGRESS, type ProgressState } from "@/types/progress";
@@ -59,7 +60,7 @@ export const useProgressStore = create<ProgressStore>()(
       resetProgress: () => set(() => ({ ...INITIAL_PROGRESS })),
     }),
     {
-      name: "hka-progress",
+      ...childStorage("hka-progress"),
       partialize: (state) => ({
         starsByCategory: state.starsByCategory,
         bestScoreByCategory: state.bestScoreByCategory,

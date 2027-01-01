@@ -1,5 +1,6 @@
 import { LevelBadge } from "@/components/shared/level-badge";
 import { StreakFlameBadge } from "@/components/shared/streak-flame-badge";
+import { ChildChip } from "@/features/children/child-chip";
 import { ThemeBadge } from "./theme-badge";
 import { AdventurePath } from "@/features/adventure/adventure-path";
 
@@ -49,6 +50,7 @@ export function HomeHero() {
       </div>
       <div className="flex flex-col gap-3.5">
         <div className="flex flex-wrap gap-2">
+          <ChildChip />
           <LevelBadge />
           <StreakFlameBadge />
           <ThemeBadge />
