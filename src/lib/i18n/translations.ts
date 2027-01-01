@@ -35,6 +35,20 @@ const en = {
   "quiz.tryAgain": "Good try! Pick another one.",
   "parents.tools": "For grown-ups",
 
+  "brain.title": "Brain Gym",
+  "brain.subtitle": "Think and play!",
+  "brain.level": "Level {level}",
+  "brain.levelUp": "Level {level}!",
+  "brain.todaysWorkout": "Today's workout",
+  "brain.workoutBonus": "Finish all 3 for +{count} coins!",
+  "brain.workoutDone": "Workout done!",
+  "brain.comeBack": "Come back tomorrow for a new one",
+  "brain.ready": "I'm ready!",
+  "brain.lookAgain": "Look again",
+  "brain.look": "Look!",
+  "brain.yourTurn": "Your turn!",
+  "brain.tryAgain": "Good try! Have another go.",
+
   "nav.home": "Home",
   "nav.games": "Games",
   "nav.rewards": "Rewards",
@@ -49,7 +63,7 @@ const en = {
   "settings.tapToReset": "Tap to reset",
   "settings.resetConfirmTitle": "Reset all progress?",
   "settings.resetConfirmDescription":
-    "This clears stars, coins, badges, lesson history, your daily streak, Daily Challenge progress, and writing practice progress. Language and sound settings are kept. This cannot be undone.",
+    "This clears stars, coins, badges, lesson history, your daily streak, Daily Challenge and Brain Gym progress, and writing practice progress. Language and sound settings are kept. This cannot be undone.",
   "settings.resetConfirmButton": "Reset progress",
   "settings.offlineNote": "This app works fully offline once loaded.",
 
@@ -163,6 +177,20 @@ const gu: Record<TranslationKey, string> = {
   "quiz.tryAgain": "સરસ પ્રયાસ! બીજો પસંદ કરો.",
   "parents.tools": "વાલીઓ માટે",
 
+  "brain.title": "મગજની કસરત",
+  "brain.subtitle": "વિચારો અને રમો!",
+  "brain.level": "સ્તર {level}",
+  "brain.levelUp": "સ્તર {level}!",
+  "brain.todaysWorkout": "આજની કસરત",
+  "brain.workoutBonus": "ત્રણેય પૂરી કરો, +{count} સિક્કા!",
+  "brain.workoutDone": "કસરત પૂરી!",
+  "brain.comeBack": "નવી કસરત માટે કાલે આવો",
+  "brain.ready": "હું તૈયાર છું!",
+  "brain.lookAgain": "ફરી જુઓ",
+  "brain.look": "જુઓ!",
+  "brain.yourTurn": "તમારો વારો!",
+  "brain.tryAgain": "સરસ પ્રયાસ! ફરી કરો.",
+
   "nav.home": "ઘર",
   "nav.games": "રમતો",
   "nav.rewards": "ઈનામો",
@@ -177,7 +205,7 @@ const gu: Record<TranslationKey, string> = {
   "settings.tapToReset": "રીસેટ કરવા માટે ટેપ કરો",
   "settings.resetConfirmTitle": "શું બધી પ્રગતિ રીસેટ કરવી છે?",
   "settings.resetConfirmDescription":
-    "આ સ્ટાર્સ, કોઈન્સ, બેજ, પાઠનો ઇતિહાસ, તમારી દૈનિક સ્ટ્રીક, ડેઇલી ચેલેન્જની પ્રગતિ અને લેખન અભ્યાસની પ્રગતિ સાફ કરે છે. ભાષા અને સાઉન્ડ સેટિંગ્સ રહેશે. આ પરત કરી શકાશે નહીં.",
+    "આ સ્ટાર્સ, કોઈન્સ, બેજ, પાઠનો ઇતિહાસ, તમારી દૈનિક સ્ટ્રીક, ડેઇલી ચેલેન્જ અને મગજની કસરતની પ્રગતિ અને લેખન અભ્યાસની પ્રગતિ સાફ કરે છે. ભાષા અને સાઉન્ડ સેટિંગ્સ રહેશે. આ પરત કરી શકાશે નહીં.",
   "settings.resetConfirmButton": "પ્રગતિ રીસેટ કરો",
   "settings.offlineNote": "આ એપ લોડ થયા પછી સંપૂર્ણપણે ઓફલાઇન કામ કરે છે.",
 
@@ -289,6 +317,20 @@ const hi: Record<TranslationKey, string> = {
   "quiz.tryAgain": "अच्छी कोशिश! दूसरा चुनें।",
   "parents.tools": "अभिभावकों के लिए",
 
+  "brain.title": "दिमाग़ी कसरत",
+  "brain.subtitle": "सोचो और खेलो!",
+  "brain.level": "स्तर {level}",
+  "brain.levelUp": "स्तर {level}!",
+  "brain.todaysWorkout": "आज की कसरत",
+  "brain.workoutBonus": "तीनों पूरे करो, +{count} सिक्के!",
+  "brain.workoutDone": "कसरत पूरी!",
+  "brain.comeBack": "नई कसरत के लिए कल आओ",
+  "brain.ready": "मैं तैयार हूँ!",
+  "brain.lookAgain": "फिर से देखो",
+  "brain.look": "देखो!",
+  "brain.yourTurn": "तुम्हारी बारी!",
+  "brain.tryAgain": "अच्छी कोशिश! फिर से करो।",
+
   "nav.home": "होम",
   "nav.games": "खेल",
   "nav.rewards": "पुरस्कार",
@@ -303,7 +345,7 @@ const hi: Record<TranslationKey, string> = {
   "settings.tapToReset": "रीसेट करने के लिए टैप करें",
   "settings.resetConfirmTitle": "क्या सारी प्रगति रीसेट करें?",
   "settings.resetConfirmDescription":
-    "यह स्टार्स, कॉइन्स, बैज, पाठ इतिहास, आपकी डेली स्ट्रीक, डेली चैलेंज की प्रगति और लेखन अभ्यास की प्रगति को मिटा देता है। भाषा और साउंड सेटिंग्स बनी रहेंगी। इसे पूर्ववत नहीं किया जा सकता।",
+    "यह स्टार्स, कॉइन्स, बैज, पाठ इतिहास, आपकी डेली स्ट्रीक, डेली चैलेंज और दिमाग़ी कसरत की प्रगति और लेखन अभ्यास की प्रगति को मिटा देता है। भाषा और साउंड सेटिंग्स बनी रहेंगी। इसे पूर्ववत नहीं किया जा सकता।",
   "settings.resetConfirmButton": "प्रगति रीसेट करें",
   "settings.offlineNote": "यह ऐप लोड होने के बाद पूरी तरह ऑफ़लाइन काम करता है।",
 

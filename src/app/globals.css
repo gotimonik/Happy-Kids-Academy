@@ -169,6 +169,13 @@
   }
 }
 
+/* The "time to look" bar in the memory puzzles. */
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
 /* A friendly "no, not that one" shake. */
 @keyframes wiggle {
   0%,

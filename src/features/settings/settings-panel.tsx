@@ -19,6 +19,7 @@ import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { cn } from "@/lib/utils";
 import { requestParentalGate } from "@/lib/parental-gate/request-parental-gate";
 import { trackEvent } from "@/lib/analytics/track-event";
+import { useBrainStore } from "@/store/brain-store";
 import { useLessonPositionStore } from "@/store/lesson-position-store";
 import { useProgressStore } from "@/store/progress-store";
 import { useSettingsStore } from "@/store/settings-store";
@@ -83,6 +84,7 @@ export function SettingsPanel() {
   const resetWritingPractice = useWritingPracticeStore((state) => state.resetAll);
   const resetStreak = useStreakStore((state) => state.resetAll);
   const resetDailyChallenge = useDailyChallengeStore((state) => state.resetAll);
+  const resetBrain = useBrainStore((state) => state.resetAll);
   const resetLessonPositions = useLessonPositionStore((state) => state.resetAll);
   const resetDailyPick = useDailyPickStore((state) => state.resetAll);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -185,6 +187,7 @@ export function SettingsPanel() {
                 resetDailyChallenge();
                 resetDailyPick();
                 resetLessonPositions();
+                resetBrain();
                 trackEvent("reset_progress");
                 setConfirmOpen(false);
               }}

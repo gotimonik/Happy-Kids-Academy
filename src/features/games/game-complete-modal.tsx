@@ -40,6 +40,7 @@ export function GameCompleteModal({
   onPlayAgain,
   accentColor = "var(--success)",
   celebrate = true,
+  more,
 }: {
   /** The game's own "finished" condition. */
   trigger: boolean;
@@ -51,6 +52,8 @@ export function GameCompleteModal({
   accentColor?: string;
   /** Skips the confetti burst — set false alongside a non-default `accentColor` for a losing ending, so it doesn't read as a celebration. */
   celebrate?: boolean;
+  /** Where the second button goes. Defaults to the Games list. */
+  more?: { href: string; label: string };
 }) {
   const [open, setOpen] = useState(false);
   const t = useTranslation();
@@ -102,7 +105,7 @@ export function GameCompleteModal({
           <div className="mt-4 flex flex-col gap-4">
             {playAgain}
             <Button asChild size="kid" variant="outline">
-              <StaticLink href="/games">{t("common.moreGames")}</StaticLink>
+              <StaticLink href={more?.href ?? "/games"}>{more?.label ?? t("common.moreGames")}</StaticLink>
             </Button>
           </div>
         </DialogContent>

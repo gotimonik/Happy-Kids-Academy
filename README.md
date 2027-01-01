@@ -46,7 +46,7 @@ src/
 │  ├─ ui/          # Reusable primitives: Button, Card, Dialog, Switch, Tabs, Tooltip…
 │  └─ shared/      # App chrome: header, nav, breadcrumbs, feedback toast, confetti…
 ├─ features/       # Feature-based modules: home, learn, quiz, games/*, rewards,
-│                    parent-dashboard, study-coach, settings, writing-practice
+│                    brain (Brain Gym puzzles), parent-dashboard, study-coach, settings, writing-practice
 ├─ data/categories/  # The 13 learning categories, ported from the Android source
 ├─ store/          # Zustand stores (progress, settings, study coach)
 ├─ lib/            # navigation (Back trail, titles), speech, audio (Web Audio effects), haptics,

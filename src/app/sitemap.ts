@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllCategorySlugs, getCategory } from "@/data/categories";
+import { BRAIN_GAMES } from "@/lib/brain/brain-games";
 import { GAME_REGISTRY } from "@/features/games/game-registry";
 
 export const dynamic = "force-static";
@@ -11,6 +12,7 @@ const STATIC_ROUTES = [
   "/quiz",
   "/daily-challenge",
   "/games",
+  "/brain",
   "/rewards",
   "/progress",
   "/parents",
@@ -58,5 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
-  return [...staticEntries, ...categoryEntries, ...gameEntries];
+  const brainEntries: MetadataRoute.Sitemap = BRAIN_GAMES.map((game) => ({
+    url: `${siteUrl}/brain/${game.id}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...categoryEntries, ...gameEntries, ...brainEntries];
 }

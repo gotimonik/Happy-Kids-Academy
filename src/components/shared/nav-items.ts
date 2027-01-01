@@ -13,7 +13,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { href: "/", labelKey: "nav.home", icon: Home, color: "#6C5CE7", alsoActiveOn: ["/learn", "/quiz", "/daily-challenge"] },
+  { href: "/", labelKey: "nav.home", icon: Home, color: "#6C5CE7", alsoActiveOn: ["/learn", "/brain", "/quiz", "/daily-challenge"] },
   { href: "/games", labelKey: "nav.games", icon: Gamepad2, color: "#E5533D" },
   { href: "/rewards", labelKey: "nav.rewards", icon: Trophy, color: "#D97706" },
   {

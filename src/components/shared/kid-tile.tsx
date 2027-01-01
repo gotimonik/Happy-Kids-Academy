@@ -17,6 +17,7 @@ export function KidTile({
   art,
   color,
   stars,
+  note,
   className,
 }: {
   href: string;
@@ -26,6 +27,8 @@ export function KidTile({
   color: string;
   /** 0–3 earned stars. Omit for tiles that don't collect stars. */
   stars?: number;
+  /** A short line under the title, e.g. "Level 3". */
+  note?: string;
   className?: string;
 }) {
   return (
@@ -46,6 +49,7 @@ export function KidTile({
         {art}
       </span>
       <span className="font-display text-xl font-bold leading-tight">{title}</span>
+      {note && <span className="rounded-full bg-black/20 px-3 py-0.5 text-sm font-extrabold">{note}</span>}
       {stars !== undefined && (
         <span className="flex gap-0.5" role="img" aria-label={`${stars} of 3 stars`}>
           {[0, 1, 2].map((i) => (

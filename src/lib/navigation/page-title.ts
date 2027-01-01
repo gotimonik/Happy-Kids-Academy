@@ -1,4 +1,5 @@
 import { GAME_REGISTRY } from "@/features/games/game-registry";
+import { getBrainGame } from "@/lib/brain/brain-games";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import type { CategorySlug } from "@/types/category";
 
@@ -22,6 +23,7 @@ const CATEGORY_TITLES: Record<CategorySlug, string> = {
 
 const TRANSLATED_TITLES: Record<string, TranslationKey> = {
   "/games": "nav.games",
+  "/brain": "brain.title",
   "/rewards": "nav.rewards",
   "/parents": "nav.parents",
   "/study-coach": "home.tile.coachTitle",
@@ -52,6 +54,8 @@ export function pageTitle(path: string, t: (key: TranslationKey) => string): str
   const learn = /^\/learn\/([^/]+)(?:\/([^/]+))?$/.exec(path);
   if (learn) return CATEGORY_TITLES[learn[1] as CategorySlug] ?? "";
 
+  if (path.startsWith("/brain/")) return getBrainGame(path.slice("/brain/".length))?.title ?? "";
+
   return PLAIN_TITLES[path] ?? GAME_REGISTRY.find((game) => game.href === path)?.title ?? "";
 }
 
@@ -62,7 +66,7 @@ export function pageTitle(path: string, t: (key: TranslationKey) => string): str
 export function isActivityRoute(path: string): boolean {
   return (
     /^\/learn\/[^/]+\/[^/]+$/.test(path) ||
-    /^\/games\/.+$/.test(path) ||
+    /^\/(games|brain)\/.+$/.test(path) ||
     path === "/quiz" ||
     path === "/daily-challenge"
   );

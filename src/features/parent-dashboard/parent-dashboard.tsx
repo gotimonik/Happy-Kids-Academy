@@ -2,6 +2,7 @@
 
 import { Award, Clock, Coins, ListChecks, Star, Target } from "lucide-react";
 import { categories } from "@/data/categories";
+import { BrainSkillsCard } from "@/features/brain/brain-skills-card";
 import { RewardStatCard } from "@/features/rewards/reward-stat-card";
 import { Skeleton } from "@/components/shared/skeleton-card";
 import { useStoreHydrated } from "@/lib/use-store-hydrated";
@@ -84,6 +85,8 @@ export function ParentDashboard() {
         <RewardStatCard icon={<Coins />} label="Coins earned" value={coins} accentColor="#E17055" />
         <RewardStatCard icon={<Award />} label="Badges" value={badges} accentColor="#6C5CE7" />
       </div>
+
+      <BrainSkillsCard />
 
       <StarsByCategoryChart />
 
