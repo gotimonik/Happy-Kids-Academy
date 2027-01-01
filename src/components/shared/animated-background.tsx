@@ -57,7 +57,7 @@ export function AnimatedBackground() {
         </svg>
       ))}
 
-      <span className="animate-balloon absolute left-[8%] top-[38%] text-5xl dark:opacity-60">
+      <span className="animate-balloon absolute left-[8%] top-[38%] text-5xl max-md:hidden dark:opacity-60">
         <Emoji>🎈</Emoji>
       </span>
 
@@ -68,7 +68,7 @@ export function AnimatedBackground() {
         {SCENERY.map((item, index) => (
           <span
             key={index}
-            className="animate-sway absolute origin-bottom leading-none dark:brightness-[0.35]"
+            className="animate-sway absolute origin-bottom leading-none max-md:opacity-50 dark:brightness-[0.35]"
             style={{ left: item.left, bottom: item.bottom, fontSize: item.size, animationDelay: `${index * -0.7}s` }}
           >
             <Emoji>{item.art}</Emoji>

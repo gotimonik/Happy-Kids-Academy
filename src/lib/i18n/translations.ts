@@ -150,6 +150,8 @@ const en = {
   "reminder.notAllowed": "Please allow notifications for this app in your phone's settings, then try again.",
   "reminder.failed": "That didn't work. Please try again.",
 
+  "home.corner": "My Corner",
+
   "nav.home": "Home",
   "nav.games": "Games",
   "nav.rewards": "Rewards",
@@ -392,6 +394,8 @@ const gu: Record<TranslationKey, string> = {
   "reminder.notAllowed": "ફોનના સેટિંગ્સમાં આ ઍપ માટે નોટિફિકેશન ચાલુ કરો, પછી ફરી પ્રયાસ કરો.",
   "reminder.failed": "તે ન થયું. ફરી પ્રયાસ કરો.",
 
+  "home.corner": "મારો ખૂણો",
+
   "nav.home": "ઘર",
   "nav.games": "રમતો",
   "nav.rewards": "ઈનામો",
@@ -631,6 +635,8 @@ const hi: Record<TranslationKey, string> = {
   "reminder.body": "क्या बच्चे के साथ थोड़ा सीखने का यह अच्छा समय है?",
   "reminder.notAllowed": "फ़ोन की सेटिंग में इस ऐप के नोटिफ़िकेशन चालू करें, फिर कोशिश करें।",
   "reminder.failed": "यह नहीं हो पाया। फिर कोशिश करें।",
+
+  "home.corner": "मेरा कोना",
 
   "nav.home": "होम",
   "nav.games": "खेल",

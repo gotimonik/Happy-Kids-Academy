@@ -15,7 +15,7 @@ export function ChildChip() {
     <Link
       href="/children"
       aria-label={`${name}. ${t("children.title")}`}
-      className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-bold text-primary shadow-sm active:scale-95"
+      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-bold text-primary shadow-sm active:scale-95"
     >
       <span aria-hidden="true" className="text-xl leading-none">
         <Emoji>{child.art}</Emoji>

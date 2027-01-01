@@ -31,19 +31,22 @@ export function AdventurePath() {
   const t = useTranslation();
 
   // The stops depend on the child's own date, which the pre-built page can't know.
-  if (!activityHydrated || !petHydrated) return <Skeleton className="h-52 rounded-3xl lg:h-auto" />;
+  if (!activityHydrated || !petHydrated) return <Skeleton className="h-44 rounded-3xl lg:h-auto" />;
 
   const stops = adventureFor(localDateKey());
   const isDone = (kind: (typeof stops)[number]["kind"]) => (today[kind]?.length ?? 0) > 0;
   const next = stops.find((stop) => !isDone(stop.kind));
 
   return (
-    <section aria-labelledby="adventure-heading" className="panel-3d flex flex-col justify-between gap-3 rounded-3xl p-4">
-      <h2 id="adventure-heading" className="text-center font-display text-xl font-bold leading-tight">
+    <section
+      aria-labelledby="adventure-heading"
+      className="panel-3d grid grid-cols-[1fr_auto] items-center gap-3 rounded-3xl p-4 lg:flex lg:flex-col lg:items-stretch lg:justify-between"
+    >
+      <h2 id="adventure-heading" className="font-display text-xl font-bold leading-tight lg:text-center">
         {next ? t("adventure.title") : t("adventure.done")}
       </h2>
 
-      <div className="flex items-start justify-between pt-3">
+      <div className="col-span-2 row-start-2 flex items-start justify-between pt-3">
         {stops.map((stop) => {
           const done = isDone(stop.kind);
           const isNext = stop === next;
@@ -59,7 +62,6 @@ export function AdventurePath() {
                   className={cn(
                     "block-3d flex size-13 items-center justify-center rounded-full text-[2rem] min-[360px]:size-14 leading-none",
                     isNext && "animate-breathe ring-4 ring-[#FFCF4D]",
-                    !isNext && !done && "opacity-75",
                   )}
                   style={{ "--block": stop.color } as CSSProperties}
                 >
@@ -92,7 +94,7 @@ export function AdventurePath() {
       </div>
 
       {next && (
-        <Button asChild accentColor={next.color}>
+        <Button asChild accentColor={next.color} className="col-start-2 row-start-1">
           <StaticLink href={next.href}>
             <Play className="size-5 fill-current" aria-hidden="true" />
             {t("adventure.go")}

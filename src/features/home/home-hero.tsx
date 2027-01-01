@@ -58,9 +58,12 @@ export function HomeHero() {
         />
       </div>
       {/* One row of badges: under the banner on phones, across the top from `lg`. */}
-      <div className="flex flex-wrap gap-2 lg:order-first lg:col-span-2">
+      <div className="flex min-w-0 gap-2 sm:flex-wrap lg:order-first lg:col-span-2">
         <ChildChip />
-        <LevelBadge />
+        {/* Phones have room for one row, and the stars are already in the top bar. */}
+        <span className="hidden sm:contents">
+          <LevelBadge />
+        </span>
         <StreakFlameBadge />
         <ThemeBadge />
       </div>

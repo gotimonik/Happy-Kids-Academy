@@ -10,7 +10,8 @@ import { useStreakStore } from "@/store/streak-store";
 import { LANGUAGE_LOCALES } from "@/types/settings";
 import { Skeleton } from "@/components/shared/skeleton-card";
 
-const STREAK_COLOR = "#FF7A45";
+/** Deep enough for white text to read clearly. */
+const STREAK_COLOR = "#CF3F1D";
 const WEEK_LENGTH = 7;
 
 function StreakCardSkeleton() {
@@ -72,7 +73,7 @@ export function StreakCard() {
           <p className="font-display text-3xl font-bold drop-shadow-sm">
             {t("streak.dayCount", { count: currentStreak })}
           </p>
-          <p className="mt-0.5 text-sm text-white/85">
+          <p className="mt-0.5 text-sm font-semibold text-white">
             {currentStreak > 0 ? t("streak.keepItUp") : t("streak.startToday")}
           </p>
         </div>
@@ -90,7 +91,7 @@ export function StreakCard() {
                 aria-hidden="true"
                 className={cn(
                   "flex size-8 items-center justify-center rounded-full text-xs font-bold sm:size-9",
-                  isActive ? "bg-white text-[#FF7A45]" : "bg-white/20 text-white/70",
+                  isActive ? "bg-white text-[#FF7A45]" : "bg-black/20 text-white",
                   isToday && !isActive && "ring-2 ring-white/70",
                 )}
               >
@@ -106,7 +107,7 @@ export function StreakCard() {
       </div>
 
       {longestStreak > currentStreak && (
-        <p className="relative mt-4 text-center text-xs font-semibold text-white/80">
+        <p className="relative mt-4 text-center text-xs font-semibold text-white">
           {t("streak.longestRecord", { count: longestStreak })}
         </p>
       )}
