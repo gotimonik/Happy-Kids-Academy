@@ -1,0 +1,124 @@
+"use client";
+
+import { Check, Lock } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+import { ConfettiOverlay } from "@/components/shared/confetti-overlay";
+import { Emoji } from "@/components/shared/emoji";
+import { StaticLink } from "@/components/shared/static-link";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { playFanfare, playPop } from "@/lib/audio/sounds";
+import { useTranslation } from "@/lib/i18n/use-translation";
+import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
+import { useStoreHydrated } from "@/lib/use-store-hydrated";
+import { cn } from "@/lib/utils";
+import { useActivityStore } from "@/store/activity-store";
+import { useBoxState, useStickerStore, type BoxPrize } from "@/store/sticker-store";
+
+const COLOR = "#00959B";
+
+/**
+ * The daily surprise box. Finishing any activity unlocks it; opening it
+ * gives a sticker the child doesn't have yet. Free, one a day, and the same
+ * kind of prize every time: a small thank-you, not a game of chance.
+ */
+export function SurpriseBox({ showBookLink = true }: { showBookLink?: boolean }) {
+  const stickersHydrated = useStoreHydrated(useStickerStore);
+  const activityHydrated = useStoreHydrated(useActivityStore);
+  const box = useBoxState();
+  const openBox = useStickerStore((state) => state.openBox);
+  const { speak } = useSpeechSynthesis();
+  const t = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [prize, setPrize] = useState<BoxPrize | null>(null);
+  const state = stickersHydrated && activityHydrated ? box : "locked";
+
+  const message = { locked: t("box.locked"), ready: t("box.ready"), opened: t("box.opened") }[state];
+
+  function unwrap() {
+    if (prize) return;
+    const won = openBox();
+    setPrize(won);
+    playPop();
+    playFanfare();
+    if (won.sticker) void speak(`${won.sticker.name}!`);
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        data-own-sound={state === "ready" ? true : undefined}
+        onClick={() => {
+          if (state !== "ready") return void speak(message);
+          playPop();
+          setPrize(null);
+          setOpen(true);
+        }}
+        className="tilt-3d block-3d flex w-full items-center gap-3 rounded-3xl px-3.5 py-2.5 text-left text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        style={{ "--block": COLOR } as CSSProperties}
+      >
+        <span aria-hidden="true" className={cn("text-5xl leading-none", state === "ready" ? "animate-box-shake" : "float-3d")}>
+          <Emoji className={cn("drop-3d", state === "locked" && "saturate-50")}>🎁</Emoji>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-lg font-bold leading-tight">{t("box.title")}</span>
+          <span className="block text-sm font-bold text-white/90">{message}</span>
+        </span>
+        {state !== "ready" && (
+          <span
+            aria-hidden="true"
+            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white"
+            style={{ color: COLOR }}
+          >
+            {state === "opened" ? <Check className="size-6" strokeWidth={3.5} /> : <Lock className="size-5" strokeWidth={3} />}
+          </span>
+        )}
+      </button>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        {open && prize && <ConfettiOverlay />}
+        <DialogContent aria-describedby={undefined} className="max-w-xs rounded-3xl text-center">
+          <DialogHeader className="items-center text-center sm:px-8 sm:text-center">
+            <DialogTitle className="text-2xl">
+              {prize ? (prize.sticker ? t("box.newSticker") : t("quiz.amazing")) : t("box.tapToOpen")}
+            </DialogTitle>
+          </DialogHeader>
+
+          {prize ? (
+            <div className="flex flex-col items-center gap-3">
+              <span className="animate-card-in flex size-44 items-center justify-center rounded-3xl bg-linear-to-b from-[#FFF6D6] to-[#FFE08A] text-9xl leading-none">
+                <Emoji className="drop-3d">{prize.sticker?.art ?? "🏆"}</Emoji>
+              </span>
+              {prize.sticker && <p className="font-display text-2xl font-bold">{prize.sticker.name}</p>}
+              <p className="text-base font-extrabold">
+                <Emoji>🪙</Emoji> +{prize.coins}
+              </p>
+              {showBookLink ? (
+                <Button asChild size="kid" accentColor={COLOR} className="w-full">
+                  <StaticLink href="/stickers">{t("stickers.open")}</StaticLink>
+                </Button>
+              ) : (
+                <Button type="button" size="kid" accentColor={COLOR} className="w-full" onClick={() => setOpen(false)}>
+                  {t("common.done")}
+                </Button>
+              )}
+            </div>
+          ) : (
+            <button
+              type="button"
+              data-own-sound
+              onClick={unwrap}
+              aria-label={t("box.tapToOpen")}
+              className="mx-auto block rounded-3xl p-4 text-[10rem] leading-none focus-visible:outline-2 focus-visible:outline-ring active:scale-90"
+            >
+              <span className="animate-box-shake block">
+                <Emoji className="drop-3d">🎁</Emoji>
+              </span>
+            </button>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

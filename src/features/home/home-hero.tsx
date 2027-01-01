@@ -1,6 +1,7 @@
 import { LevelBadge } from "@/components/shared/level-badge";
 import { StreakFlameBadge } from "@/components/shared/streak-flame-badge";
 import { BrainGymCard, DailyChallengeCard } from "./feature-cards";
+import { SurpriseBox } from "@/features/stickers/surprise-box";
 import { PetCard } from "./pet-card";
 
 /** Intrinsic size of the banner artwork (`public/images/banner-*.webp`,
@@ -54,6 +55,7 @@ export function HomeHero() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
         <PetCard />
+        <SurpriseBox />
         <DailyChallengeCard />
         <BrainGymCard />
       </div>

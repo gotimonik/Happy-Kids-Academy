@@ -5,6 +5,7 @@ import { useDailyPickStore } from "./daily-pick-store";
 import { useLessonPositionStore } from "./lesson-position-store";
 import { usePetStore } from "./pet-store";
 import { useProgressStore } from "./progress-store";
+import { useStickerStore } from "./sticker-store";
 import { useStreakStore } from "./streak-store";
 import { useWritingPracticeStore } from "./writing-practice-store";
 
@@ -19,4 +20,5 @@ export function resetChildProgress() {
   useBrainStore.getState().resetAll();
   useActivityStore.getState().resetAll();
   usePetStore.getState().resetAll();
+  useStickerStore.getState().resetAll();
 }

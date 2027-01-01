@@ -59,7 +59,7 @@ export function DailyChallengeCard() {
   return (
     <FeatureCard
       href="/daily-challenge"
-      art="🎁"
+      art="🎯"
       color="#E0358B"
       title={t("home.tile.dailyChallengeTitle")}
       subtitle={done ? t("home.dailyChallengeDone") : t("home.tile.dailyChallengeSubtitle")}
