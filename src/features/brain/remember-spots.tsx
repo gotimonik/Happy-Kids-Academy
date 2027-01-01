@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Emoji } from "@/components/shared/emoji";
+import { useEffect, useState, type CSSProperties } from "react";
 import { playNote } from "@/lib/audio/sounds";
 import type { BrainGameDefinition } from "@/lib/brain/brain-games";
 import { makeSpots, type SpotsPuzzle } from "@/lib/brain/puzzles";
@@ -46,12 +47,12 @@ function SpotsRound({ puzzle, rounds, color }: { puzzle: SpotsPuzzle; rounds: Br
 
   return (
     <>
-      <p className="text-center font-display text-3xl font-bold" aria-live="polite">
-        {showing ? `👀 ${t("brain.look")}` : `👆 ${t("brain.yourTurn")}`}
+      <p className="text-center font-display text-2xl font-bold" aria-live="polite">
+        <Emoji>{showing ? `👀 ${t("brain.look")}` : `👆 ${t("brain.yourTurn")}`}</Emoji>
       </p>
       <div
         data-own-sound
-        className="grid gap-3"
+        className="stagger-in mx-auto grid w-full max-w-72 gap-3"
         style={{ gridTemplateColumns: `repeat(${puzzle.size}, minmax(0, 1fr))` }}
       >
         {Array.from({ length: puzzle.size * puzzle.size }, (_, cell) => {
@@ -63,13 +64,15 @@ function SpotsRound({ puzzle, rounds, color }: { puzzle: SpotsPuzzle; rounds: Br
               aria-label={lit ? `Spot ${cell + 1}, star` : `Spot ${cell + 1}`}
               onClick={() => tap(cell)}
               className={cn(
-                "flex aspect-square items-center justify-center rounded-3xl text-6xl leading-none shadow-[0_5px_0_0_rgba(30,40,90,0.25)] transition-transform active:scale-95",
+                "flex aspect-square items-center justify-center tilt-3d block-3d rounded-2xl text-5xl leading-none",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 wrong === cell && "animate-wiggle",
               )}
-              style={{ backgroundColor: wrong === cell ? "#E8740C" : lit ? "#FFF1B8" : color }}
+              style={{ "--block": wrong === cell ? "#E8740C" : lit ? "#FFE9A0" : color } as CSSProperties}
             >
-              {lit && <span className="animate-pop">⭐</span>}
+              {lit && <span className="animate-pop">
+                  <Emoji className="drop-3d">⭐</Emoji>
+                </span>}
             </button>
           );
         })}

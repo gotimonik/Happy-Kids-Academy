@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { BrainGameDefinition } from "@/lib/brain/brain-games";
@@ -43,7 +44,7 @@ export function OddOneOut({ game }: { game: BrainGameDefinition }) {
     <BrainBoard game={game} rounds={rounds}>
       <div
         key={rounds.roundKey}
-        className="animate-pop grid gap-3"
+        className={cn("stagger-in mx-auto grid w-full gap-3", columns === 2 ? "max-w-64" : "max-w-80")}
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
         {tiles.map((picture, index) => (
@@ -52,9 +53,9 @@ export function OddOneOut({ game }: { game: BrainGameDefinition }) {
             label={picture}
             mark={markFor(index)}
             onSelect={() => tap(index, index === oddIndex)}
-            className={columns === 2 ? "text-8xl" : columns === 3 ? "text-6xl" : "text-5xl"}
+            className={columns === 2 ? "text-7xl" : columns === 3 ? "text-5xl" : "text-4xl"}
           >
-            {picture}
+            <Emoji className="drop-3d">{picture}</Emoji>
           </PictureTile>
         ))}
       </div>
@@ -64,10 +65,10 @@ export function OddOneOut({ game }: { game: BrainGameDefinition }) {
 
 function PictureShelf({ pictures }: { pictures: readonly string[] }) {
   return (
-    <div className="flex min-h-52 flex-wrap content-center items-center justify-center gap-x-4 gap-y-3 rounded-[2rem] bg-card p-4 text-6xl leading-none">
+    <div className="stagger-in panel-3d flex min-h-40 flex-wrap content-center items-center justify-center gap-x-4 gap-y-3 rounded-3xl p-4 text-5xl leading-none">
       {pictures.map((picture) => (
-        <span key={picture} className="animate-pop">
-          {picture}
+        <span key={picture}>
+          <Emoji className="drop-3d">{picture}</Emoji>
         </span>
       ))}
     </div>
@@ -90,7 +91,7 @@ function MissingRound({ puzzle, rounds, color }: { puzzle: MissingPuzzle; rounds
       <>
         <PictureShelf pictures={puzzle.shown} />
         {/* A draining bar instead of a countdown number: no reading needed. */}
-        <div className="h-4 overflow-hidden rounded-full bg-card" aria-hidden="true">
+        <div className="h-3 overflow-hidden rounded-full bg-card" aria-hidden="true">
           <div
             className="h-full origin-left rounded-full"
             style={{ backgroundColor: color, animation: `drain ${puzzle.lookMs}ms linear forwards` }}
@@ -106,16 +107,16 @@ function MissingRound({ puzzle, rounds, color }: { puzzle: MissingPuzzle; rounds
   return (
     <>
       <PictureShelf pictures={puzzle.remaining} />
-      <div className="grid grid-cols-3 gap-3">
+      <div className="stagger-in mx-auto grid w-full max-w-80 grid-cols-3 gap-3">
         {puzzle.options.map((picture) => (
           <PictureTile
             key={picture}
             label={picture}
             mark={markFor(picture)}
             onSelect={() => tap(picture, picture === puzzle.answer)}
-            className="text-6xl"
+            className="text-5xl"
           >
-            {picture}
+            <Emoji className="drop-3d">{picture}</Emoji>
           </PictureTile>
         ))}
       </div>
@@ -126,7 +127,7 @@ function MissingRound({ puzzle, rounds, color }: { puzzle: MissingPuzzle; rounds
         disabled={rounds.status !== "playing"}
         onClick={() => setLooking(true)}
       >
-        👀 {t("brain.lookAgain")}
+        <Emoji>👀</Emoji> {t("brain.lookAgain")}
       </Button>
     </>
   );
@@ -149,9 +150,11 @@ export function ShadowMatch({ game }: { game: BrainGameDefinition }) {
 
   return (
     <BrainBoard game={game} rounds={rounds}>
-      <div key={rounds.roundKey} className="animate-pop flex flex-col gap-4">
-        <div className="flex h-40 items-center justify-center rounded-[2rem] bg-card text-[6.5rem] leading-none">{picture}</div>
-        <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+      <div key={rounds.roundKey} className="flex flex-col gap-4">
+        <div className="animate-card-in panel-3d flex h-32 items-center justify-center rounded-3xl text-[5.5rem] leading-none">
+          <Emoji className="drop-3d">{picture}</Emoji>
+        </div>
+        <div className="stagger-in mx-auto grid w-full max-w-80 gap-3" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
           {options.map((option, index) => (
             <PictureTile
               key={option}
@@ -159,11 +162,11 @@ export function ShadowMatch({ game }: { game: BrainGameDefinition }) {
               mark={markFor(option)}
               onSelect={() => tap(option, option === picture)}
               // Always a light tile: a black shadow would vanish in dark mode.
-              className={cn("bg-[#EEF4FF]", columns === 2 ? "aspect-[4/3] text-7xl" : "text-6xl")}
+              className={cn("bg-[#EEF4FF]", columns === 2 ? "aspect-[4/3] text-6xl" : "text-5xl")}
             >
               {/* The shadow becomes the real picture once it's found. */}
               <span className={cn("transition-[filter] duration-300", markFor(option) !== "correct" && "opacity-80 brightness-0")}>
-                {option}
+                <Emoji>{option}</Emoji>
               </span>
             </PictureTile>
           ))}
@@ -181,32 +184,32 @@ export function WhatComesNext({ game }: { game: BrainGameDefinition }) {
 
   return (
     <BrainBoard game={game} rounds={rounds}>
-      <div key={rounds.roundKey} className="animate-pop flex flex-col gap-5">
-        <div className="flex min-h-44 flex-wrap content-center items-center justify-center gap-2 rounded-[2rem] bg-card p-4">
+      <div key={rounds.roundKey} className="flex flex-col gap-5">
+        <div className="animate-card-in panel-3d flex min-h-32 flex-wrap content-center items-center justify-center gap-1.5 rounded-3xl p-3">
           {sequence.map((picture, index) => (
             <span
               key={index}
               className={cn(
-                "flex size-14 items-center justify-center text-5xl leading-none",
-                picture === null && "size-16 rounded-2xl border-4 border-dashed font-display font-extrabold",
+                "flex size-11 items-center justify-center text-[2.6rem] leading-none",
+                picture === null && "size-12 rounded-xl border-[3px] border-dashed font-display font-extrabold",
                 picture === null && solved && "animate-pop border-solid",
               )}
               style={picture === null ? { borderColor: game.color, color: game.color } : undefined}
             >
-              {picture ?? (solved ? answer : "?")}
+              <Emoji>{picture ?? (solved ? answer : "?")}</Emoji>
             </span>
           ))}
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="stagger-in mx-auto grid w-full max-w-80 grid-cols-3 gap-3">
           {options.map((option) => (
             <PictureTile
               key={option}
               label={option}
               mark={markFor(option)}
               onSelect={() => tap(option, option === answer)}
-              className="text-6xl"
+              className="text-5xl"
             >
-              {option}
+              <Emoji className="drop-3d">{option}</Emoji>
             </PictureTile>
           ))}
         </div>

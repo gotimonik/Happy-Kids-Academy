@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useMemo, useState } from "react";
 import { Timer } from "lucide-react";
 import { FeedbackToast } from "@/components/shared/feedback-toast";
@@ -73,12 +74,12 @@ export function SpeedRoundGame() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       <div className="flex items-center justify-between text-sm font-bold">
-        <span className="text-lg font-extrabold">⭐ {score}</span>
+        <span className="text-lg font-extrabold"><Emoji>⭐</Emoji> {score}</span>
         <span
           className={cn(
-            "flex items-center gap-1.5 rounded-full px-4 py-1.5 text-lg text-white",
+            "flex items-center gap-1.5 rounded-full px-3 py-1 text-base text-white",
             isLowTime ? "bg-destructive animate-pulse" : "bg-[#EE6352]",
           )}
           aria-live="polite"
@@ -88,7 +89,7 @@ export function SpeedRoundGame() {
         </span>
       </div>
 
-      <div className="h-4 w-full overflow-hidden rounded-full bg-card">
+      <div className="h-3 w-full overflow-hidden rounded-full bg-card">
         <div
           className="h-full rounded-full bg-[#EE6352] transition-all duration-1000 ease-linear"
           style={{ width: `${(timeLeft / durationSeconds) * 100}%` }}

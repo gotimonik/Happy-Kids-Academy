@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { Emoji } from "@/components/shared/emoji";
+import { useEffect, type CSSProperties } from "react";
 import { trackEvent } from "@/lib/analytics/track-event";
 import { cn } from "@/lib/utils";
 import { GameCompleteModal } from "../game-complete-modal";
@@ -16,12 +17,12 @@ export function PuzzleGame() {
   }, [isComplete]);
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
-      <p className="text-center font-display text-2xl font-bold">
+    <div className="mx-auto flex w-full max-w-xs flex-col gap-4">
+      <p className="text-center font-display text-xl font-bold">
         Tap the numbers in order!
       </p>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="stagger-in grid grid-cols-3 gap-3.5">
         {tiles.map((value) => {
           const isDone = value < next;
           return (
@@ -29,17 +30,17 @@ export function PuzzleGame() {
               key={value}
               type="button"
               data-own-sound
-              style={!isDone && wrongTile !== value ? { backgroundColor: TILE_COLORS[value - 1] } : undefined}
+              style={!isDone && wrongTile !== value ? ({ "--block": TILE_COLORS[value - 1] } as CSSProperties) : undefined}
               onClick={() => select(value)}
               disabled={isDone}
               className={cn(
-                "flex aspect-square items-center justify-center rounded-3xl font-display text-6xl font-extrabold text-white transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-ring",
-                isDone && "scale-90 bg-success/25 text-success",
+                "flex aspect-square items-center justify-center rounded-2xl font-display text-5xl font-extrabold text-white focus-visible:outline-2 focus-visible:outline-ring",
+                isDone && "bg-white/50",
                 !isDone && wrongTile === value && "animate-wiggle bg-[#C2570C]",
-                !isDone && wrongTile !== value && "shadow-[0_6px_0_0_rgba(30,40,90,0.3)]",
+                !isDone && wrongTile !== value && "tilt-3d block-3d",
               )}
             >
-              {isDone ? "⭐" : value}
+              {isDone ? <Emoji>⭐</Emoji> : <span className="float-3d text-raised">{value}</span>}
             </button>
           );
         })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useEffect } from "react";
 import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -44,18 +45,18 @@ export function SoundSafariGame() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       <div className="flex items-center justify-between text-base font-extrabold">
         <span className="text-muted-foreground">
           Round {round + 1} / {totalRounds}
         </span>
-        <span className="text-lg">⭐ {score}</span>
+        <span className="text-lg"><Emoji>⭐</Emoji> {score}</span>
       </div>
 
-      <div className="flex flex-col items-center gap-4 rounded-[2rem] bg-card p-6 text-center shadow-[0_6px_0_0_rgba(40,80,130,0.14)]">
-        <p className="font-display text-2xl font-bold">Who says this?</p>
+      <div className="flex flex-col items-center gap-4 rounded-3xl panel-3d p-4 text-center">
+        <p className="font-display text-xl font-bold">Who says this?</p>
         <Button type="button" size="kid" data-own-sound accentColor={ACCENT} className="text-white hover:brightness-110" onClick={replay}>
-          <Volume2 className="size-8" aria-hidden="true" />
+          <Volume2 className="size-6" aria-hidden="true" />
           “{current.target.sound}”
         </Button>
       </div>
@@ -69,10 +70,12 @@ export function SoundSafariGame() {
             disabled={status !== "answering"}
             aria-label={item.label}
             className={cn(
-              "flex aspect-square flex-col items-center justify-center gap-1 rounded-3xl border-4 border-card bg-card text-6xl shadow-[0_4px_0_0_rgba(40,80,130,0.14)] active:scale-95 transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-60",
+              "flex aspect-square flex-col items-center justify-center gap-1 rounded-3xl border-[3px] border-transparent tilt-3d panel-3d text-6xl transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-60",
             )}
           >
-            <span aria-hidden="true">{item.icon}</span>
+            <span aria-hidden="true" className="float-3d">
+              <Emoji className="drop-3d">{item.icon ?? "🐾"}</Emoji>
+            </span>
           </button>
         ))}
       </div>

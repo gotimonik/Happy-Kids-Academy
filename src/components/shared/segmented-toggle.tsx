@@ -38,7 +38,7 @@ export function SegmentedToggle<T extends string>({
             onClick={() => onChange(option.value)}
             aria-pressed={isActive}
             className={cn(
-              "h-12 min-w-16 rounded-full px-5 text-xl font-extrabold transition-colors",
+              "h-9 min-w-14 rounded-full px-4 text-base font-extrabold transition-colors",
               isActive ? "text-white" : "text-muted-foreground",
             )}
             style={isActive ? { backgroundColor: color } : undefined}

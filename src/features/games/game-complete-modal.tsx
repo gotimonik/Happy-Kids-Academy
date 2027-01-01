@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useEffect, useState, type ReactNode } from "react";
 import { StaticLink } from "@/components/shared/static-link";
 import { playFanfare } from "@/lib/audio/sounds";
@@ -96,11 +97,11 @@ export function GameCompleteModal({
         {open && celebrate && <ConfettiOverlay />}
         <DialogContent className="rounded-[2rem] text-center">
           <DialogHeader className="items-center text-center sm:items-center sm:px-0 sm:text-center">
-            <span aria-hidden="true" className="animate-float text-8xl leading-none">
-              {celebrate ? "🏆" : "💪"}
+            <span aria-hidden="true" className="animate-float text-7xl leading-none">
+              <Emoji className="drop-3d">{celebrate ? "🏆" : "💪"}</Emoji>
             </span>
-            <DialogTitle className="text-3xl">{title}</DialogTitle>
-            {description && <DialogDescription className="text-base font-bold">{description}</DialogDescription>}
+            <DialogTitle className="text-2xl">{title}</DialogTitle>
+            {description && <DialogDescription className="text-sm font-bold">{description}</DialogDescription>}
           </DialogHeader>
           <div className="mt-4 flex flex-col gap-4">
             {playAgain}

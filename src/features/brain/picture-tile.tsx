@@ -28,7 +28,7 @@ export function PictureTile({
       disabled={disabled}
       onClick={onSelect}
       className={cn(
-        "flex aspect-square items-center justify-center rounded-3xl border-4 border-card bg-card leading-none shadow-[0_4px_0_0_rgba(40,80,130,0.16)] transition-transform active:scale-95",
+        "flex aspect-square items-center justify-center tilt-3d panel-3d rounded-2xl border-[3px] border-transparent leading-none",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         mark === "correct" && "scale-105 border-success",
         mark === "incorrect" && "animate-wiggle border-[#E8740C]",

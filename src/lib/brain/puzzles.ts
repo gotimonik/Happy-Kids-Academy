@@ -24,6 +24,11 @@ const NEAR_PAIRS = [
 /** Pictures with an outline of their own, so no two shadows look alike. */
 const SHADOW_PICTURES = ["🐘", "🦒", "🐇", "🐢", "🦋", "🐟", "🦆", "🚗", "✈️", "🚲", "⛵", "🍌", "🍍", "🍒", "🌵", "☂️", "🔑", "✂️", "🎸", "👖"] as const;
 
+/** Every picture a puzzle can show. */
+export const PUZZLE_PICTURES: readonly string[] = Array.from(
+  new Set([...ALL_PICTURES, ...NEAR_PAIRS.flat(), ...SHADOW_PICTURES, "⭐", "🐭", "🧀", "😋"]),
+);
+
 function pick<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)] as T;
 }

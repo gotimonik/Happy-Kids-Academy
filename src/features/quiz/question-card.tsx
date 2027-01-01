@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { Volume2 } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { promptKind, spokenQuestion } from "@/lib/quiz/spoken";
@@ -9,9 +10,9 @@ import type { QuizQuestion } from "@/types/quiz";
 /** Long questions need smaller type than a single letter or picture. */
 function promptSize(prompt: string): string {
   const length = Array.from(prompt).length;
-  if (length <= 3) return "text-8xl";
-  if (length <= 9) return "text-5xl";
-  return "text-3xl";
+  if (length <= 3) return "text-7xl";
+  if (length <= 9) return "text-4xl";
+  return "text-2xl";
 }
 
 /**
@@ -25,39 +26,39 @@ export function QuestionCard({ question, accentColor }: { question: QuizQuestion
   const kind = promptKind(question);
 
   return (
-    <div className="animate-pop relative flex min-h-48 flex-col items-center justify-center gap-3 rounded-[2rem] bg-card px-5 pb-5 pt-4 text-center shadow-[0_6px_0_0_rgba(40,80,130,0.14)]">
+    <div className="animate-card-in relative flex min-h-40 flex-col items-center justify-center gap-3 rounded-3xl panel-3d px-5 pb-5 pt-4 text-center">
       <button
         type="button"
         data-own-sound
         aria-label={t("quiz.listen")}
         onClick={() => void speak(spokenQuestion(question))}
-        className="absolute right-3 top-3 flex size-12 items-center justify-center rounded-full text-white transition-transform active:scale-90"
+        className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full text-white transition-transform active:scale-90"
         style={{ backgroundColor: accentColor }}
       >
-        <Volume2 className="size-6" aria-hidden="true" />
+        <Volume2 className="size-5" aria-hidden="true" />
       </button>
 
       {kind !== "text" && (
-        <p className="px-12 text-lg font-extrabold text-muted-foreground">
+        <p className="px-12 text-sm font-extrabold text-muted-foreground">
           {t(kind === "picture" ? "quiz.whatIsThis" : "quiz.findMatch")}
         </p>
       )}
 
       {question.promptColor ? (
         <>
-          <p className="px-12 font-display text-2xl font-bold">{question.prompt}</p>
+          <p className="px-12 font-display text-xl font-bold">{question.prompt}</p>
           <span
             aria-hidden="true"
-            className="size-28 rounded-full border-4 border-black/10"
+            className="size-24 rounded-full border-4 border-black/10"
             style={{ backgroundColor: question.promptColor }}
           />
         </>
       ) : question.promptImage ? (
         // eslint-disable-next-line @next/next/no-img-element -- small local SVG, static export
-        <img src={question.promptImage} alt="" aria-hidden="true" className="size-28" />
+        <img src={question.promptImage} alt="" aria-hidden="true" className="drop-3d size-24" />
       ) : (
         <p className={`font-display font-bold leading-tight ${promptSize(question.prompt)} ${kind === "text" ? "px-10" : ""}`}>
-          {question.prompt}
+          <Emoji className="drop-3d">{question.prompt}</Emoji>
         </p>
       )}
     </div>

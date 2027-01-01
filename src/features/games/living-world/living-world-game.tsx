@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { CloudRain, Cloud, Moon, Sun } from "lucide-react";
@@ -62,7 +63,7 @@ export function LivingWorldGame() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button type="button" variant="outline" size="lg" onClick={toggleTimeOfDay}>
           {timeOfDay === "day" ? (
@@ -135,15 +136,15 @@ export function LivingWorldGame() {
                 onClick={() => tapAnimal(animal.label, reaction)}
                 aria-label={`${animal.label}: ${reaction}`}
                 className={cn(
-                  "flex flex-col items-center gap-1 rounded-2xl border-2 p-3 text-center shadow-sm transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-ring",
+                  "flex flex-col items-center tilt-3d gap-0.5 rounded-2xl border-2 p-2 text-center shadow-sm transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-ring",
                   timeOfDay === "day" ? "border-black/10 bg-white/80" : "border-white/10 bg-white/10 text-white",
                 )}
               >
-                <LivingIcon label={animal.label} className="text-6xl">
-                  <span aria-hidden="true">{animal.icon}</span>
+                <LivingIcon label={animal.label} className="text-5xl">
+                  <Emoji className="drop-3d">{animal.icon}</Emoji>
                 </LivingIcon>
-                <span className="font-display text-lg font-bold">{animal.label}</span>
-                <span className={cn("text-sm font-semibold", timeOfDay === "day" ? "text-muted-foreground" : "text-white/80")}>
+                <span className="font-display text-base font-bold">{animal.label}</span>
+                <span className={cn("text-xs font-semibold", timeOfDay === "day" ? "text-muted-foreground" : "text-white/80")}>
                   {reaction}
                 </span>
               </button>
@@ -152,7 +153,7 @@ export function LivingWorldGame() {
         </div>
       </div>
 
-      <p className="text-center text-base font-bold text-muted-foreground">
+      <p className="text-center text-sm font-bold text-muted-foreground">
         Tap the sun, the cloud, or any animal to see what happens.
       </p>
     </div>

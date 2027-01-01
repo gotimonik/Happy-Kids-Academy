@@ -55,6 +55,10 @@ src/
 └─ hooks/          # Cross-feature React hooks
 ```
 
+## 3D look
+
+Wrap any emoji in `<Emoji>` (`components/shared/emoji.tsx`) to draw it as a 3D picture from `public/images/emoji` (Microsoft Fluent Emoji, MIT licensed). Emoji without a picture fall back to plain text. The blocks, panels, tilt and floating pictures are the `block-3d`, `panel-3d`, `tilt-3d` and `float-3d` classes in `globals.css`.
+
 ## Navigation
 
 - Phones get four bottom tabs (`components/shared/bottom-nav.tsx`), hidden inside activities; `SideNav` takes over from `md` up.

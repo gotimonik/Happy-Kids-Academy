@@ -95,7 +95,7 @@ export function QuizSession({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       <h1 className="sr-only">{title}</h1>
       <QuizProgressHeader round={round} totalRounds={totalRounds} score={score} accentColor={accentColor} />
       <QuestionCard
@@ -103,7 +103,7 @@ export function QuizSession({
         question={question}
         accentColor={accentColor}
       />
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
         {question.options.map((option, index) => (
           <OptionButton
             key={`${round}-${option}`}

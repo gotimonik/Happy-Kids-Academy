@@ -231,8 +231,8 @@ export function PracticePageClient({ category }: { category: LearningCategory })
         strokeColor={category.color}
         containerClassName={
           currentGuide?.fact
-            ? "max-h-[calc(100dvh-20rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] min-h-64"
-            : "max-h-[calc(100dvh-17rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] min-h-64"
+            ? "max-h-[calc(100dvh-19rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] min-h-64"
+            : "max-h-[calc(100dvh-16rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] min-h-64"
         }
       />
 
@@ -263,7 +263,7 @@ export function PracticePageClient({ category }: { category: LearningCategory })
           disabled={index === 0}
           className="flex-1 px-2"
         >
-          <ChevronLeft className="size-8" aria-hidden="true" />
+          <ChevronLeft className="size-6" aria-hidden="true" />
           <span className="hidden sm:inline">{t("learn.back")}</span>
         </Button>
         <Button
@@ -281,18 +281,18 @@ export function PracticePageClient({ category }: { category: LearningCategory })
             if (currentItemId) sessionDrawingsRef.current.delete(currentItemId);
           }}
         >
-          <Eraser className="size-8" aria-hidden="true" />
+          <Eraser className="size-6" aria-hidden="true" />
           <span className="hidden sm:inline">Clear</span>
         </Button>
         <Button
           type="button"
           size="kid"
           accentColor={category.color}
-          className="flex-[1.5] px-2 text-xl text-white"
+          className="flex-[1.5] px-2 text-white"
           onClick={handleNext}
         >
           {t("learn.next")}
-          <ChevronRight className="size-8" aria-hidden="true" />
+          <ChevronRight className="size-6" aria-hidden="true" />
         </Button>
       </div>
     </div>

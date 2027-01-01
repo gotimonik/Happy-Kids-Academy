@@ -16,6 +16,7 @@ import { SessionTimeTracker } from "@/components/shared/session-time-tracker";
 import { StreakMilestoneCelebration } from "@/components/shared/streak-milestone-celebration";
 import { StreakTracker } from "@/components/shared/streak-tracker";
 import { TapFeedback } from "@/components/shared/tap-feedback";
+import { TiltEffect } from "@/components/shared/tilt-effect";
 import "./globals.css";
 
 const baloo = Baloo_2({
@@ -165,6 +166,7 @@ export default function RootLayout({
           <AppUpdateHandler />
           <RouteEffects />
           <TapFeedback />
+          <TiltEffect />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"

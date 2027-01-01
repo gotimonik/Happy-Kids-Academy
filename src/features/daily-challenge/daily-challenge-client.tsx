@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StaticLink } from "@/components/shared/static-link";
@@ -68,7 +69,7 @@ export function DailyChallengeClient() {
     return (
       <div className="flex flex-col items-center gap-4 rounded-3xl border border-border bg-card p-8 text-center shadow-lg">
         <p aria-hidden="true" className="text-6xl drop-shadow-sm">
-          🎉
+          <Emoji className="drop-3d">🎉</Emoji>
         </p>
         <h1 className="font-display text-2xl font-bold">{t("dailyChallenge.completedTitle")}</h1>
         <p className="text-muted-foreground">{t("dailyChallenge.completedDescription")}</p>

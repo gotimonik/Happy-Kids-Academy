@@ -16,7 +16,7 @@ export function SiteFooter() {
 
   return (
     <footer
-      className="relative mt-10 hidden border-t border-border bg-muted/40 md:block"
+      className="relative mt-10 hidden border-t border-border bg-card/90 md:block"
       // Runs the footer's own background all the way to the bottom edge,
       // with the home-indicator safe area (plus breathing room, and headroom
       // for a future ad banner) inside it rather than as a separately

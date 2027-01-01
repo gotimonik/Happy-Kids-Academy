@@ -1,11 +1,12 @@
 "use client";
 
 import { Check, Play } from "lucide-react";
+import type { CSSProperties } from "react";
+import { Emoji } from "@/components/shared/emoji";
 import { StaticLink as Link } from "@/components/shared/static-link";
 import { todaysWorkout } from "@/lib/brain/brain-games";
 import { localDateKey } from "@/lib/date/local-date-key";
 import { useTranslation } from "@/lib/i18n/use-translation";
-import { tileGradient } from "@/lib/ui/tile-gradient";
 import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { useBrainStore, useDoneToday } from "@/store/brain-store";
 import { useDailyChallengeStore } from "@/store/daily-challenge-store";
@@ -29,22 +30,22 @@ function FeatureCard({
   return (
     <Link
       href={href}
-      className="flex items-center gap-4 rounded-3xl p-4 text-white shadow-[0_6px_0_0_color-mix(in_srgb,var(--tile)_75%,black)] transition-transform duration-100 active:translate-y-[5px] active:shadow-[0_1px_0_0_color-mix(in_srgb,var(--tile)_75%,black)]"
-      style={{ ...tileGradient(color), ["--tile" as string]: color }}
+      className="tilt-3d block-3d flex items-center gap-3 rounded-3xl px-3.5 py-2.5 text-white"
+      style={{ "--block": color } as CSSProperties}
     >
-      <span aria-hidden="true" className="text-5xl leading-none">
-        {art}
+      <span aria-hidden="true" className="float-3d text-5xl leading-none">
+        <Emoji className="drop-3d">{art}</Emoji>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-display text-xl font-bold leading-tight">{title}</span>
+        <span className="block font-display text-lg font-bold leading-tight">{title}</span>
         <span className="block text-sm font-bold text-white/90">{subtitle}</span>
       </span>
       <span
         aria-hidden="true"
-        className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white"
+        className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white"
         style={{ color }}
       >
-        {done ? <Check className="size-7" strokeWidth={3.5} /> : <Play className="ml-0.5 size-6 fill-current" />}
+        {done ? <Check className="size-6" strokeWidth={3.5} /> : <Play className="ml-0.5 size-5 fill-current" />}
       </span>
     </Link>
   );

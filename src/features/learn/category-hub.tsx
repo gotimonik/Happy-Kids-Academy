@@ -1,12 +1,13 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { ChevronRight, Star } from "lucide-react";
+import type { CSSProperties } from "react";
 import { StaticLink as Link } from "@/components/shared/static-link";
 import { SegmentedToggle } from "@/components/shared/segmented-toggle";
 import { ClearWritingProgressButton } from "@/features/writing-practice/clear-writing-progress-button";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { useStoreHydrated } from "@/lib/use-store-hydrated";
-import { tileGradient } from "@/lib/ui/tile-gradient";
 import { useProgressStore } from "@/store/progress-store";
 import { useSettingsStore } from "@/store/settings-store";
 import { selectCategoryTracedCount, useWritingPracticeStore } from "@/store/writing-practice-store";
@@ -27,17 +28,17 @@ function ActionCard({ tile }: { tile: ActionTile }) {
   return (
     <Link
       href={tile.href}
-      className="flex min-h-24 items-center gap-4 rounded-3xl p-4 text-white shadow-[0_6px_0_0_color-mix(in_srgb,var(--tile)_78%,black)] transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring active:translate-y-[5px] active:shadow-[0_1px_0_0_color-mix(in_srgb,var(--tile)_78%,black)]"
-      style={{ ...tileGradient(tile.color), ["--tile" as string]: tile.color }}
+      className="tilt-3d block-3d flex min-h-18 items-center gap-3 rounded-3xl px-3.5 py-2 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      style={{ "--block": tile.color } as CSSProperties}
     >
-      <span aria-hidden="true" className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white text-4xl">
-        {tile.art}
+      <span aria-hidden="true" className="float-3d text-[3.25rem] leading-none">
+        <Emoji className="drop-3d">{tile.art}</Emoji>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-display text-2xl font-bold leading-tight">{tile.title}</span>
-        <span className="block text-base font-bold text-white/90">{tile.subtitle}</span>
+        <span className="block font-display text-xl font-bold leading-tight">{tile.title}</span>
+        <span className="block text-sm font-bold text-white/90">{tile.subtitle}</span>
       </span>
-      <ChevronRight className="size-8 shrink-0" strokeWidth={3} aria-hidden="true" />
+      <ChevronRight className="size-6 shrink-0" strokeWidth={3} aria-hidden="true" />
     </Link>
   );
 }
@@ -94,17 +95,17 @@ export function CategoryHub({ category }: { category: LearningCategory }) {
       <header className="flex flex-col items-center gap-3 pt-2 text-center">
         <span
           aria-hidden="true"
-          className="animate-float flex size-32 items-center justify-center rounded-[2.5rem] font-display text-6xl font-extrabold text-white"
-          style={tileGradient(category.color)}
+          className="animate-float font-display text-8xl font-extrabold leading-none"
+          style={{ color: category.color }}
         >
-          {category.icon}
+          <Emoji className="drop-3d">{category.icon}</Emoji>
         </span>
         <h1 className="font-display text-3xl font-bold max-md:sr-only">{category.title}</h1>
         <span className="flex gap-1" role="img" aria-label={`${stars} of 3 stars earned in this category`}>
           {[0, 1, 2].map((i) => (
             <Star
               key={i}
-              className={i < stars ? "size-9 fill-[#FFB300] text-[#FFB300]" : "size-9 fill-card text-border"}
+              className={i < stars ? "size-7 fill-[#FFB300] text-[#FFB300]" : "size-7 fill-card text-border"}
               aria-hidden="true"
             />
           ))}
@@ -136,7 +137,7 @@ export function CategoryHub({ category }: { category: LearningCategory }) {
         )}
       </header>
 
-      <div className="mx-auto grid w-full max-w-2xl gap-4">
+      <div className="mx-auto stagger-in grid w-full max-w-md gap-4">
         {tiles.map((tile) => (
           <ActionCard key={tile.href} tile={tile} />
         ))}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { Award, CheckCircle2, Coins, GraduationCap, Star } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/shared/skeleton-card";
@@ -57,11 +58,11 @@ export function RewardsDashboard() {
         style={tileGradient(TROPHY_COLOR)}
       >
 
-        <p aria-hidden="true" className="animate-float relative text-8xl">
-          🏆
+        <p aria-hidden="true" className="animate-float relative text-7xl">
+          <Emoji className="drop-3d">🏆</Emoji>
         </p>
-        <h1 className="relative mt-2 font-display text-4xl font-bold">Level {level}</h1>
-        <p className="relative mt-1 text-lg font-bold">
+        <h1 className="relative mt-2 font-display text-2xl font-bold">Level {level}</h1>
+        <p className="relative mt-1 text-base font-bold">
           {starsToNextLevel} more {starsToNextLevel === 1 ? "star" : "stars"} to Level {level + 1}
         </p>
         <div className="relative mx-auto mt-4 max-w-xs">

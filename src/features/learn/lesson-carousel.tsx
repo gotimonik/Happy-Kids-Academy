@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { ConfettiOverlay } from "@/components/shared/confetti-overlay";
@@ -119,12 +120,12 @@ export function LessonCarousel({ category }: { category: LearningCategory }) {
 
   if (finished) {
     return (
-      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-[2rem] bg-card p-6 text-center shadow-[0_6px_0_0_rgba(40,80,130,0.14)]">
+      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-3xl panel-3d p-6 text-center">
         <ConfettiOverlay />
-        <span aria-hidden="true" className="animate-float text-8xl leading-none">
-          🏅
+        <span aria-hidden="true" className="animate-float text-7xl leading-none">
+          <Emoji className="drop-3d">🏅</Emoji>
         </span>
-        <h2 className="font-display text-4xl font-bold">{t("learn.finishedTitle")}</h2>
+        <h2 className="font-display text-3xl font-bold">{t("learn.finishedTitle")}</h2>
         <p className="text-lg font-bold text-muted-foreground">{t("learn.finishedDescription", { count: total })}</p>
         <div className="mt-2 flex w-full flex-col gap-4">
           <Button asChild size="kid" accentColor={category.color}>
@@ -154,10 +155,10 @@ export function LessonCarousel({ category }: { category: LearningCategory }) {
       <div className="flex items-center gap-3">
         <Progress
           value={((index + 1) / total) * 100}
-          className="h-4 flex-1 bg-card"
+          className="h-3 flex-1 bg-card"
           indicatorStyle={{ backgroundColor: category.color }}
         />
-        <span className="shrink-0 text-base font-extrabold">
+        <span className="shrink-0 text-sm font-extrabold">
           {index + 1} / {total}
         </span>
       </div>
@@ -190,16 +191,16 @@ export function LessonCarousel({ category }: { category: LearningCategory }) {
           type="button"
           variant="outline"
           size="kid"
-          className="w-24 px-0"
+          className="w-16 px-0"
           aria-label={t("learn.back")}
           onClick={goBack}
           disabled={index === 0}
         >
-          <ChevronLeft className="size-8" strokeWidth={3} aria-hidden="true" />
+          <ChevronLeft className="size-6" strokeWidth={3} aria-hidden="true" />
         </Button>
-        <Button type="button" size="kid" className="flex-1 text-xl" accentColor={category.color} onClick={goNext}>
+        <Button type="button" size="kid" className="flex-1" accentColor={category.color} onClick={goNext}>
           {index < total - 1 ? t("learn.next") : t("learn.finish")}
-          <ChevronRight className="size-7" strokeWidth={3} aria-hidden="true" />
+          <ChevronRight className="size-6" strokeWidth={3} aria-hidden="true" />
         </Button>
       </div>
 

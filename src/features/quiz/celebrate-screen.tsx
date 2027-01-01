@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useEffect } from "react";
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,12 +28,12 @@ export function CelebrateScreen({
   }, []);
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col items-center gap-3 rounded-[2rem] bg-card p-6 text-center shadow-[0_6px_0_0_rgba(40,80,130,0.14)]">
+    <div className="mx-auto flex w-full max-w-md flex-col items-center gap-3 rounded-3xl panel-3d p-6 text-center">
       <ConfettiOverlay />
-      <span aria-hidden="true" className="animate-float text-8xl leading-none">
-        {result.starsEarned === 3 ? "🏆" : "🌟"}
+      <span aria-hidden="true" className="animate-float text-7xl leading-none">
+        <Emoji className="drop-3d">{result.starsEarned === 3 ? "🏆" : "🌟"}</Emoji>
       </span>
-      <h2 className="font-display text-4xl font-bold">
+      <h2 className="font-display text-3xl font-bold">
         {result.score >= result.totalRounds * 0.8 ? t("quiz.amazing") : t("quiz.wellDone")}
       </h2>
       <p className="text-lg font-bold text-primary">
@@ -42,7 +43,7 @@ export function CelebrateScreen({
         {Array.from({ length: 3 }, (_, i) => (
           <Star
             key={i}
-            className="animate-pop size-14"
+            className="animate-pop size-11"
             style={{ animationDelay: `${i * 180}ms`, animationFillMode: "backwards" }}
             fill={i < result.starsEarned ? "currentColor" : "none"}
             aria-hidden="true"

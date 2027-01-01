@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/shared/skeleton-card";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
+import { Emoji } from "./emoji";
 import { isNavItemActive, NAV_ITEMS } from "./nav-items";
 import { StaticLink as Link } from "./static-link";
 
@@ -23,7 +24,7 @@ function SideNavSkeleton() {
     <nav
       aria-busy="true"
       aria-label="Loading menu"
-      className="sticky top-24 hidden h-fit w-56 shrink-0 flex-col gap-1 rounded-3xl border border-border bg-card p-3 shadow-md md:flex"
+      className="sticky top-24 hidden h-fit w-48 shrink-0 flex-col gap-1 panel-3d rounded-3xl p-2.5 md:flex"
     >
       <div className="flex items-center gap-1.5 px-3 pb-2 pt-1">
         <Skeleton className="size-3.5 rounded-full" />
@@ -54,7 +55,7 @@ export function SideNav() {
   return (
     <nav
       aria-label="Primary"
-      className="sticky top-24 hidden h-fit w-56 shrink-0 flex-col gap-1 rounded-3xl border border-border bg-card p-3 shadow-md md:flex"
+      className="sticky top-24 hidden h-fit w-48 shrink-0 flex-col gap-1 panel-3d rounded-3xl p-2.5 md:flex"
     >
       <div className="flex items-center gap-1.5 px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
         <Sparkle className="size-3.5" aria-hidden="true" />
@@ -62,7 +63,7 @@ export function SideNav() {
       </div>
 
       {NAV_ITEMS.map((item, index) => {
-        const { href, labelKey, icon: Icon, color } = item;
+        const { href, labelKey, art, color } = item;
         const isActive = isNavItemActive(item, pathname);
         return (
           <motion.div
@@ -77,7 +78,7 @@ export function SideNav() {
               href={href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "relative flex items-center gap-3 overflow-hidden rounded-2xl px-3 py-2.5 text-sm font-bold transition-colors",
+                "relative flex items-center gap-3 overflow-hidden rounded-2xl px-2.5 py-1.5 text-sm font-bold transition-colors",
                 isActive ? "shadow-sm" : "text-muted-foreground hover:bg-secondary hover:text-foreground",
               )}
               style={
@@ -99,16 +100,11 @@ export function SideNav() {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors",
-                  !isActive && "bg-secondary",
+                  "flex size-9 shrink-0 items-center justify-center rounded-xl text-[1.75rem] leading-none transition-transform",
+                  isActive && "scale-110",
                 )}
-                style={
-                  isActive
-                    ? { backgroundColor: color, color: "white" }
-                    : { color }
-                }
               >
-                <Icon className="size-5" />
+                <Emoji>{art}</Emoji>
               </span>
               {t(labelKey)}
             </Link>

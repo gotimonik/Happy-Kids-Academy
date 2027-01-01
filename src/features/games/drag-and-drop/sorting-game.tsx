@@ -1,5 +1,6 @@
 "use client";
 
+import { Emoji } from "@/components/shared/emoji";
 import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics/track-event";
 import { cn } from "@/lib/utils";
@@ -121,12 +122,12 @@ export function SortingGame() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-5">
-      <p className="text-center font-display text-2xl font-bold">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-5">
+      <p className="text-center font-display text-xl font-bold">
         Put them in the right basket!
       </p>
 
-      <div className="grid min-h-44 grid-cols-4 content-start justify-items-center gap-3">
+      <div className="grid min-h-36 grid-cols-4 content-start justify-items-center gap-3">
         {items
           .filter((item) => !sorted.has(item.id))
           .map((item) => {
@@ -145,15 +146,15 @@ export function SortingGame() {
                 onClick={() => handleClick(item.id)}
                 aria-pressed={selectedId === item.id}
                 className={cn(
-                  "flex aspect-square w-full max-w-24 touch-none items-center justify-center rounded-3xl text-5xl shadow-[0_4px_0_0_rgba(40,80,130,0.14)] transition-transform focus-visible:outline-2 focus-visible:outline-ring",
+                  "flex aspect-square w-full panel-3d max-w-18 touch-none items-center justify-center rounded-2xl text-[2.6rem] leading-none transition-transform focus-visible:outline-2 focus-visible:outline-ring",
                   isBeingDragged
                     ? "z-50 scale-[1.15] cursor-grabbing shadow-xl"
                     : "cursor-grab hover:scale-105",
-                  selectedId === item.id && !isBeingDragged ? "scale-110 bg-[#FFE9A8] ring-4 ring-[#FFB300]" : "bg-card",
+                  selectedId === item.id && !isBeingDragged ? "scale-110 ring-4 ring-[#FFB300]" : "",
                 )}
                 aria-label={item.label}
               >
-                {item.icon}
+                <Emoji className="drop-3d">{item.icon}</Emoji>
               </button>
             );
           })}
@@ -169,7 +170,7 @@ export function SortingGame() {
             }}
             onClick={() => dropInBucket(bucket)}
             className={cn(
-              "flex min-h-44 flex-col items-center justify-center gap-2 rounded-[2rem] border-4 border-dashed p-4 font-display text-2xl font-bold capitalize transition-colors",
+              "flex min-h-34 flex-col items-center justify-center gap-1 rounded-3xl border-[3px] border-dashed p-3 font-display text-xl font-bold capitalize transition-colors",
               wrongBucket === bucket
                 ? "border-destructive bg-destructive/10 text-destructive"
                 : hoveredBucket === bucket
@@ -177,11 +178,11 @@ export function SortingGame() {
                   : "border-border bg-card",
             )}
           >
-            <span aria-hidden="true" className="text-6xl leading-none">
-              {bucket === "animals" ? "🐾" : "🚗"}
+            <span aria-hidden="true" className="text-5xl leading-none">
+              <Emoji className="drop-3d">{bucket === "animals" ? "🐾" : "🚗"}</Emoji>
             </span>
             {bucket}
-            <span className="text-base font-extrabold text-muted-foreground">
+            <span className="text-sm font-extrabold text-muted-foreground">
               {items.filter((i) => i.bucket === bucket && sorted.has(i.id)).length} /{" "}
               {items.filter((i) => i.bucket === bucket).length}
             </span>

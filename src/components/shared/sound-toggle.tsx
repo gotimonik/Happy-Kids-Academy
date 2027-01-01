@@ -22,9 +22,9 @@ export function SoundToggle() {
         if (on) cancel();
         setSound(!on);
       }}
-      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform active:scale-90"
+      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform active:scale-90"
     >
-      <Icon className="size-6" aria-hidden="true" />
+      <Icon className="size-5" aria-hidden="true" />
     </button>
   );
 }

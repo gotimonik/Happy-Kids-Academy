@@ -33,10 +33,10 @@ export function BrainBoard({
   }, []);
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
         <span
-          className="rounded-full px-4 py-1.5 text-base font-extrabold text-white"
+          className="rounded-full px-3 py-1 text-sm font-extrabold text-white"
           style={{ backgroundColor: game.color }}
         >
           {t("brain.level", { level })}
@@ -45,7 +45,7 @@ export function BrainBoard({
           {Array.from({ length: game.rounds }, (_, i) => (
             <span
               key={i}
-              className={cn("size-5 rounded-full border-[3px] border-white transition-colors", i >= solved && "bg-white/50")}
+              className={cn("size-4 rounded-full border-[3px] border-white transition-colors", i >= solved && "bg-white/50")}
               style={i < solved ? { backgroundColor: game.color } : undefined}
             />
           ))}
@@ -56,14 +56,14 @@ export function BrainBoard({
         type="button"
         data-own-sound
         onClick={sayInstruction}
-        className="flex min-h-16 items-center gap-3 rounded-3xl bg-card px-4 py-3 text-left font-display text-xl font-bold leading-tight active:scale-[0.98]"
+        className="panel-3d flex min-h-12 items-center gap-2.5 rounded-2xl px-3 py-2 text-left font-display text-base font-bold leading-tight active:scale-[0.98]"
       >
         <span
           aria-hidden="true"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full text-white"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full text-white"
           style={{ backgroundColor: game.color }}
         >
-          <Volume2 className="size-6" />
+          <Volume2 className="size-4" />
         </span>
         {game.instruction}
       </button>

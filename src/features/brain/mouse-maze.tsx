@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { playTap } from "@/lib/audio/sounds";
 import type { BrainGameDefinition } from "@/lib/brain/brain-games";
 import { makeMaze, mazeRoute, type Maze } from "@/lib/brain/puzzles";
+import { emojiArtSrc } from "@/lib/ui/emoji-art";
 import { BrainBoard } from "./brain-board";
 import { useBrainRounds, type BrainRounds } from "./use-brain-rounds";
 
@@ -58,6 +59,13 @@ function MazeRound({ maze, rounds, color }: { maze: Maze; rounds: BrainRounds<un
   }
 
   const center = (cell: number) => ({ x: ((cell % size) + 0.5) * CELL, y: (Math.floor(cell / size) + 0.5) * CELL });
+  /** Places a square picture of the given size in the middle of a cell. */
+  const corner = (cell: number, width: number) => ({
+    x: center(cell).x - width / 2,
+    y: center(cell).y - width / 2,
+    width,
+    height: width,
+  });
   const walls: string[] = [];
   for (let cell = 0; cell < size * size; cell += 1) {
     const x = (cell % size) * CELL;
@@ -67,7 +75,7 @@ function MazeRound({ maze, rounds, color }: { maze: Maze; rounds: BrainRounds<un
   }
 
   return (
-    <div className="rounded-[2rem] bg-card p-3">
+    <div className="animate-card-in panel-3d mx-auto w-full max-w-80 rounded-3xl p-3">
       <svg
         ref={boardRef}
         viewBox={`-0.6 -0.6 ${size * CELL + 1.2} ${size * CELL + 1.2}`}
@@ -103,16 +111,14 @@ function MazeRound({ maze, rounds, color }: { maze: Maze; rounds: BrainRounds<un
           strokeLinecap="round"
           strokeLinejoin="round"
         />
+        {/* The same walls in shadow, a little lower, so they stand up off the floor. */}
+        <path d={walls.join("")} stroke="#0b2b3a" strokeOpacity={0.25} strokeWidth={1.4} strokeLinecap="round" transform="translate(0.5 0.9)" />
         <path d={walls.join("")} stroke={color} strokeWidth={1.2} strokeLinecap="round" />
         <rect width={size * CELL} height={size * CELL} rx={2} fill="none" stroke={color} strokeWidth={1.2} />
         {!done && (
-          <text {...center(goal)} fontSize={6.5} textAnchor="middle" dominantBaseline="central">
-            🧀
-          </text>
+          <image {...corner(goal, 8)} href={emojiArtSrc("🧀") ?? undefined} />
         )}
-        <text {...center(mouse)} fontSize={7} textAnchor="middle" dominantBaseline="central">
-          {done ? "😋" : "🐭"}
-        </text>
+        <image {...corner(mouse, 8.5)} href={emojiArtSrc(done ? "😋" : "🐭") ?? undefined} />
       </svg>
     </div>
   );

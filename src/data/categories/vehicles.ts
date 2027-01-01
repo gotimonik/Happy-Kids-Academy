@@ -58,6 +58,10 @@ const VEHICLES_LONG_DESCRIPTIONS = [
   "An auto rickshaw is a small, three-wheeled vehicle that zips through busy streets in many cities across Asia. Its light frame and tight turning make it perfect for squeezing through narrow lanes and heavy traffic where bigger cars might get stuck. A simple canvas or metal roof covers the seats, keeping passengers shaded from the sun or dry during a sudden rain shower. The driver sits up front, steering with handlebars much like a motorcycle instead of a steering wheel. Auto rickshaws are a popular, affordable way for families to travel short distances around town. Their small engines often make a cheerful puttering sound as they scoot along. Riding in an auto rickshaw feels like a breezy, open-air adventure through the city.",
 ] as const;
 
+// There is no submarine emoji; the picture is a motor boat,
+// so they are taught in lessons but never asked about by picture.
+const LOOK_ALIKES: ReadonlySet<string> = new Set(["Submarine"]);
+
 export const vehiclesCategory: LearningCategory = {
   slug: "vehicles",
   icon: "🚗",
@@ -65,5 +69,7 @@ export const vehiclesCategory: LearningCategory = {
   subtitle: "Road • rail • air • water",
   color: "#4A5A8A",
   trace: false,
-  items: namedItems("vehicles", NAMES, ICONS, "Vehicle", undefined, undefined, FACTS, VEHICLES_LONG_DESCRIPTIONS),
+  items: namedItems("vehicles", NAMES, ICONS, "Vehicle", undefined, undefined, FACTS, VEHICLES_LONG_DESCRIPTIONS).map((item) =>
+    LOOK_ALIKES.has(item.label) ? { ...item, lookAlike: true } : item,
+  ),
 };

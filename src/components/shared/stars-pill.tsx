@@ -1,6 +1,6 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { Emoji } from "@/components/shared/emoji";
 import { useStoreHydrated } from "@/lib/use-store-hydrated";
 import { StaticLink as Link } from "./static-link";
 import { cn } from "@/lib/utils";
@@ -14,11 +14,13 @@ export function StarsPill({ className }: { className?: string }) {
     <Link
       href="/rewards"
       className={cn(
-        "flex shrink-0 items-center h-11 gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 text-base font-extrabold text-[#4b3fb0] transition-transform active:scale-95",
+        "flex shrink-0 items-center h-9 gap-1 whitespace-nowrap rounded-full bg-white px-3 text-sm font-extrabold text-[#4b3fb0] transition-transform active:scale-95",
         className,
       )}
     >
-      <Star className="size-5 shrink-0 fill-current text-[#FFB300]" aria-hidden="true" />
+      <span aria-hidden="true" className="text-lg leading-none">
+        <Emoji>⭐</Emoji>
+      </span>
       {hydrated ? (
         <span aria-live="polite">
           {totalStars} <span className="sr-only sm:not-sr-only">stars</span>

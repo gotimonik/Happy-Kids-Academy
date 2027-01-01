@@ -23,20 +23,20 @@ export function QuizProgressHeader({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between text-base font-extrabold">
+      <div className="flex items-center justify-between text-sm font-extrabold">
         <span
           className="rounded-full px-3 py-1 text-white shadow-sm"
           style={{ backgroundColor: accentColor }}
         >
           {questionLabel}
         </span>
-        <span className="flex items-center gap-1 rounded-full bg-card px-3 py-1 text-lg">
+        <span className="flex items-center gap-1 rounded-full bg-card px-3 py-1 text-base">
           <Star className="size-5 fill-[#FFB300] text-[#FFB300]" aria-hidden="true" />
           {score}
         </span>
       </div>
       <Progress
-        className="h-4 bg-card"
+        className="h-3 bg-card"
         value={(round / totalRounds) * 100}
         indicatorStyle={{ backgroundColor: accentColor }}
         aria-label={questionLabel}

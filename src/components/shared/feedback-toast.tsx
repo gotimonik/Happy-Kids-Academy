@@ -28,14 +28,14 @@ export function FeedbackToast({ status, message }: FeedbackToastProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             className={cn(
-              "pointer-events-auto flex max-w-md items-center gap-3 rounded-full px-6 py-3.5 text-lg font-extrabold text-white shadow-xl",
+              "pointer-events-auto flex max-w-md items-center gap-3 rounded-full px-5 py-2.5 text-base font-extrabold text-white shadow-xl",
               status === "correct" ? "bg-[#168A50]" : "bg-[#C2570C]",
             )}
           >
             {status === "correct" ? (
-              <CheckCircle2 className="size-7 shrink-0" aria-hidden="true" />
+              <CheckCircle2 className="size-6 shrink-0" aria-hidden="true" />
             ) : (
-              <RotateCcw className="size-7 shrink-0" aria-hidden="true" />
+              <RotateCcw className="size-6 shrink-0" aria-hidden="true" />
             )}
             {message}
           </motion.div>

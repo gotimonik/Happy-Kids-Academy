@@ -23,7 +23,7 @@ export function AppHeader() {
 
   return (
     <header
-      className="sticky top-0 z-30 bg-[#6C5CE7] text-white shadow-[0_4px_0_0_#5546c4] dark:bg-[#4b3fb0] dark:shadow-[0_4px_0_0_#392f8a]"
+      className="sticky top-0 z-30 bg-linear-to-b from-[#8577F2] to-[#6450E0] text-white shadow-[inset_0_2px_1px_rgba(255,255,255,0.35),0_4px_0_0_#4d3cc0,0_10px_16px_-4px_rgba(50,40,130,0.35)] dark:from-[#5448b8] dark:to-[#3f3499] dark:shadow-[0_4px_0_0_#2f2675]"
       // The color runs up behind the status bar / notch while the controls stay below it.
       style={{
         paddingTop: "env(safe-area-inset-top)",
@@ -31,11 +31,11 @@ export function AppHeader() {
         paddingRight: "env(safe-area-inset-right)",
       }}
     >
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-3 sm:px-4 md:px-8">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-3 sm:px-4 md:px-8">
         {isRoot ? (
-          <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 font-display text-xl font-bold">
+          <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 font-display text-lg font-bold">
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
-            <img src="/icons/icon-192.png" alt="" className="size-10 shrink-0 rounded-xl bg-white object-contain" />
+            <img src="/icons/icon-192.png" alt="" className="size-9 shrink-0 rounded-xl bg-white object-contain" />
             <span className="truncate">{title ?? "Happy Kids"}</span>
           </Link>
         ) : (
@@ -44,11 +44,11 @@ export function AppHeader() {
               type="button"
               onClick={goBack}
               aria-label={t("learn.back")}
-              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-[#6C5CE7] shadow-[0_3px_0_0_rgba(0,0,0,0.2)] transition-transform active:translate-y-[3px] active:shadow-none"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[#6C5CE7] shadow-[0_3px_0_0_rgba(0,0,0,0.2)] transition-transform active:translate-y-[3px] active:shadow-none"
             >
-              <ArrowLeft className="size-7" strokeWidth={3} aria-hidden="true" />
+              <ArrowLeft className="size-6" strokeWidth={3} aria-hidden="true" />
             </button>
-            <span className="min-w-0 flex-1 truncate font-display text-xl font-bold">{title}</span>
+            <span className="min-w-0 flex-1 truncate font-display text-lg font-bold">{title}</span>
           </>
         )}
         <StarsPill />

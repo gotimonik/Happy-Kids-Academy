@@ -24,7 +24,7 @@ export function MathLabGame() {
   const sign = OPERATIONS[op]?.sign ?? "+";
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       <div className="grid grid-cols-4 gap-2">
         {OPERATIONS.map((option) => (
           <button
@@ -32,7 +32,7 @@ export function MathLabGame() {
             type="button"
             onClick={() => setOperation(option.op)}
             className={cn(
-              "h-14 rounded-2xl px-1 text-base font-extrabold shadow-sm transition-colors",
+              "h-11 rounded-xl px-1 text-sm font-extrabold shadow-sm transition-colors",
               op === option.op ? "bg-[#168A50] text-white" : "bg-card text-foreground",
             )}
           >
@@ -41,10 +41,10 @@ export function MathLabGame() {
         ))}
       </div>
 
-      <p className="text-center font-display text-5xl font-bold">
+      <p className="text-center font-display text-4xl font-bold">
         {a} {sign} {b} = {showResult ? result : "?"}
       </p>
-      <p className="text-center text-lg font-bold text-muted-foreground">{message}</p>
+      <p className="text-center text-base font-bold text-muted-foreground">{message}</p>
 
       <div className="min-h-56 rounded-3xl border border-border bg-card p-5 shadow-md">
         {op === 0 && <AdditionStory a={a} b={b} step={step} />}

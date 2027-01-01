@@ -20,7 +20,7 @@ export const GAME_REGISTRY: readonly GameDefinition[] = [
   { id: "tracing-numbers", title: "Trace Numbers", icon: "🔢", color: color(9), description: "Trace 1 to 100", href: "/learn/numbers/practice" },
   { id: "missing-number", title: "Missing Number", icon: "❓", color: color(10), description: "Fill the missing number", href: "/games/missing-number" },
   { id: "odd-or-even", title: "Odd or Even", icon: "⚖️", color: color(11), description: "Is it odd or even?", href: "/games/odd-or-even" },
-  { id: "times-tables", title: "Times Tables", icon: "✖️", color: color(12), description: "Practice multiplication", href: "/games/times-tables" },
+  { id: "times-tables", title: "Times Tables", icon: "2×2", color: color(12), description: "Practice multiplication", href: "/games/times-tables" },
   { id: "math-lab", title: "Math Stories", icon: "🧮", color: color(13), description: "Watch balls explain each sum", href: "/games/math-lab" },
   { id: "word-builder", title: "Word Builder", icon: "🧱", color: color(14), description: "Which word starts with...?", href: "/games/word-builder" },
   { id: "patterns", title: "Patterns", icon: "🚂", color: color(15), description: "Complete the pattern", href: "/games/patterns" },

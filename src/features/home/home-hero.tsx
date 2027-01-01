@@ -24,11 +24,11 @@ const BANNER_HEIGHT = 877;
  */
 export function HomeHero() {
   return (
-    <section aria-labelledby="home-hero-title" className="flex flex-col gap-3">
+    <section aria-labelledby="home-hero-title" className="grid items-center gap-x-5 gap-y-4 lg:grid-cols-[1.35fr_1fr]">
       <h1 id="home-hero-title" className="sr-only">
         Happy Kids Academy
       </h1>
-      <div className="overflow-hidden rounded-3xl bg-[#BDE3F7] shadow-lg">
+      <div className="panel-3d overflow-hidden rounded-3xl border-4 border-white">
         {/* Plain <img>: `output: "export"` has no image optimizer, so
             next/image would add nothing here; srcSet does the sizing. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -36,8 +36,8 @@ export function HomeHero() {
           src="/images/banner-1794.webp"
           srcSet="/images/banner-900.webp 900w, /images/banner-1794.webp 1794w"
           // Content column width: full width minus page padding on phones; minus
-          // padding + SideNav (14rem) + gap from `md`; capped by max-w-6xl.
-          sizes="(min-width: 1152px) 840px, (min-width: 768px) calc(100vw - 19.5rem), calc(100vw - 2rem)"
+          // padding + SideNav (14rem) + gap from `md`; capped by max-w-6xl. From `lg` it shares the row with the cards.
+          sizes="(min-width: 1024px) 480px, (min-width: 768px) calc(100vw - 19.5rem), calc(100vw - 2rem)"
           width={BANNER_WIDTH}
           height={BANNER_HEIGHT}
           alt="Happy Kids Academy — Learn, play and grow every day! Alphabet and phonics, numbers and counting, colors and shapes, animals and words, puzzles and games. Fun and interactive learning for kids."
@@ -46,13 +46,15 @@ export function HomeHero() {
           className="block h-auto w-full"
         />
       </div>
+      <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2">
         <LevelBadge />
         <StreakFlameBadge />
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
         <DailyChallengeCard />
         <BrainGymCard />
+      </div>
       </div>
     </section>
   );
