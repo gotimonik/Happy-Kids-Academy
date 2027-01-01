@@ -18,6 +18,8 @@ export interface LearningItem {
    * simple text fallback for contexts that only handle plain text.
    */
   readonly image?: string;
+  /** True when `icon` is a similar-looking stand-in because no exact emoji exists. Left out of picture quizzes and games. */
+  readonly lookAlike?: boolean;
   /** Primary label, e.g. "Apple". */
   readonly label: string;
   /** Secondary detail line, e.g. "Pronunciation: A" or "Odd • ●●●". */

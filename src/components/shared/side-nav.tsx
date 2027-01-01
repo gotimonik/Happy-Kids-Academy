@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/shared/skeleton-card";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
-import { NAV_ITEMS } from "./nav-items";
+import { isNavItemActive, NAV_ITEMS } from "./nav-items";
 import { StaticLink as Link } from "./static-link";
 
 /**
@@ -23,7 +23,7 @@ function SideNavSkeleton() {
     <nav
       aria-busy="true"
       aria-label="Loading menu"
-      className="sticky top-20 hidden h-fit w-56 shrink-0 flex-col gap-1 rounded-3xl border border-border bg-card p-3 shadow-md md:flex"
+      className="sticky top-24 hidden h-fit w-56 shrink-0 flex-col gap-1 rounded-3xl border border-border bg-card p-3 shadow-md md:flex"
     >
       <div className="flex items-center gap-1.5 px-3 pb-2 pt-1">
         <Skeleton className="size-3.5 rounded-full" />
@@ -54,15 +54,16 @@ export function SideNav() {
   return (
     <nav
       aria-label="Primary"
-      className="sticky top-20 hidden h-fit w-56 shrink-0 flex-col gap-1 rounded-3xl border border-border bg-card p-3 shadow-md md:flex"
+      className="sticky top-24 hidden h-fit w-56 shrink-0 flex-col gap-1 rounded-3xl border border-border bg-card p-3 shadow-md md:flex"
     >
       <div className="flex items-center gap-1.5 px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
         <Sparkle className="size-3.5" aria-hidden="true" />
         {t("nav.menu")}
       </div>
 
-      {NAV_ITEMS.map(({ href, labelKey, icon: Icon, color }, index) => {
-        const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
+      {NAV_ITEMS.map((item, index) => {
+        const { href, labelKey, icon: Icon, color } = item;
+        const isActive = isNavItemActive(item, pathname);
         return (
           <motion.div
             key={href}

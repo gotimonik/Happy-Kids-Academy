@@ -7,6 +7,11 @@ import { createNoRepeatGenerator } from "./no-repeat";
 import { seededShuffle } from "./seeded-random";
 import { buildOptions, pickDistractors } from "./utils";
 
+/** Items that can be asked about by picture. */
+function quizItems(category: LearningCategory): readonly LearningItem[] {
+  return category.items.filter((item) => !item.lookAlike);
+}
+
 /** The glyph actually shown on screen for an item's picture-identification prompt. */
 function displayGlyph(item: LearningItem): string {
   return item.symbol || item.icon || "";
@@ -32,7 +37,7 @@ function displayGlyph(item: LearningItem): string {
  *    options are always visually distinguishable from each other.
  */
 function buildQuestionForItem(category: LearningCategory, item: LearningItem): QuizQuestion {
-  const items = category.items;
+  const items = quizItems(category);
 
   if (item.visualColor) {
     const pool = items.map((candidate) => candidate.label);
@@ -56,6 +61,7 @@ function buildQuestionForItem(category: LearningCategory, item: LearningItem): Q
     // Some items (a few fruits/vegetables with no real emoji) show a small
     // illustration instead of a text glyph — see `LearningItem.image`.
     promptImage: item.image,
+    isItem: Boolean(glyph),
     correctAnswer: item.label,
     options: buildOptions(item.label, distractors),
   };
@@ -74,7 +80,7 @@ export function createCategoryQuestionGenerator(category: LearningCategory): () 
   if (category.items.length === 0) {
     throw new Error(`Category "${category.slug}" has no items`);
   }
-  return createNoRepeatGenerator(category.items, (item) => buildQuestionForItem(category, item));
+  return createNoRepeatGenerator(quizItems(category), (item) => buildQuestionForItem(category, item));
 }
 
 /**
@@ -85,7 +91,7 @@ export function createCategoryQuestionGenerator(category: LearningCategory): () 
  */
 export function createMixedQuestionGenerator(categories: readonly LearningCategory[]): () => QuizQuestion {
   const pool = categories.flatMap((category) =>
-    category.items.map((item) => ({ category, item })),
+    quizItems(category).map((item) => ({ category, item })),
   );
   if (pool.length === 0) {
     throw new Error("No categories available for the mixed quiz");
@@ -236,7 +242,7 @@ export function createDailyChallengeGenerator(
   count: number,
 ): () => QuizQuestion {
   const itemPool = categories.flatMap((category) =>
-    category.items.map((item) => ({ category, item })),
+    quizItems(category).map((item) => ({ category, item })),
   );
   if (itemPool.length === 0) {
     throw new Error("No categories available for the daily challenge");

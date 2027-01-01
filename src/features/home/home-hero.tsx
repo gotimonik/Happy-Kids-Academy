@@ -1,6 +1,6 @@
-import { DailyChallengeBadge } from "@/components/shared/daily-challenge-badge";
 import { LevelBadge } from "@/components/shared/level-badge";
 import { StreakFlameBadge } from "@/components/shared/streak-flame-badge";
+import { DailyChallengeCard } from "./daily-challenge-card";
 
 /** Intrinsic size of the banner artwork (`public/images/banner-*.webp`,
  * resized from `public/images/produce/banner.png`). Passed as the `<img>`'s
@@ -11,7 +11,7 @@ const BANNER_HEIGHT = 877;
 
 /**
  * Home page hero: the Happy Kids Academy brand banner, with the child's
- * level / streak / daily-challenge badges in a row underneath.
+ * level / streak badges in a row underneath.
  *
  * Rendered statically (no client-only gating or entrance animation), so the
  * banner is in the exported HTML and paints immediately — on the web and in
@@ -49,8 +49,8 @@ export function HomeHero() {
       <div className="flex flex-wrap gap-2">
         <LevelBadge />
         <StreakFlameBadge />
-        <DailyChallengeBadge />
       </div>
+      <DailyChallengeCard />
     </section>
   );
 }

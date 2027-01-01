@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Gamepad2, Home, Settings, Sparkles, Trophy } from "lucide-react";
+import { Gamepad2, Home, Trophy, UserRound } from "lucide-react";
 import type { TranslationKey } from "@/lib/i18n/translations";
 
 export interface NavItem {
@@ -7,14 +7,25 @@ export interface NavItem {
   /** Resolved through `useTranslation()` by the nav components, not shown as-is. */
   readonly labelKey: TranslationKey;
   readonly icon: LucideIcon;
-  /** Per-item accent color — matches the corresponding home page tile (see `SPECIAL_TILES`). */
   readonly color: string;
+  /** Other route prefixes that belong to this item. */
+  readonly alsoActiveOn?: readonly string[];
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { href: "/", labelKey: "nav.home", icon: Home, color: "#6C5CE7" },
-  { href: "/games", labelKey: "nav.games", icon: Gamepad2, color: "#E17055" },
-  { href: "/rewards", labelKey: "nav.rewards", icon: Trophy, color: "#FDCB6E" },
-  { href: "/study-coach", labelKey: "nav.coach", icon: Sparkles, color: "#6F4EAA" },
-  { href: "/settings", labelKey: "nav.settings", icon: Settings, color: "#636E72" },
+  { href: "/", labelKey: "nav.home", icon: Home, color: "#6C5CE7", alsoActiveOn: ["/learn", "/quiz", "/daily-challenge"] },
+  { href: "/games", labelKey: "nav.games", icon: Gamepad2, color: "#E5533D" },
+  { href: "/rewards", labelKey: "nav.rewards", icon: Trophy, color: "#D97706" },
+  {
+    href: "/parents",
+    labelKey: "nav.parents",
+    icon: UserRound,
+    color: "#0984E3",
+    alsoActiveOn: ["/settings", "/study-coach", "/privacy-policy", "/terms", "/disclaimer", "/accessibility"],
+  },
 ];
+
+export function isNavItemActive(item: NavItem, pathname: string): boolean {
+  const under = (prefix: string) => pathname === prefix || pathname.startsWith(`${prefix}/`);
+  return (item.href === "/" ? pathname === "/" : under(item.href)) || (item.alsoActiveOn ?? []).some(under);
+}

@@ -67,11 +67,14 @@ export function LivingIcon({
   label,
   children,
   className,
+  onPlay,
 }: {
   /** The item's label, e.g. "Parrot" — used to pick a fitting animation. */
   label: string;
   children: ReactNode;
   className?: string;
+  /** Also called on tap, e.g. to say the item's name. */
+  onPlay?: () => void;
 }) {
   const preset = pickLivingPreset(label);
   const prefersReducedMotion = useReducedMotion();
@@ -80,6 +83,7 @@ export function LivingIcon({
 
   function replay() {
     setReplayKey((key) => key + 1);
+    onPlay?.();
   }
 
   return (

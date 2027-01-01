@@ -1,4 +1,4 @@
-const CACHE_NAME = "hka-cache-v2";
+const CACHE_NAME = "hka-cache-v3";
 const OFFLINE_URL = "/offline";
 const PRECACHE_URLS = ["/", OFFLINE_URL, "/manifest.webmanifest", "/icons/icon.svg"];
 
@@ -36,6 +36,24 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() => caches.match(request).then((cached) => cached ?? caches.match(OFFLINE_URL))),
+    );
+    return;
+  }
+
+  // Only files with a content hash in their name can be trusted from the cache.
+  // Everything else (page payloads `*.txt`, icons, the manifest) keeps its URL
+  // between releases, so prefer the network and use the cache when offline.
+  if (!url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached ?? Response.error())),
     );
     return;
   }

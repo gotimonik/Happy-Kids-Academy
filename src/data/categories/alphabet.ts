@@ -75,7 +75,7 @@ export const alphabetCategory: LearningCategory = {
   icon: "ABC",
   title: "Alphabet",
   subtitle: "A–Z • words • pronunciation",
-  color: "#FF707D",
+  color: "#F0506A",
   trace: true,
   items: WORDS.map((word, index) => {
     const letter = String.fromCharCode(65 + index);

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { StaticLink } from "@/components/shared/static-link";
+import { playFanfare } from "@/lib/audio/sounds";
 import { Button } from "@/components/ui/button";
 import { ConfettiOverlay } from "@/components/shared/confetti-overlay";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -64,34 +66,47 @@ export function GameCompleteModal({
     if (trigger) setOpen(true);
   }, [trigger]);
 
+  useEffect(() => {
+    if (trigger && celebrate) playFanfare();
+  }, [trigger, celebrate]);
+
+  const playAgain = (
+    <Button
+      type="button"
+      size="kid"
+      accentColor={accentColor}
+      className="w-full text-white hover:brightness-110"
+      onClick={() => {
+        setOpen(false);
+        onPlayAgain();
+      }}
+    >
+      {t("common.playAgain")}
+    </Button>
+  );
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      {open && celebrate && <ConfettiOverlay />}
-      <DialogContent className="text-center">
-        <DialogHeader className="items-center text-center">
-          <span
-            aria-hidden="true"
-            className="mb-1 flex size-16 items-center justify-center rounded-full text-4xl"
-            style={{ backgroundColor: `color-mix(in srgb, ${accentColor} 16%, transparent)` }}
-          >
-            {celebrate ? "🎉" : "🎮"}
-          </span>
-          <DialogTitle>{title}</DialogTitle>
-          {description && <DialogDescription>{description}</DialogDescription>}
-        </DialogHeader>
-        <Button
-          type="button"
-          size="md"
-          accentColor={accentColor}
-          className="w-full text-white hover:brightness-110"
-          onClick={() => {
-            setOpen(false);
-            onPlayAgain();
-          }}
-        >
-          {t("common.playAgain")}
-        </Button>
-      </DialogContent>
-    </Dialog>
+    <>
+      {/* Closing the popup must never be a dead end: the button stays on the page. */}
+      {trigger && !open && playAgain}
+      <Dialog open={open} onOpenChange={setOpen}>
+        {open && celebrate && <ConfettiOverlay />}
+        <DialogContent className="rounded-[2rem] text-center">
+          <DialogHeader className="items-center text-center sm:items-center sm:px-0 sm:text-center">
+            <span aria-hidden="true" className="animate-float text-8xl leading-none">
+              {celebrate ? "🏆" : "💪"}
+            </span>
+            <DialogTitle className="text-3xl">{title}</DialogTitle>
+            {description && <DialogDescription className="text-base font-bold">{description}</DialogDescription>}
+          </DialogHeader>
+          <div className="mt-4 flex flex-col gap-4">
+            {playAgain}
+            <Button asChild size="kid" variant="outline">
+              <StaticLink href="/games">{t("common.moreGames")}</StaticLink>
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

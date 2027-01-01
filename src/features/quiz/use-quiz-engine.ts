@@ -1,15 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playOops } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
+import { useTranslation } from "@/lib/i18n/use-translation";
 import { randomPraise } from "@/lib/quiz/praise";
 import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
 import { useSettingsStore } from "@/store/settings-store";
 import type { QuizQuestion, QuizResult, QuizStatus } from "@/types/quiz";
 
-const TRY_AGAIN_MESSAGE = "Try again — you can do it!";
-const CORRECT_DELAY_MS = 900;
+const CORRECT_DELAY_MS = 1100;
 const INCORRECT_DELAY_MS = 900;
 
 export interface UseQuizEngineOptions {
@@ -56,6 +57,11 @@ export function useQuizEngine({
   const language = useSettingsStore((state) => state.language);
   const { speak } = useSpeechSynthesis();
   const { playWinChime } = useChime();
+  const t = useTranslation();
+  // Whether this question has already had a wrong try. Only first-try answers
+  // score: a child always gets to the right answer in the end, so counting
+  // every eventual success made each quiz a perfect 10 and the stars meaningless.
+  const missedRef = useRef(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const generateQuestionRef = useRef(generateQuestion);
@@ -77,7 +83,7 @@ export function useQuizEngine({
       if (status !== "answering" || !question) return;
 
       if (selected === question.correctAnswer) {
-        const nextScore = score + 1;
+        const nextScore = missedRef.current ? score : score + 1;
         const nextRound = round + 1;
         const praise = randomPraise(language);
         setScore(nextScore);
@@ -98,25 +104,29 @@ export function useQuizEngine({
               coinsEarned: nextScore * 2,
             });
           } else {
+            missedRef.current = false;
             setQuestion(generateQuestionRef.current());
             setStatus("answering");
           }
         }, CORRECT_DELAY_MS);
       } else {
         setStatus("incorrect");
-        setFeedbackMessage(TRY_AGAIN_MESSAGE);
-        vibrate(110);
+        missedRef.current = true;
+        setFeedbackMessage(t("quiz.tryAgain"));
+        playOops();
+        vibrate(60);
 
         timeoutRef.current = setTimeout(() => {
           setStatus("answering");
         }, INCORRECT_DELAY_MS);
       }
     },
-    [status, question, score, round, totalRounds, language, playWinChime, speak, onFinish],
+    [status, question, score, round, totalRounds, language, playWinChime, speak, onFinish, t],
   );
 
   const restart = useCallback(() => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    missedRef.current = false;
     setScore(0);
     setRound(0);
     setStatus("answering");

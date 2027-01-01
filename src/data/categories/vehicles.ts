@@ -63,7 +63,7 @@ export const vehiclesCategory: LearningCategory = {
   icon: "🚗",
   title: "Vehicles",
   subtitle: "Road • rail • air • water",
-  color: "#2D3436",
+  color: "#4A5A8A",
   trace: false,
   items: namedItems("vehicles", NAMES, ICONS, "Vehicle", undefined, undefined, FACTS, VEHICLES_LONG_DESCRIPTIONS),
 };

@@ -12,6 +12,8 @@ export interface QuizQuestion {
    * (see `LearningItem.image`).
    */
   readonly promptImage?: string;
+  /** True when `prompt` is a learning item's own letter/number/picture rather than a written question. */
+  readonly isItem?: boolean;
   readonly correctAnswer: string;
   readonly options: readonly string[];
 }

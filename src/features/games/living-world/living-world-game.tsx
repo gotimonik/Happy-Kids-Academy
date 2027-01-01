@@ -94,7 +94,7 @@ export function LivingWorldGame() {
 
       <div
         className={cn(
-          "relative overflow-hidden rounded-3xl border border-border p-6 shadow-lg transition-colors duration-700 sm:p-8",
+          "relative overflow-hidden rounded-[2rem] border-4 border-white p-3 transition-colors duration-700 sm:p-8",
           sceneClassName(timeOfDay),
         )}
       >
@@ -125,7 +125,7 @@ export function LivingWorldGame() {
           </div>
         )}
 
-        <div className="relative z-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <div className="relative z-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {LIVING_WORLD_CAST.map((animal) => {
             const reaction = animal.reactions[reactionKey];
             return (
@@ -139,11 +139,11 @@ export function LivingWorldGame() {
                   timeOfDay === "day" ? "border-black/10 bg-white/80" : "border-white/10 bg-white/10 text-white",
                 )}
               >
-                <LivingIcon label={animal.label} className="text-4xl sm:text-5xl">
+                <LivingIcon label={animal.label} className="text-6xl">
                   <span aria-hidden="true">{animal.icon}</span>
                 </LivingIcon>
-                <span className="text-sm font-bold">{animal.label}</span>
-                <span className={cn("text-xs", timeOfDay === "day" ? "text-muted-foreground" : "text-white/80")}>
+                <span className="font-display text-lg font-bold">{animal.label}</span>
+                <span className={cn("text-sm font-semibold", timeOfDay === "day" ? "text-muted-foreground" : "text-white/80")}>
                   {reaction}
                 </span>
               </button>
@@ -152,7 +152,7 @@ export function LivingWorldGame() {
         </div>
       </div>
 
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-center text-base font-bold text-muted-foreground">
         Tap the sun, the cloud, or any animal to see what happens.
       </p>
     </div>

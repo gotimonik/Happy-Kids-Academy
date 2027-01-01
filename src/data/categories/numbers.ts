@@ -131,7 +131,7 @@ export const numbersCategory: LearningCategory = {
   icon: "123",
   title: "Numbers",
   subtitle: "1–100 • counting • odd & even",
-  color: "#45AAF2",
+  color: "#2490E0",
   trace: true,
   items: Array.from({ length: 100 }, (_, index) => {
     const n = index + 1;

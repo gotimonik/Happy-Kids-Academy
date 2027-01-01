@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { animalsCategory } from "@/data/categories/animals";
+import { picturableAnimals } from "@/data/categories/animals";
 import { vehiclesCategory } from "@/data/categories/vehicles";
+import { playOops, playPop } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
+import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
 import { shuffle } from "@/lib/quiz/utils";
 
 export interface SortItem {
@@ -17,7 +19,7 @@ export interface SortItem {
 const ITEM_COUNT = 8;
 
 function deterministicItems(): SortItem[] {
-  const animals = animalsCategory.items
+  const animals = picturableAnimals
     .slice(0, ITEM_COUNT / 2)
     .map((item) => ({ id: `a-${item.id}`, icon: item.icon ?? "🐾", label: item.label, bucket: "animals" as const }));
   const vehicles = vehiclesCategory.items
@@ -27,7 +29,7 @@ function deterministicItems(): SortItem[] {
 }
 
 function shuffledItems(): SortItem[] {
-  const animals = shuffle(animalsCategory.items)
+  const animals = shuffle(picturableAnimals)
     .slice(0, ITEM_COUNT / 2)
     .map((item) => ({ id: `a-${item.id}`, icon: item.icon ?? "🐾", label: item.label, bucket: "animals" as const }));
   const vehicles = shuffle(vehiclesCategory.items)
@@ -42,6 +44,7 @@ export function useSortingGame() {
   const [sorted, setSorted] = useState<Set<string>>(new Set());
   const [wrongBucket, setWrongBucket] = useState<SortItem["bucket"] | null>(null);
   const { playWinChime } = useChime();
+  const { speak } = useSpeechSynthesis();
 
   useEffect(() => {
     // Shuffled item order depends on `Math.random()`, so it's set post-mount.
@@ -72,16 +75,19 @@ export function useSortingGame() {
 
       if (item.bucket === bucket) {
         vibrate(30);
+        playPop();
+        void speak(item.label);
         setSorted((prev) => new Set(prev).add(item.id));
         setSelectedId((current) => (current === id ? null : current));
         if (sorted.size + 1 === items.length) playWinChime();
       } else {
-        vibrate(100);
+        playOops();
+        vibrate(60);
         setWrongBucket(bucket);
         setTimeout(() => setWrongBucket(null), 500);
       }
     },
-    [items, sorted, playWinChime],
+    [items, sorted, playWinChime, speak],
   );
 
   /** Tap-to-select flow: drops whichever item is currently selected. */

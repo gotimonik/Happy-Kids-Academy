@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playOops } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
 import type { QuizQuestion, QuizStatus } from "@/types/quiz";
@@ -38,8 +39,11 @@ export function useSpeedRound({ generateQuestion, onFinish }: UseSpeedRoundOptio
     setQuestion(generateQuestionRef.current());
   }, []);
 
+  // Depends only on finished/not finished: restarting the interval on every
+  // answer would hand back part of a second each time.
+  const isFinished = status === "finished";
   useEffect(() => {
-    if (status === "finished") return;
+    if (isFinished) return;
     const interval = setInterval(() => {
       setTimeLeft((t) => {
         if (t <= 1) {
@@ -50,7 +54,7 @@ export function useSpeedRound({ generateQuestion, onFinish }: UseSpeedRoundOptio
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [status]);
+  }, [isFinished]);
 
   useEffect(() => {
     if (timeLeft === 0 && status !== "finished") {
@@ -81,6 +85,7 @@ export function useSpeedRound({ generateQuestion, onFinish }: UseSpeedRoundOptio
         vibrate(25);
         playWinChime();
       } else {
+        playOops();
         vibrate(90);
       }
 

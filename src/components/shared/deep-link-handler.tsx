@@ -12,8 +12,7 @@ import {
 /**
  * Turns an incoming `https://` URL (an Android App Link or iOS Universal
  * Link tap) into an in-app
- * navigation, using the exact same extensionless-route → `.html` rule
- * `StaticLink` uses for every other native navigation in this app.
+ * navigation to the matching static `.html` file (see `toNativeStaticHref`).
  *
  * A non-`http(s)` scheme is ignored rather than navigated — this app
  * declares no custom URL scheme, so anything else reaching here would be

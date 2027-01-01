@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playOops, playPop } from "@/lib/audio/sounds";
 import { useChime } from "@/lib/audio/use-chime";
 import { vibrate } from "@/lib/haptics/vibrate";
 import { useSpeechSynthesis } from "@/lib/speech/use-speech-synthesis";
@@ -13,7 +14,7 @@ export interface Balloon {
   color: string;
 }
 
-const COLORS = ["#FF5B6F", "#45AAF2", "#37C183", "#A45EEA", "#FF9F43", "#E84393", "#00B894"];
+const COLORS = ["#F0506A", "#2490E0", "#1FA866", "#8E4FD6", "#EE7F14", "#D9378E", "#00959B"];
 const RISE_SPEED = 9; // percent of container height per second
 
 // A fixed-size touch target (min ~44px for accessibility) physically can't
@@ -161,7 +162,8 @@ export function useBalloonPop() {
           undefined,
           i === 0 ? initialTarget : undefined,
         ),
-      ),
+        // The first set starts already on its way up, so the sky isn't empty.
+      ).map((balloon, i) => ({ ...balloon, y: 62 + ((i * 37) % 50) })),
     );
     speak(`Pop the letter ${initialTarget}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one-time setup on mount
@@ -182,7 +184,7 @@ export function useBalloonPop() {
         const respawnedIds: number[] = [];
         const updated = current.map((balloon) => {
           const nextY = balloon.y - RISE_SPEED * dt;
-          if (nextY < -15) {
+          if (nextY < -25) {
             respawnedIds.push(balloon.id);
             return spawnBalloon(
               balloon.id,
@@ -223,6 +225,7 @@ export function useBalloonPop() {
         popsRef.current = nextPops;
         setPops(nextPops);
         vibrate(28);
+        playPop();
         playWinChime();
         setFeedback({ status: "correct", message: "Great pop!" });
 
@@ -241,7 +244,8 @@ export function useBalloonPop() {
           return ensureTargetPresent(updated, nextTarget, [id]);
         });
       } else {
-        vibrate(100);
+        playOops();
+        vibrate(60);
         setFeedback({ status: "incorrect", message: `That is ${balloon.letter} — find ${targetRef.current}` });
         setBalloons((current) => {
           const updated = current.map((b) =>
@@ -257,5 +261,7 @@ export function useBalloonPop() {
     [playWinChime, speak],
   );
 
-  return { balloons, target, pops, feedback, pop };
+  const sayTarget = useCallback(() => void speak(`Pop the letter ${target}`), [speak, target]);
+
+  return { balloons, target, pops, feedback, pop, sayTarget };
 }

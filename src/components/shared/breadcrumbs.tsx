@@ -8,12 +8,12 @@ export interface BreadcrumbItem {
 }
 
 /**
- * Visible breadcrumb trail. Pair with `breadcrumbJsonLd()` from `@/lib/seo/json-ld`
+ * Breadcrumb trail for wide screens (phones have the header's Back button). Pair with `breadcrumbJsonLd()` from `@/lib/seo/json-ld`
  * on the page for the matching structured data.
  */
 export function Breadcrumbs({ items }: { items: readonly BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label="Breadcrumb" className="hidden md:block">
       <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

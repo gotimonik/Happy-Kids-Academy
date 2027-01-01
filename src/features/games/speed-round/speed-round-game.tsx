@@ -47,7 +47,7 @@ export function SpeedRoundGame() {
     return (
       <GameCompleteModal
         trigger
-        title="Time's up! 🎉"
+        title="Time's up!"
         description={`You answered ${score} out of ${answered} correctly — +${score * 2} coins!`}
         onPlayAgain={restart}
         accentColor={ACCENT}
@@ -73,12 +73,12 @@ export function SpeedRoundGame() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
       <div className="flex items-center justify-between text-sm font-bold">
-        <span className="text-muted-foreground">Score {score}</span>
+        <span className="text-lg font-extrabold">⭐ {score}</span>
         <span
           className={cn(
-            "flex items-center gap-1.5 rounded-full px-4 py-1.5 text-white",
+            "flex items-center gap-1.5 rounded-full px-4 py-1.5 text-lg text-white",
             isLowTime ? "bg-destructive animate-pulse" : "bg-[#EE6352]",
           )}
           aria-live="polite"
@@ -88,18 +88,18 @@ export function SpeedRoundGame() {
         </span>
       </div>
 
-      <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
+      <div className="h-4 w-full overflow-hidden rounded-full bg-card">
         <div
           className="h-full rounded-full bg-[#EE6352] transition-all duration-1000 ease-linear"
           style={{ width: `${(timeLeft / durationSeconds) * 100}%` }}
         />
       </div>
 
-      <QuestionCard key={answered} prompt={question.prompt} accentColor={ACCENT} />
-      <div className="flex flex-col gap-3">
+      <QuestionCard key={question.prompt + question.correctAnswer} question={question} accentColor={ACCENT} />
+      <div className="flex flex-col gap-4">
         {question.options.map((option, index) => (
           <OptionButton
-            key={`${answered}-${option}`}
+            key={`${question.prompt}-${option}`}
             label={option}
             index={index}
             accentColor={ACCENT}

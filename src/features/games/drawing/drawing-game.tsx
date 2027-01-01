@@ -75,11 +75,7 @@ export function DrawingGame() {
 
   // "Edit" from My Drawings links here as `?edit=<id>` — reopen that saved
   // picture onto the canvas so new strokes land on top of it, and keep
-  // saving into the same gallery entry rather than creating a new one. The
-  // id travels as a query param (not component state) because it has to
-  // survive a full page reload: the native Capacitor app turns this link
-  // into a hard `window.location` navigation (see `StaticLink`), which
-  // clears any in-memory React state from the previous page.
+  // saving into the same gallery entry rather than creating a new one.
   useEffect(() => {
     const editId = new URLSearchParams(window.location.search).get("edit");
     if (!editId) return;
@@ -141,7 +137,7 @@ export function DrawingGame() {
         tool={tool}
         size={size}
         onCanUndoChange={setCanUndo}
-        containerClassName="aspect-[4/3] max-w-sm"
+        containerClassName="aspect-auto h-[calc(100dvh-25rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] min-h-56 max-h-[28rem] border-4 border-white"
       />
 
       <div className="flex w-full max-w-md flex-wrap items-center justify-center gap-2">
@@ -203,7 +199,7 @@ export function DrawingGame() {
       </div>
 
       <div
-        className="flex w-full max-w-md flex-wrap justify-center gap-1.5"
+        className="grid w-full max-w-md grid-cols-8 gap-1.5"
         role="radiogroup"
         aria-label="Drawing color"
       >
@@ -214,10 +210,13 @@ export function DrawingGame() {
             role="radio"
             aria-checked={color === swatch}
             aria-label={`Draw with ${swatch}`}
-            disabled={tool === "eraser"}
-            onClick={() => setColor(swatch)}
+            onClick={() => {
+              setColor(swatch);
+              // Picking a color means "I want to draw", so leave the eraser.
+              setTool("pencil");
+            }}
             className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-full border-2 shadow-sm transition-transform focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-40",
+              "flex aspect-square w-full items-center justify-center rounded-full border-2 shadow-sm transition-transform focus-visible:outline-2 focus-visible:outline-ring ",
               color === swatch ? "scale-110 border-foreground" : "border-border",
             )}
             style={{ backgroundColor: swatch }}
@@ -233,7 +232,7 @@ export function DrawingGame() {
         ))}
       </div>
 
-      <Button asChild variant="outline" size="kid" className="w-full max-w-md">
+      <Button asChild variant="outline" size="lg" className="w-full max-w-md">
         <StaticLink href="/games/drawing/gallery">
           <Images className="size-5" aria-hidden="true" />
           My Drawings

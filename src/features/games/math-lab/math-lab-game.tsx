@@ -24,7 +24,7 @@ export function MathLabGame() {
   const sign = OPERATIONS[op]?.sign ?? "+";
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
       <div className="grid grid-cols-4 gap-2">
         {OPERATIONS.map((option) => (
           <button
@@ -32,8 +32,8 @@ export function MathLabGame() {
             type="button"
             onClick={() => setOperation(option.op)}
             className={cn(
-              "rounded-xl px-2 py-2.5 text-sm font-bold shadow-sm transition-colors",
-              op === option.op ? "bg-success text-white" : "bg-card text-foreground",
+              "h-14 rounded-2xl px-1 text-base font-extrabold shadow-sm transition-colors",
+              op === option.op ? "bg-[#168A50] text-white" : "bg-card text-foreground",
             )}
           >
             {option.label}
@@ -41,10 +41,10 @@ export function MathLabGame() {
         ))}
       </div>
 
-      <p className="text-center font-display text-3xl font-bold">
+      <p className="text-center font-display text-5xl font-bold">
         {a} {sign} {b} = {showResult ? result : "?"}
       </p>
-      <p className="text-center text-sm text-muted-foreground">{message}</p>
+      <p className="text-center text-lg font-bold text-muted-foreground">{message}</p>
 
       <div className="min-h-56 rounded-3xl border border-border bg-card p-5 shadow-md">
         {op === 0 && <AdditionStory a={a} b={b} step={step} />}
@@ -54,13 +54,13 @@ export function MathLabGame() {
       </div>
 
       <div className="flex gap-3">
-        <Button type="button" variant="outline" size="md" className="flex-1" onClick={replay}>
+        <Button type="button" variant="outline" size="lg" className="flex-1" onClick={replay}>
           <RotateCcw className="size-5" aria-hidden="true" />
           Replay
         </Button>
-        <Button type="button" size="md" className="flex-1 bg-success text-white hover:brightness-110" onClick={newExample}>
+        <Button type="button" size="lg" variant="success" className="flex-1" onClick={newExample}>
           <Shuffle className="size-5" aria-hidden="true" />
-          New Example
+          Another one
         </Button>
       </div>
     </div>

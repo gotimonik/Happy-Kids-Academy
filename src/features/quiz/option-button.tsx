@@ -36,6 +36,7 @@ export function OptionButton({
     <motion.button
       type="button"
       onClick={onSelect}
+      data-own-sound
       disabled={disabled}
       initial={{ opacity: 0, y: 12 }}
       animate={
@@ -56,7 +57,7 @@ export function OptionButton({
         // this option's own `accentColor` while idle, or a solid
         // success/destructive fill with a matching lip once the round
         // resolves, instead of the old flat bordered card.
-        "btn-tactile flex min-h-16 w-full items-center gap-3 rounded-2xl border-2 px-5 py-4 text-left text-lg font-bold transition-colors",
+        "btn-tactile flex min-h-[4.5rem] w-full items-center gap-4 rounded-3xl border-[3px] px-4 py-3 text-left text-2xl font-extrabold transition-colors",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "disabled:pointer-events-none",
         state === "idle" &&
@@ -72,7 +73,7 @@ export function OptionButton({
       <span
         aria-hidden="true"
         className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-black",
+          "flex size-11 shrink-0 items-center justify-center rounded-full text-lg font-black",
           state === "idle" && "text-white",
           (state === "correct" || state === "incorrect") && "bg-white/20 text-white",
           state === "dim" && "bg-secondary text-muted-foreground",
@@ -80,9 +81,9 @@ export function OptionButton({
         style={state === "idle" ? { backgroundColor: accentColor } : undefined}
       >
         {state === "correct" ? (
-          <Check className="size-5" />
+          <Check className="size-7" strokeWidth={4} />
         ) : state === "incorrect" ? (
-          <X className="size-5" />
+          <X className="size-7" strokeWidth={4} />
         ) : (
           letter
         )}

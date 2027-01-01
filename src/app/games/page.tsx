@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 export default function GamesHubPage() {
   return (
     <PageContainer>
-      <h1 className="font-display text-2xl font-bold">Mini Games</h1>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <h1 className="font-display text-2xl font-bold">Games</h1>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-4">
         {GAME_REGISTRY.map((game) => (
           <GameTile key={game.id} game={game} />
         ))}

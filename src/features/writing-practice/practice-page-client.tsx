@@ -160,12 +160,8 @@ export function PracticePageClient({ category }: { category: LearningCategory })
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-center text-sm text-muted-foreground">
-        Trace the letter with your mouse, finger, or stylus.
-      </p>
-
-      <div className="mx-auto flex w-full max-w-md flex-col gap-1.5">
-        <div className="flex items-center justify-between text-xs font-bold text-muted-foreground">
+            <div className="mx-auto flex w-full max-w-md flex-col gap-1.5">
+        <div className="flex items-center justify-between text-sm font-extrabold">
           <span>{t("practice.progressOf", { current: index + 1, total: guides.length })}</span>
           <span>{t("practice.tracedOf", { done: tracedCount, total: guides.length })}</span>
         </div>
@@ -202,7 +198,7 @@ export function PracticePageClient({ category }: { category: LearningCategory })
         against.
       */}
       {currentGuide?.fact && (
-        <p className="mx-auto flex max-w-md items-start gap-1.5 text-center text-xs text-muted-foreground sm:text-sm">
+        <p className="mx-auto flex max-w-md items-start gap-1.5 text-center text-base font-semibold text-muted-foreground">
           <Lightbulb
             aria-hidden="true"
             className="mt-0.5 size-3.5 shrink-0 sm:size-4"
@@ -235,8 +231,8 @@ export function PracticePageClient({ category }: { category: LearningCategory })
         strokeColor={category.color}
         containerClassName={
           currentGuide?.fact
-            ? "max-h-[calc(100dvh-29rem)] min-h-64"
-            : "max-h-[calc(100dvh-25rem)] min-h-64"
+            ? "max-h-[calc(100dvh-20rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] min-h-64"
+            : "max-h-[calc(100dvh-17rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] min-h-64"
         }
       />
 
@@ -257,25 +253,25 @@ export function PracticePageClient({ category }: { category: LearningCategory })
           from the row, so the bar keeps the same three-button shape and
           spacing throughout — matching `LessonCarousel`'s Back/Next bar,
           the same "generic" pattern used elsewhere in the app. */}
-      <div className="sticky bottom-3 z-10 mx-auto flex w-full max-w-md items-center gap-2 rounded-3xl border border-border bg-card/95 p-2.5 shadow-lg backdrop-blur sm:gap-3 sm:p-4">
+      <div className="sticky bottom-3 z-10 mx-auto flex w-full max-w-md items-center gap-2 gap-3">
         <Button
           type="button"
           variant="outline"
-          size="sm"
+          size="kid"
           aria-label={t("learn.back")}
           onClick={handleBack}
           disabled={index === 0}
-          className="flex-1 sm:h-11 sm:gap-2 sm:px-5 sm:text-sm"
+          className="flex-1 px-2"
         >
-          <ChevronLeft className="size-4 sm:size-5" aria-hidden="true" />
+          <ChevronLeft className="size-8" aria-hidden="true" />
           <span className="hidden sm:inline">{t("learn.back")}</span>
         </Button>
         <Button
           type="button"
           variant="outline"
-          size="sm"
+          size="kid"
           aria-label="Clear"
-          className="flex-1 sm:h-11 sm:gap-2 sm:px-5 sm:text-sm"
+          className="flex-1 px-2"
           onClick={() => {
             canvasRef.current?.clear();
             // Otherwise a stale pre-Clear snapshot from an earlier visit
@@ -285,19 +281,18 @@ export function PracticePageClient({ category }: { category: LearningCategory })
             if (currentItemId) sessionDrawingsRef.current.delete(currentItemId);
           }}
         >
-          <Eraser className="size-4 sm:size-5" aria-hidden="true" />
+          <Eraser className="size-8" aria-hidden="true" />
           <span className="hidden sm:inline">Clear</span>
         </Button>
         <Button
           type="button"
-          size="sm"
+          size="kid"
           accentColor={category.color}
-          className="flex-1 text-white hover:brightness-110 sm:h-11 sm:gap-2 sm:px-5 sm:text-sm"
+          className="flex-[1.5] px-2 text-xl text-white"
           onClick={handleNext}
         >
-          <span className="hidden sm:inline">Next Guide</span>
-          <span className="sm:hidden">Next</span>
-          <ChevronRight className="size-4 sm:size-5" aria-hidden="true" />
+          {t("learn.next")}
+          <ChevronRight className="size-8" aria-hidden="true" />
         </Button>
       </div>
     </div>

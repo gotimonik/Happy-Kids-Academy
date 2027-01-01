@@ -11,10 +11,11 @@ import { SplashScreenHandler } from "@/components/shared/splash-screen-handler";
 import { GoogleAnalytics } from "@/components/shared/google-analytics";
 import { ParentalGateHost } from "@/components/shared/parental-gate-host";
 import { PwaRegister } from "@/components/shared/pwa-register";
-import { ScrollToTop } from "@/components/shared/scroll-to-top";
+import { RouteEffects } from "@/components/shared/route-effects";
 import { SessionTimeTracker } from "@/components/shared/session-time-tracker";
 import { StreakMilestoneCelebration } from "@/components/shared/streak-milestone-celebration";
 import { StreakTracker } from "@/components/shared/streak-tracker";
+import { TapFeedback } from "@/components/shared/tap-feedback";
 import "./globals.css";
 
 const baloo = Baloo_2({
@@ -162,7 +163,8 @@ export default function RootLayout({
           <BackButtonHandler />
           <DeepLinkHandler />
           <AppUpdateHandler />
-          <ScrollToTop />
+          <RouteEffects />
+          <TapFeedback />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
@@ -176,7 +178,7 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <GoogleAnalytics />
           </Suspense>
-          {/* iOS-only "ask a grown-up" check before anything leaves the app. */}
+          {/* "Ask a grown-up" check before leaving the iOS app or erasing progress. */}
           <ParentalGateHost />
           <AppShell>{children}</AppShell>
         </ThemeProvider>

@@ -33,10 +33,10 @@ const SHAPES_LONG_DESCRIPTIONS = [
 
 export const shapesCategory: LearningCategory = {
   slug: "shapes",
-  icon: "○ △",
+  icon: "🔷",
   title: "Shapes",
   subtitle: "10 shapes and matching",
-  color: "#FF9F43",
+  color: "#EE7F14",
   trace: false,
   items: SHAPES.map(([symbol, name], index) => ({
     id: `shapes-${index}`,

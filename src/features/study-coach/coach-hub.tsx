@@ -61,15 +61,6 @@ function ActionCard({ tile, index }: { tile: ActionTile; index: number }) {
         className="group relative flex min-h-24 items-center gap-4 overflow-hidden rounded-3xl p-5 text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         style={tileGradient(tile.color)}
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/2 rounded-t-3xl bg-gradient-to-b from-white/25 to-transparent"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute -right-6 -top-8 size-28 rounded-full bg-white/15 transition-transform group-hover:scale-110"
-        />
-        <span aria-hidden="true" className="absolute -left-8 -bottom-10 size-28 rounded-full bg-black/10 blur-md" />
         <span className="relative flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
           <Icon className="size-6" aria-hidden="true" />
         </span>
@@ -123,12 +114,6 @@ export function CoachHub() {
         className="relative overflow-hidden rounded-3xl p-6 text-white shadow-lg sm:p-8"
         style={tileGradient(COACH_COLOR)}
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/2 rounded-t-3xl bg-gradient-to-b from-white/25 to-transparent"
-        />
-        <span aria-hidden="true" className="absolute -right-10 -top-12 size-40 rounded-full bg-white/15" />
-        <span aria-hidden="true" className="absolute -left-12 -bottom-16 size-40 rounded-full bg-black/10 blur-md" />
 
         <span aria-hidden="true" className="animate-float relative inline-flex">
           <Sparkles className="size-10" />

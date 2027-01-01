@@ -48,12 +48,6 @@ export function ProgressPageContent() {
         className="relative w-full overflow-hidden rounded-3xl p-6 text-center text-white shadow-lg sm:p-8"
         style={heroGradient()}
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/2 rounded-t-3xl bg-gradient-to-b from-white/25 to-transparent"
-        />
-        <span aria-hidden="true" className="absolute -right-10 -top-12 size-40 rounded-full bg-white/15" />
-        <span aria-hidden="true" className="absolute -left-12 -bottom-16 size-40 rounded-full bg-black/10 blur-md" />
 
         <p aria-hidden="true" className="relative text-6xl drop-shadow-sm">
           🏆
@@ -94,10 +88,6 @@ function GenericInvite() {
         className="relative w-full overflow-hidden rounded-3xl p-8 text-white shadow-lg"
         style={heroGradient()}
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/2 rounded-t-3xl bg-gradient-to-b from-white/25 to-transparent"
-        />
         <p aria-hidden="true" className="relative text-6xl drop-shadow-sm">
           🏆
         </p>

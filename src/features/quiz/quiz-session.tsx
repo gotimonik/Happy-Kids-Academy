@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FeedbackToast } from "@/components/shared/feedback-toast";
+import { useGoBack } from "@/lib/navigation/use-go-back";
 import { trackEvent } from "@/lib/analytics/track-event";
 import type { QuizQuestion, QuizResult } from "@/types/quiz";
 import { CelebrateScreen } from "./celebrate-screen";
@@ -32,6 +33,7 @@ export function QuizSession({
   bonusLine,
 }: QuizSessionProps) {
   const router = useRouter();
+  const goBack = useGoBack();
   const [result, setResult] = useState<QuizResult | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
@@ -69,7 +71,9 @@ export function QuizSession({
           setResult(null);
           restart();
         }}
-        onBackHome={() => router.push(backHref)}
+        onDone={() => {
+          if (!goBack()) router.replace(backHref);
+        }}
       />
     );
   }
@@ -86,23 +90,20 @@ export function QuizSession({
 
   function optionState(option: string): OptionState {
     if (status === "answering") return "idle";
-    if (option === question?.correctAnswer) return "correct";
-    if (option === selectedOption) return "incorrect";
+    if (option === selectedOption) return status === "incorrect" ? "incorrect" : "correct";
     return "dim";
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
       <h1 className="sr-only">{title}</h1>
       <QuizProgressHeader round={round} totalRounds={totalRounds} score={score} accentColor={accentColor} />
       <QuestionCard
         key={round}
-        prompt={question.prompt}
-        promptColor={question.promptColor}
-        promptImage={question.promptImage}
+        question={question}
         accentColor={accentColor}
       />
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4">
         {question.options.map((option, index) => (
           <OptionButton
             key={`${round}-${option}`}

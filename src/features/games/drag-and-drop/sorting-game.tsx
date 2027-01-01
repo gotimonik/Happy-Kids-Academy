@@ -101,6 +101,17 @@ export function SortingGame() {
     // after for this same press, still needs to see it.
   }
 
+  // The system can take the touch away mid-drag (a call, a second finger):
+  // put the item back instead of leaving it stuck where it was.
+  function cancelDrag(id: string) {
+    setDraggingId(null);
+    setIsDragActive(false);
+    setHoveredBucket(null);
+    hasDraggedRef.current = false;
+    const el = itemElsRef.current[id];
+    if (el) el.style.transform = "";
+  }
+
   function handleClick(id: string) {
     if (hasDraggedRef.current) {
       hasDraggedRef.current = false;
@@ -110,12 +121,12 @@ export function SortingGame() {
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <p className="text-center text-sm text-muted-foreground">
-        Drag an item to its bucket — or tap it, then tap the bucket.
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-5">
+      <p className="text-center font-display text-2xl font-bold">
+        Put them in the right basket!
       </p>
 
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="grid min-h-44 grid-cols-4 content-start justify-items-center gap-3">
         {items
           .filter((item) => !sorted.has(item.id))
           .map((item) => {
@@ -130,14 +141,15 @@ export function SortingGame() {
                 onPointerDown={(event) => handlePointerDown(event, item.id)}
                 onPointerMove={(event) => handlePointerMove(event, item.id)}
                 onPointerUp={(event) => handlePointerUp(event, item.id)}
+                onPointerCancel={() => cancelDrag(item.id)}
                 onClick={() => handleClick(item.id)}
                 aria-pressed={selectedId === item.id}
                 className={cn(
-                  "flex size-16 touch-none items-center justify-center rounded-2xl text-3xl shadow-md transition-transform focus-visible:outline-2 focus-visible:outline-ring",
+                  "flex aspect-square w-full max-w-24 touch-none items-center justify-center rounded-3xl text-5xl shadow-[0_4px_0_0_rgba(40,80,130,0.14)] transition-transform focus-visible:outline-2 focus-visible:outline-ring",
                   isBeingDragged
                     ? "z-50 scale-[1.15] cursor-grabbing shadow-xl"
                     : "cursor-grab hover:scale-105",
-                  selectedId === item.id && !isBeingDragged ? "scale-110 bg-warning/30" : "bg-card",
+                  selectedId === item.id && !isBeingDragged ? "scale-110 bg-[#FFE9A8] ring-4 ring-[#FFB300]" : "bg-card",
                 )}
                 aria-label={item.label}
               >
@@ -157,7 +169,7 @@ export function SortingGame() {
             }}
             onClick={() => dropInBucket(bucket)}
             className={cn(
-              "flex min-h-28 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed p-4 font-display text-lg font-bold capitalize transition-colors",
+              "flex min-h-44 flex-col items-center justify-center gap-2 rounded-[2rem] border-4 border-dashed p-4 font-display text-2xl font-bold capitalize transition-colors",
               wrongBucket === bucket
                 ? "border-destructive bg-destructive/10 text-destructive"
                 : hoveredBucket === bucket
@@ -165,8 +177,11 @@ export function SortingGame() {
                   : "border-border bg-card",
             )}
           >
-            {bucket === "animals" ? "🐾" : "🚗"} {bucket}
-            <span className="text-xs font-normal text-muted-foreground">
+            <span aria-hidden="true" className="text-6xl leading-none">
+              {bucket === "animals" ? "🐾" : "🚗"}
+            </span>
+            {bucket}
+            <span className="text-base font-extrabold text-muted-foreground">
               {items.filter((i) => i.bucket === bucket && sorted.has(i.id)).length} /{" "}
               {items.filter((i) => i.bucket === bucket).length}
             </span>
@@ -176,8 +191,8 @@ export function SortingGame() {
 
       <GameCompleteModal
         trigger={isComplete}
-        title="All sorted! 🎉"
-        description={`You sorted all ${items.length} items into the right bucket.`}
+        title="All sorted!"
+        description={`You sorted ${items.length} things!`}
         onPlayAgain={reset}
       />
     </div>

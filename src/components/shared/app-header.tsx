@@ -1,48 +1,58 @@
-import { Sparkles } from "lucide-react";
-import { heroGradient } from "@/lib/ui/tile-gradient";
-import { MobileNavDrawer } from "./mobile-nav-drawer";
-import { StaticLink as Link } from "./static-link";
-import { StarsPill } from "./stars-pill";
-import { ThemeToggle } from "./theme-toggle";
+"use client";
 
+import { ArrowLeft } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useTranslation } from "@/lib/i18n/use-translation";
+import { pageTitle } from "@/lib/navigation/page-title";
+import { TAB_ROOTS } from "@/lib/navigation/trail";
+import { useGoBack } from "@/lib/navigation/use-go-back";
+import { SoundToggle } from "./sound-toggle";
+import { StarsPill } from "./stars-pill";
+import { normalizePathname, StaticLink as Link } from "./static-link";
+
+/**
+ * The bar at the top of every screen. Tab screens show the app's logo;
+ * every other screen shows a big Back button and where you are.
+ */
 export function AppHeader() {
+  const pathname = normalizePathname(usePathname());
+  const t = useTranslation();
+  const goBack = useGoBack();
+  const title = pageTitle(pathname, t);
+  const isRoot = (TAB_ROOTS as readonly string[]).includes(pathname);
+
   return (
     <header
-      className="sticky top-0 z-30 overflow-hidden text-white shadow-md"
-      // Safe-area padding: the gradient extends up behind the status bar /
-      // notch (and beside the notch in landscape), while the menu, logo and
-      // controls stay below/inside it. All 0 on devices without a cutout.
+      className="sticky top-0 z-30 bg-[#6C5CE7] text-white shadow-[0_4px_0_0_#5546c4] dark:bg-[#4b3fb0] dark:shadow-[0_4px_0_0_#392f8a]"
+      // The color runs up behind the status bar / notch while the controls stay below it.
       style={{
-        ...heroGradient(),
         paddingTop: "env(safe-area-inset-top)",
         paddingLeft: "env(safe-area-inset-left)",
         paddingRight: "env(safe-area-inset-right)",
       }}
     >
-      <span aria-hidden="true" className="absolute -right-10 -top-16 size-40 rounded-full bg-white/10" />
-      <span aria-hidden="true" className="absolute -left-10 -bottom-16 size-32 rounded-full bg-black/10 blur-md" />
-
-      <div className="relative mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 md:px-8">
-        <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2">
-          <MobileNavDrawer />
-          <Link
-            href="/"
-            className="group flex min-w-0 items-center gap-1.5 font-display text-sm font-bold sm:gap-2 sm:text-base md:text-lg"
-          >
-            <img
-              src="/icons/icon-192.png"
-              alt=""
-              aria-hidden="true"
-              className="size-7 shrink-0 rounded-lg object-contain shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 sm:size-8"
-            />
-            <span className="truncate">Happy Kids Academy</span>
-            <Sparkles className="hidden size-4 shrink-0 text-white/70 sm:block" aria-hidden="true" />
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-3 sm:px-4 md:px-8">
+        {isRoot ? (
+          <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 font-display text-xl font-bold">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
+            <img src="/icons/icon-192.png" alt="" className="size-10 shrink-0 rounded-xl bg-white object-contain" />
+            <span className="truncate">{title ?? "Happy Kids"}</span>
           </Link>
-        </div>
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <StarsPill />
-          <ThemeToggle />
-        </div>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={goBack}
+              aria-label={t("learn.back")}
+              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-[#6C5CE7] shadow-[0_3px_0_0_rgba(0,0,0,0.2)] transition-transform active:translate-y-[3px] active:shadow-none"
+            >
+              <ArrowLeft className="size-7" strokeWidth={3} aria-hidden="true" />
+            </button>
+            <span className="min-w-0 flex-1 truncate font-display text-xl font-bold">{title}</span>
+          </>
+        )}
+        <StarsPill />
+        <SoundToggle />
       </div>
     </header>
   );

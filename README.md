@@ -49,11 +49,17 @@ src/
 │                    parent-dashboard, study-coach, settings, writing-practice
 ├─ data/categories/  # The 13 learning categories, ported from the Android source
 ├─ store/          # Zustand stores (progress, settings, study coach)
-├─ lib/            # speech (Web Speech API), audio (Web Audio chime), haptics,
+├─ lib/            # navigation (Back trail, titles), speech, audio (Web Audio effects), haptics,
 │                    quiz generators, SEO helpers
 ├─ types/          # Shared TypeScript types
 └─ hooks/          # Cross-feature React hooks
 ```
+
+## Navigation
+
+- Phones get four bottom tabs (`components/shared/bottom-nav.tsx`), hidden inside activities; `SideNav` takes over from `md` up.
+- The on-screen Back button and Android's hardware Back share one rule, `lib/navigation/trail.ts`: close an open popup, else go one screen back, else (on Home) minimize the app. Don't use raw `history.back()`; it can loop.
+- All platforms use client-side transitions. If the WebView reloads at an extensionless URL, `useRecoverExtensionlessUrl` swaps in the matching `.html` file.
 
 ## Content fidelity
 

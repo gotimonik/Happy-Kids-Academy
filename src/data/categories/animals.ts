@@ -10,20 +10,21 @@ const NAMES = [
   "Porcupine", "Raccoon", "Reindeer", "Seal",
 ] as const;
 
-// Every animal has its own distinct icon — no two entries share a picture.
-// Unicode doesn't have a dedicated emoji for several close relatives here
-// (cheetah, chimpanzee, alpaca, antelope, hyena, jackal, mongoose,
-// porcupine, reindeer, ...), so those use the closest distinct stand-in
-// instead of reusing another animal's exact icon (e.g. leopard and cheetah
-// previously showed the identical 🐆, wolf/hyena/jackal all showed 🐺, and
-// so on).
+// Unicode has no emoji for some of these animals. Those show the closest
+// look-alike (a cheetah shows the spotted cat, an alpaca shows the llama) and
+// are listed in LOOK_ALIKES, which keeps them out of picture quizzes and games:
+// there, a picture must belong to exactly one animal.
 const ICONS = [
   "🦁", "🐯", "🐘", "🐶", "🐱", "🐄", "🐴", "🐒", "🐻", "🦒",
   "🦓", "🦌", "🐇", "🦊", "🐺", "🐼", "🦘", "🐫", "🐐", "🐑",
-  "🐖", "🫏", "🐃", "🦏", "🦛", "🐆", "🐅", "🦍", "🐵", "🐿️",
+  "🐖", "🫏", "🐃", "🦏", "🦛", "🐆", "🐆", "🦍", "🐵", "🐿️",
   "🐁", "🐀", "🦦", "🦫", "🐹", "🦔", "🦇", "🦥", "🐨", "🐂",
-  "🦙", "🐏", "🦬", "🐕", "🦡", "🦨", "🐗", "🦝", "❄️", "🦭",
+  "🦙", "🦙", "🦌", "🐺", "🦊", "🦦", "🦔", "🦝", "🦌", "🦭",
 ] as const;
+
+const LOOK_ALIKES: ReadonlySet<string> = new Set([
+  "Cheetah", "Chimpanzee", "Mole", "Yak", "Alpaca", "Antelope", "Hyena", "Jackal", "Mongoose", "Porcupine", "Reindeer",
+]);
 
 const FACTS = [
   "Lions live together in a family group called a pride.",
@@ -189,7 +190,12 @@ export const animalsCategory: LearningCategory = {
   icon: "🐘",
   title: "Animals",
   subtitle: "50 animals • voice • sounds",
-  color: "#00B894",
+  color: "#00A07F",
   trace: false,
-  items: namedItems("animals", NAMES, ICONS, "Animal", SOUNDS, undefined, FACTS, ANIMALS_LONG_DESCRIPTIONS),
+  items: namedItems("animals", NAMES, ICONS, "Animal", SOUNDS, undefined, FACTS, ANIMALS_LONG_DESCRIPTIONS).map((item) =>
+    LOOK_ALIKES.has(item.label) ? { ...item, lookAlike: true } : item,
+  ),
 };
+
+/** The animals whose picture is really them: the ones to use in any game played by picture. */
+export const picturableAnimals = animalsCategory.items.filter((item) => !item.lookAlike);

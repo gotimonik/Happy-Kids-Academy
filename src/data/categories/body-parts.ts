@@ -64,7 +64,7 @@ const BODY_PARTS_LONG_DESCRIPTIONS = [
 
 export const bodyPartsCategory: LearningCategory = {
   slug: "body-parts",
-  icon: "👁️",
+  icon: "🖐️",
   title: "Body Parts",
   subtitle: "Learn your body",
   color: "#E17055",
